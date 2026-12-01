@@ -16,7 +16,7 @@ Union marker for actions recorded in an insight's history.
 [`DesWorkspaceInsInsightHistoryTransaction`](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/types/objects/des-workspace-ins-insight-history-transaction.md) object
 
 ```graphql
-union DesWorkspaceInsInsightHistoryAction = DesWorkspaceInsInsightSeverityChangedAction | DesWorkspaceInsInsightEntityLinksChangedAction | DesWorkspaceInsInsightStatusChangedAction | DesWorkspaceInsInsightTaskLinksChangedAction | DesWorkspaceInsInsightDataChangedAction
+union DesWorkspaceInsInsightHistoryAction = DesWorkspaceInsInsightSeverityChangedAction | DesWorkspaceInsInsightEntityLinksChangedAction | DesWorkspaceInsInsightStatusChangedAction | DesWorkspaceInsInsightTaskLinksChangedAction | DesWorkspaceInsInsightCommentLinksChangedAction | DesWorkspaceInsInsightDataChangedAction
 ```
 
 ### Possible types
@@ -36,6 +36,10 @@ History entry representing a status change on an insight.
 #### [`DesWorkspaceInsInsightTaskLinksChangedAction`](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/types/objects/des-workspace-ins-insight-task-links-changed-action.md) object
 
 History entry capturing changes to linked tasks.
+
+#### [`DesWorkspaceInsInsightCommentLinksChangedAction`](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/types/objects/des-workspace-ins-insight-comment-links-changed-action.md) object
+
+History entry capturing changes to linked comments.
 
 #### [`DesWorkspaceInsInsightDataChangedAction`](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/types/objects/des-workspace-ins-insight-data-changed-action.md) object
 

@@ -34,6 +34,7 @@ type DesWorkspaceInsInsight {
   id: ID!
   isAck: Boolean!
   name: String!
+  relatedComments: [DesWorkspaceInsInsightCommentLink!]!
   relatedEntities: DesWorkspaceInsRelatedEntities!
   relatedTasks: DesWorkspaceInsRelatedTasks!
   severity: String!
@@ -69,6 +70,10 @@ Indicates whether the insight has been acknowledged.
 #### `name` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 Human-readable name of the insight.
+
+#### `relatedComments` · [`[DesWorkspaceInsInsightCommentLink!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/types/objects/des-workspace-ins-insight-comment-link.md) non-null object
+
+Comments created while handling this insight.
 
 #### `relatedEntities` · [`DesWorkspaceInsRelatedEntities!`](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/types/objects/des-workspace-ins-related-entities.md) non-null object
 

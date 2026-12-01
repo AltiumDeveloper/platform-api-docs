@@ -18,6 +18,7 @@ User action parameters applied to an insight update.
 ```graphql
 input DesWorkspaceInsInsightUserActionInput {
   isAck: Boolean
+  newCommentIds: [ID!]
   newTaskIds: [ID!]
   status: String
 }
@@ -28,6 +29,10 @@ input DesWorkspaceInsInsightUserActionInput {
 #### `isAck` · [`Boolean`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) scalar
 
 Whether the insight is acknowledged by the user.
+
+#### `newCommentIds` · [`[ID!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) list scalar
+
+Comments created while handling the insight.
 
 #### `newTaskIds` · [`[ID!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) list scalar
 

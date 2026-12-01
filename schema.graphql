@@ -5254,6 +5254,8 @@ type DesWorkspaceInsInsight {
   isAck: Boolean!
   "Human-readable name of the insight."
   name: String!
+  "Comments created while handling this insight."
+  relatedComments: [DesWorkspaceInsInsightCommentLink!]!
   "Resources related to this insight (projects, BOMs, parts, etc.)."
   relatedEntities: DesWorkspaceInsRelatedEntities!
   "Tasks and requests associated with this insight."
@@ -5292,6 +5294,20 @@ type DesWorkspaceInsInsightBomReleaseLink {
   created: DesWorkspaceInsUserActionTimestamp!
   "Identifier of the related resource."
   id: ID!
+}
+
+"Link to a comment created while handling the insight."
+type DesWorkspaceInsInsightCommentLink {
+  "Information about when and by whom the link was created."
+  created: DesWorkspaceInsUserActionTimestamp!
+  "Identifier of the related resource."
+  id: ID!
+}
+
+"History entry capturing changes to linked comments."
+type DesWorkspaceInsInsightCommentLinksChangedAction {
+  "Comments that were added to the insight."
+  newComments: [ID!]!
 }
 
 "Link to a component associated with the insight."
@@ -13177,7 +13193,7 @@ union DesAnnotationBinding = DesAnnotationDocumentBinding | DesAnnotationRelease
 union DesUnionPayload = DesComponent | DesErrorPayload
 
 "Union marker for actions recorded in an insight's history."
-union DesWorkspaceInsInsightHistoryAction = DesWorkspaceInsInsightSeverityChangedAction | DesWorkspaceInsInsightEntityLinksChangedAction | DesWorkspaceInsInsightStatusChangedAction | DesWorkspaceInsInsightTaskLinksChangedAction | DesWorkspaceInsInsightDataChangedAction
+union DesWorkspaceInsInsightHistoryAction = DesWorkspaceInsInsightSeverityChangedAction | DesWorkspaceInsInsightEntityLinksChangedAction | DesWorkspaceInsInsightStatusChangedAction | DesWorkspaceInsInsightTaskLinksChangedAction | DesWorkspaceInsInsightCommentLinksChangedAction | DesWorkspaceInsInsightDataChangedAction
 
 union GloAddAppClientSecretError = GloAppNotFoundError | GloAppMissingOAuthClientError | GloAppDeletedError | GloAppClientSecretNotAddedError
 
@@ -15951,6 +15967,8 @@ input DesWorkspaceInsInsightTypesSettingsInputGqlInput {
 input DesWorkspaceInsInsightUserActionInput {
   "Whether the insight is acknowledged by the user."
   isAck: Boolean
+  "Comments created while handling the insight."
+  newCommentIds: [ID!]
   "Tasks created while handling the insight."
   newTaskIds: [ID!]
   "New status to apply to the insight."
