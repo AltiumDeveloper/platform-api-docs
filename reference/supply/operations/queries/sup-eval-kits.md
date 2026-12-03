@@ -9,7 +9,7 @@ deprecated: false
 
 # supEvalKits
 
-List a evaluation kits.
+List evaluation kits. Returns only active evaluation kits by default; set filter.statuses to a list of statuses, or to an empty list to include all statuses.
 
 ### Type
 

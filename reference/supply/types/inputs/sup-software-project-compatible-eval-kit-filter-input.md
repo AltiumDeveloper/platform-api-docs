@@ -19,6 +19,7 @@ Represents the filter for searching compatible software projects.
 input SupSoftwareProjectCompatibleEvalKitFilterInput {
   evalKitIds: [ID!]
   q: String
+  statuses: [SupEvalKitStatus!]
 }
 ```
 
@@ -31,3 +32,7 @@ Searches by evaluation kit identifiers.
 #### `q` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
 Searches by important fields (evaluation kit title, evaluation kit description).
+
+#### `statuses` · [`[SupEvalKitStatus!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/enums/sup-eval-kit-status.md) list enum
+
+Filter by evaluation kit statuses. Defaults to \[ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses.

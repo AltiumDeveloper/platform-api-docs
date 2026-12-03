@@ -23,7 +23,7 @@ input SupEvalKitSearchFilterInput {
   partIds: [String!]
   q: String
   refDesignIds: [ID!]
-  status: SupEvalKitStatus
+  statuses: [SupEvalKitStatus!]
   title: String
 }
 ```
@@ -54,9 +54,9 @@ Searches by important fields (title, description).
 
 Searches by reference design identifiers.
 
-#### `status` · [`SupEvalKitStatus`](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/enums/sup-eval-kit-status.md) enum
+#### `statuses` · [`[SupEvalKitStatus!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/enums/sup-eval-kit-status.md) list enum
 
-Filter by evaluation kit status if specified.
+Filter by evaluation kit statuses. Defaults to \[ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses.
 
 #### `title` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 

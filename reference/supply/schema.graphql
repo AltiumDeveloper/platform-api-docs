@@ -1,4 +1,4 @@
-# Altium 365 API — Supply schema slice (~30345 tokens)
+# Altium 365 API — Supply schema slice (~31756 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -27,7 +27,7 @@ type Query {
   ): SupEvalKitConnection
   "List all available evaluation kit parameter definitions."
   supEvalKitParameterInfos: [SupEvalKitParameterInfo!]!
-  "List a evaluation kits."
+  "List evaluation kits. Returns only active evaluation kits by default; set filter.statuses to a list of statuses, or to an empty list to include all statuses."
   supEvalKits(
     "Optional structured filter input for searching."
     filter: SupEvalKitFilterInput
@@ -86,6 +86,8 @@ type Query {
     order: [SupEvalKitSoftwareProjectToolchainSortInput!]
     where: SupEvalKitSoftwareProjectToolchainFilterInput
   ): SupEvalKitSoftwareProjectToolchainConnection
+  "Retrieves the status of tasks, for example the artifact generation started by upserting project sources. Returns one entry per task id, in the same order; the entry is null when the task does not exist."
+  supEvalKitTaskStatuses(taskIds: [String!]!): [SupEvalKitTaskStatusPayload]!
   "Get a specific part group by its unique identifier (GRID)."
   supPartGroupById(id: ID!): SupPartGroup!
   "Get a part group by the ID of the part."
@@ -269,6 +271,8 @@ type Mutation {
   supEvalKitUpdateEvalKit(input: SupEvalKitUpdateEvalKitInput!): SupEvalKitUpdateEvalKitPayload!
   "Update the status of an evaluation kit."
   supEvalKitUpdateEvalKitStatus(input: SupEvalKitUpdateEvalKitStatusInput!): SupEvalKitUpdateEvalKitStatusPayload!
+  "Insert or update project sources of a software project compatible evaluation kit. A project source is identified by type, device family, toolchain, toolchain version and framework (CMAKE and RASC_CMAKE count as the same type); a match is updated, otherwise a new project source is added. SDM generation is started for every project source."
+  supEvalKitUpsertCompatibleEvalKitProjectSources(input: SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput!): SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload!
   "Create a new software project."
   supSoftwareProjectCreateSoftwareProject(input: SupSoftwareProjectCreateSoftwareProjectInput!): SupSoftwareProjectCreateSoftwareProjectPayload!
   "Delete a software project."
@@ -618,6 +622,18 @@ type SupEvalKitSortPreviewImagesPayload {
   errors: [SupEvalKitSortPreviewImagesError!]
 }
 
+"The status of a task, for example the artifact generation of a project source."
+type SupEvalKitTaskStatusPayload {
+  "When the task was created."
+  createdAt: DateTime!
+  "The identifier of the task."
+  id: String!
+  "The status of the task."
+  status: SupEvalKitTaskStatus!
+  "When the task was last updated."
+  updatedAt: DateTime!
+}
+
 "Payload returned after unsetting the main reference design of an evaluation kit."
 type SupEvalKitUnsetMainRefDesignPayload {
   errors: [SupEvalKitUnsetMainRefDesignError!]
@@ -633,6 +649,25 @@ type SupEvalKitUpdateEvalKitPayload {
 "Payload associated with updating the status of an evaluation kit."
 type SupEvalKitUpdateEvalKitStatusPayload {
   errors: [SupEvalKitUpdateEvalKitStatusError!]
+}
+
+"Payload returned after inserting or updating project sources."
+type SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload {
+  errors: [SupEvalKitUpsertCompatibleEvalKitProjectSourcesError!]
+  "One result per project source of the request, in request order."
+  projectSources: [SupEvalKitUpsertedCompatibleEvalKitProjectSource!]
+  "Return true if operation succeeded."
+  success: Boolean
+}
+
+"The result of one inserted or updated project source."
+type SupEvalKitUpsertedCompatibleEvalKitProjectSource {
+  "The identifier of the inserted or updated project source."
+  projectSourceId: String!
+  "The reference sent with the project source, or an empty string when none was sent."
+  reference: String!
+  "The task identifier of the artifact generation for this project source. Null when the task could not be queued."
+  taskId: String
 }
 
 type SupImage {
@@ -1699,6 +1734,8 @@ union SupEvalKitUpdateEvalKitError = SupEvalKitOperationFailedError | SupEvalKit
 
 union SupEvalKitUpdateEvalKitStatusError = SupEvalKitOperationFailedError | SupEvalKitNotFoundError
 
+union SupEvalKitUpsertCompatibleEvalKitProjectSourcesError = SupEvalKitOperationFailedError | SupEvalKitNotFoundError
+
 union SupSoftwareProjectCreateSoftwareProjectError = SupSoftwareProjectOperationFailedError
 
 union SupSoftwareProjectDeleteSoftwareProjectError = SupSoftwareProjectOperationFailedError | SupSoftwareProjectNotFoundError
@@ -1796,6 +1833,8 @@ input SupEvalKitByRefDesignFilterInput {
   partIds: [String!]
   "Searches by important fields (title, description)."
   q: String
+  "Filter by evaluation kit statuses. Defaults to [ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses."
+  statuses: [SupEvalKitStatus!] = [ACTIVE]
   "Searches by title."
   title: String
 }
@@ -1894,6 +1933,8 @@ input SupEvalKitFileInput {
 input SupEvalKitFilterInput {
   "Filter by a list of publisher (company) identifiers if specified."
   publisherIds: [String!]
+  "Filter by evaluation kit statuses. Defaults to [ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses."
+  statuses: [SupEvalKitStatus!] = [ACTIVE]
 }
 
 "Input type for ordering."
@@ -1947,8 +1988,8 @@ input SupEvalKitSearchFilterInput {
   q: String
   "Searches by reference design identifiers."
   refDesignIds: [ID!]
-  "Filter by evaluation kit status if specified."
-  status: SupEvalKitStatus
+  "Filter by evaluation kit statuses. Defaults to [ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses."
+  statuses: [SupEvalKitStatus!] = [ACTIVE]
   "Searches by title."
   title: String
 }
@@ -2091,6 +2132,48 @@ input SupEvalKitUpdateSoftwareProjectCompatibleEvalKitInput {
   newProjectSources: [SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput!]
 }
 
+"A project source to insert or update."
+input SupEvalKitUpsertCompatibleEvalKitProjectSourceInput {
+  "The artifact version, e.g. fsp_6.4.0. It is not used to find an existing project source: a different version updates it."
+  artifactVersion: String!
+  "The device family of the project source."
+  family: SupSoftwareProjectEvalKitProjectSourceDeviceFamily!
+  "The driver framework of the project source."
+  framework: SupSoftwareProjectEvalKitProjectSourceFramework!
+  "Optional label returned unchanged with the result of this project source. A GUID is recommended. Must be unique within the request."
+  reference: String
+  "The zip file of the project source. It must contain a .project file (its name is used as the project name) and a configuration.xml file."
+  sourceFile: SupEvalKitUpsertProjectSourceFileInput!
+  "The toolchain name, as listed by the toolchains query. Names are not case-sensitive."
+  toolchain: String!
+  "The supported version string from the toolchain catalog. Must belong to the selected toolchain."
+  toolchainVersion: String!
+  "The project source type. CMAKE and RASC_CMAKE identify the same project source. E2STUDIO is deprecated but still accepted."
+  type: SupSoftwareProjectEvalKitProjectSourceType!
+}
+
+"Input for inserting or updating project sources of a software project compatible evaluation kit."
+input SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput {
+  "The unique identifier of the evaluation kit."
+  evalKitId: ID!
+  "The project sources to insert or update. Results are returned in the same order."
+  projectSources: [SupEvalKitUpsertCompatibleEvalKitProjectSourceInput!]!
+  "The unique identifier of the software project."
+  softwareProjectId: ID!
+}
+
+"The zip file of a project source and, optionally, the file service region that holds it."
+input SupEvalKitUpsertProjectSourceFileInput {
+  "The nexar file service identifier of the file."
+  fileId: String!
+  "The file’s name with extension included (e.g., example.json, image.jpg)."
+  fileName: String!
+  "Optional name of the Nexar file service region (workspace location) that holds the file. When omitted, the default region selection is used."
+  fileServiceRegion: String
+  "The type of the file."
+  fileType: String!
+}
+
 "Input for filtering reference designs by additional conditions."
 input SupRefDesignFilterInput {
   "Filter by a list of application identifiers if specified."
@@ -2137,6 +2220,8 @@ input SupSoftwareProjectCompatibleEvalKitFilterInput {
   evalKitIds: [ID!]
   "Searches by important fields (evaluation kit title, evaluation kit description)."
   q: String
+  "Filter by evaluation kit statuses. Defaults to [ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses."
+  statuses: [SupEvalKitStatus!] = [ACTIVE]
 }
 
 "Input type for sorting."
@@ -2941,6 +3026,26 @@ enum SupEvalKitStatus {
   REVIEWING
   "Evaluation kit data has been submitted and awaits review."
   SUBMITTED
+}
+
+"The status of a task."
+enum SupEvalKitTaskStatus {
+  "The task was aborted."
+  ABORTED
+  "The task finished successfully."
+  COMPLETED
+  "The task failed."
+  ERROR
+  "Some parts of the task succeeded and some failed."
+  PARTIAL_SUCCESS
+  "The task is waiting to start."
+  PENDING
+  "The task is running."
+  PROCESSING
+  "The status of the task is unknown."
+  UNKNOWN
+  "The task finished with a warning."
+  WARNING
 }
 
 "Valid document types for Part Family documentation."

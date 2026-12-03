@@ -50,10 +50,10 @@ Look up entities by identifier:
 
 | Kind | Items | Experimental |
 | - | - | - |
-| Queries | 40 | 0 |
-| Mutations | 46 | 0 |
-| Objects | 128 | 0 |
-| Inputs | 108 | 0 |
-| Enums | 21 | 0 |
+| Queries | 41 | 0 |
+| Mutations | 47 | 0 |
+| Objects | 131 | 0 |
+| Inputs | 111 | 0 |
+| Enums | 22 | 0 |
 | Interfaces | 1 | 0 |
-| Unions | 48 | 0 |
+| Unions | 49 | 0 |
