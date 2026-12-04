@@ -18047,6 +18047,10 @@ input SupEvalKitFileInput {
 
 "Input for filtering evaluation kits by additional conditions."
 input SupEvalKitFilterInput {
+  "Filter for evaluation kit that have any compatible software project associated if specified."
+  hasCompatibleSoftwareProjects: Boolean
+  "Filter for evaluation kit that have any valid reference design associated if specified."
+  hasRefDesigns: Boolean
   "Filter by a list of publisher (company) identifiers if specified."
   publisherIds: [String!]
   "Filter by evaluation kit statuses. Defaults to [ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses."
@@ -18094,6 +18098,8 @@ input SupEvalKitRemoveSoftwareProjectCompatibleEvalKitInput {
 input SupEvalKitSearchFilterInput {
   "Searches by description."
   description: String
+  "Filter for evaluation kit that have any compatible software project associated if specified."
+  hasCompatibleSoftwareProjects: Boolean
   "Filter for evaluation kit that have any valid reference design associated if specified."
   hasRefDesigns: Boolean
   "Searches by evaluation kit identifiers."

@@ -17,12 +17,22 @@ Input for filtering evaluation kits by additional conditions.
 
 ```graphql
 input SupEvalKitFilterInput {
+  hasCompatibleSoftwareProjects: Boolean
+  hasRefDesigns: Boolean
   publisherIds: [String!]
   statuses: [SupEvalKitStatus!]
 }
 ```
 
 ### Fields
+
+#### `hasCompatibleSoftwareProjects` · [`Boolean`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) scalar
+
+Filter for evaluation kit that have any compatible software project associated if specified.
+
+#### `hasRefDesigns` · [`Boolean`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) scalar
+
+Filter for evaluation kit that have any valid reference design associated if specified.
 
 #### `publisherIds` · [`[String!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) list scalar
 

@@ -18,6 +18,7 @@ Represents the filter for searching evaluation kits.
 ```graphql
 input SupEvalKitSearchFilterInput {
   description: String
+  hasCompatibleSoftwareProjects: Boolean
   hasRefDesigns: Boolean
   ids: [ID!]
   partIds: [String!]
@@ -33,6 +34,10 @@ input SupEvalKitSearchFilterInput {
 #### `description` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
 Searches by description.
+
+#### `hasCompatibleSoftwareProjects` · [`Boolean`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) scalar
+
+Filter for evaluation kit that have any compatible software project associated if specified.
 
 #### `hasRefDesigns` · [`Boolean`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) scalar
 
