@@ -58,6 +58,12 @@
 - [DesignRegisterUploadPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-register-upload-payload.md) [EXPERIMENTAL]
 - [DesignRuleCheckExecuteOnUploadPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-execute-on-upload-payload.md) [EXPERIMENTAL]
 - [DesignRuleCheckExecutePayload](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-execute-payload.md) [EXPERIMENTAL]
+- [DesignRuleCheckScriptGeneration](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation.md): A request to write a script from a natural language description, with its outcome.
+- [DesignRuleCheckScriptGenerationError](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-error.md): The reason a script generation failed.
+- [DesignRuleCheckScriptGenerationExecutePayload](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-execute-payload.md): The result of requesting a script generation.
+- [DesignRuleCheckScriptGenerationFeatureDisabledError](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-feature-disabled-error.md): The feature is not available for the workspace, for example because it is not licensed.
+- [DesignRuleCheckScriptGenerationInvalidPromptError](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-invalid-prompt-error.md): The prompt is missing or does not meet the requirements.
+- [DesignRuleCheckScriptGenerationInvalidScriptKindError](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-invalid-script-kind-error.md): The script kind is not one of the kinds the service writes scripts of.
 - [DesIpc2581](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-ipc-2581.md): IPC 2581 information.
 - [DesLayerProperty](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-layer-property.md): A property describing a layer.
 - [DesManufacturePackage](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-manufacture-package.md): Information about the manufacture package.
@@ -102,6 +108,8 @@
 - [RuleViolationRectangle](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-rectangle.md): Represents an axis-aligned bounding rectangle associated with a rule violation. [EXPERIMENTAL]
 - [RuleViolationRelatedObject](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-related-object.md): Represents a design object related to a rule violation. [EXPERIMENTAL]
 - [UploadRegistrationResult](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/upload-registration-result.md) [EXPERIMENTAL]
+- [DesignRuleCheckScriptGenerationMutationError](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/interfaces/design-rule-check-script-generation-mutation-error.md): An error that a mutation reports in its payload.
+- [DesignRuleCheckScriptGenerationExecuteError](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/unions/design-rule-check-script-generation-execute-error.md): Why a script generation was not started.
 - [DesCadBendingLineInput](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/inputs/des-cad-bending-line-input.md): Input for CAD bending line.
 - [DesCadBoard3DBodyModelDataInput](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/inputs/des-cad-board-3-dbody-model-data-input.md): Input for CAD Board 3D Body Model Data.
 - [DesCadBoardAreaInput](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/inputs/des-cad-board-area-input.md): Input for CAD board area.
@@ -134,6 +142,7 @@
 - [DesignRuleCheckExecuteOnUploadInput](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/inputs/design-rule-check-execute-on-upload-input.md): Represents the input for executing rule checks on an upload. [EXPERIMENTAL]
 - [DesignRuleCheckExecutionConfigurationInput](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/inputs/design-rule-check-execution-configuration-input.md): Represents the configuration of rule check execution, allowing to override certain traits of the rule check execution. [EXPERIMENTAL]
 - [DesignRuleCheckExecutionConfigurationItemInput](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/inputs/design-rule-check-execution-configuration-item-input.md): Represents the rule check configuration for a specific rule check execution, allowing to override certain traits of the rule check execution. [EXPERIMENTAL]
+- [DesignRuleCheckScriptGenerationExecuteInput](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/inputs/design-rule-check-script-generation-execute-input.md): Describes the script to write.
 - [DesLayerFilterInput](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/inputs/des-layer-filter-input.md): Information about a specific layer in the PCB.
 - [DesPosition2DInput](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/inputs/des-position-2-dinput.md): 2D positional information in mm and mils.
 - [DesProjectFilterInput](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/inputs/des-project-filter-input.md): A project manages all development stages of the PCB/PCA product lifecycle.

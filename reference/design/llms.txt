@@ -1,7 +1,7 @@
 # Design — Altium 365 API
 > Hardware projects, design data, rule checks, comparisons and project releases.
 
-Concepts: [design](https://altiumdeveloper.github.io/cdm/subsets/design/). Schema slice: [schema.graphql](https://altiumdeveloper.github.io/platform-api-docs/reference/design/schema.graphql) (~31209 tokens). Overview: [overview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/overview.md).
+Concepts: [design](https://altiumdeveloper.github.io/cdm/subsets/design/). Schema slice: [schema.graphql](https://altiumdeveloper.github.io/platform-api-docs/reference/design/schema.graphql) (~32307 tokens). Overview: [overview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/overview.md).
 
 ## Entities
 - [DesDesignItem](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-design-item.md): PCB Component — A component as placed on a board: its footprint instance with position, rotation, side and pads. Via: DesPcb.designItems, DesSchematic.designItems
@@ -57,6 +57,7 @@ Concepts: [design](https://altiumdeveloper.github.io/cdm/subsets/design/). Schem
 - [design.ruleCheckExecution.byDesignIdCombinedErc](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/design/rule-check-execution/by-design-id-combined-erc.md): Retrieves combined custom and default ERC results for a design. [EXPERIMENTAL]
 - [design.ruleCheckExecution.byReleaseIdAggregated](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/design/rule-check-execution/by-release-id-aggregated.md): Retrieves the aggregated rule check results for a design. [EXPERIMENTAL]
 - [design.ruleCheckExecution.byReleaseIdCombinedErc](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/design/rule-check-execution/by-release-id-combined-erc.md): Retrieves combined custom and default ERC results for a design release. [EXPERIMENTAL]
+- [design.ruleCheckScriptGeneration.byGenerationId](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/design/rule-check-script-generation/by-generation-id.md): Returns the script generation with the given identifier, or `null` when there is none, it has expired or another user started it.
 - [desProjectCollaborationLatestRevision](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/des-project-collaboration-latest-revision.md): The project latest ECAD, MCAD or ESD revision.
 - [desProjectCollaborationRevisions](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/des-project-collaboration-revisions.md): The project ECAD, MCAD or ESD revisions returned by pages.
 - [desProjectCollaborationSimulationLatestRevision](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/des-project-collaboration-simulation-latest-revision.md): *PROTOTYPE, SUBJECT TO CHANGE*
@@ -71,6 +72,7 @@ Concepts: [design](https://altiumdeveloper.github.io/cdm/subsets/design/). Schem
 - [designRegisterUpload](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/mutations/design-register-upload.md): Registers an uploaded file as a design upload. [EXPERIMENTAL]
 - [designRuleCheckExecute](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/mutations/design-rule-check-execute.md): Executes rule checks for the specified design and returns the resulting rule check execution. [EXPERIMENTAL]
 - [designRuleCheckExecuteOnUpload](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/mutations/design-rule-check-execute-on-upload.md): Executes rule checks for the specified upload and returns the resulting rule check execution. [EXPERIMENTAL]
+- [designRuleCheckScriptGenerationExecute](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/mutations/design-rule-check-script-generation-execute.md): Starts writing a Python script of the given kind from a natural language description and returns the object representing the generation process.
 - [desSetProjectRequirementsBlock](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/mutations/des-set-project-requirements-block.md): Link/unlink A365 project with requirements block component.
 - [desUpdateProjectOwner](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/mutations/des-update-project-owner.md): Updates the owner for the associated project.
 - [desUpdateProjectParameters](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/mutations/des-update-project-parameters.md): Updates parameters for the specified project (does not affect the revision).
@@ -80,4 +82,4 @@ Concepts: [design](https://altiumdeveloper.github.io/cdm/subsets/design/). Schem
 - [desUploadProject](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/mutations/des-upload-project.md): Uploads the project zip file.
 
 ## Optional
-- [All types in Design](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types.txt): one line per type (~8782 tokens)
+- [All types in Design](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types.txt): one line per type (~9332 tokens)

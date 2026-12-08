@@ -1,4 +1,4 @@
-# Altium 365 API — Platform schema slice (~33413 tokens)
+# Altium 365 API — Platform schema slice (~33537 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -1155,6 +1155,8 @@ type DesWorkspaceUser {
   id: ID!
   "Indicates whether the user is currently a member of the workspace. False if the user has been removed."
   isActive: Boolean!
+  "Indicates whether the user is a digital user (an AI agent) rather than a human."
+  isDigitalUser: Boolean!
   """
   Specifies whether the user is active within any of the workspaces. Null if the information is unavailable
   (e.g. the requester does not belong to the user's organization).
@@ -1165,6 +1167,8 @@ type DesWorkspaceUser {
   licenseFeatures: [String!]
   "A URL for a picture of this user."
   profilePicture(size: DesWorkspaceUserProfilePictureSize! = SIZE48X48): URL
+  "Tags describing the kind of user (e.g. guest, digital), to be displayed next to the user."
+  tags: [DesWorkspaceUserTag!]!
   "A specific role of this user within the workspace."
   type: DesWorkspaceUserType!
   "The workspace specific user identifier."
@@ -1200,6 +1204,14 @@ type DesWorkspaceUserPermission implements DesPermission {
   trusteePermissions: DesTrusteePermissions!
   "The workspace user to whom the permission is granted."
   user: DesWorkspaceUser!
+}
+
+"A tag describing the kind of user (e.g. guest, digital)."
+type DesWorkspaceUserTag {
+  "Stable lower-case identifier of the tag, e.g. digital."
+  hrid: String!
+  "Fallback display name, for when the client has no localization for the tag."
+  name: String!
 }
 
 type GloAddAppClientSecretPayload {

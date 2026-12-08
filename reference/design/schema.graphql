@@ -1,4 +1,4 @@
-# Altium 365 API — Design schema slice (~31209 tokens)
+# Altium 365 API — Design schema slice (~32307 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -28,8 +28,8 @@
 
 type Query {
   desComparisonHealthcheck: Boolean! @deprecated
-  "**Experimental** Gets design related queries."
-  design: DesignQueries! @experimental
+  "Gets design related queries."
+  design: DesignQueries!
   "Gets manufacture packages."
   desManufacturePackages: [DesManufacturePackage!]! @deprecated(reason: "Not implemented. Will soon be removed.")
   "Searches a project by its identifier."
@@ -148,6 +148,8 @@ type Mutation {
   designRuleCheckExecute(input: DesignRuleCheckExecuteInput!): DesignRuleCheckExecutePayload! @experimental
   "**Experimental** Executes rule checks for the specified upload and returns the resulting rule check execution."
   designRuleCheckExecuteOnUpload(input: DesignRuleCheckExecuteOnUploadInput!): DesignRuleCheckExecuteOnUploadPayload! @experimental
+  "Starts writing a Python script of the given kind from a natural language description and returns the object representing the generation process."
+  designRuleCheckScriptGenerationExecute(input: DesignRuleCheckScriptGenerationExecuteInput!): DesignRuleCheckScriptGenerationExecutePayload!
   "Link/unlink A365 project with requirements block component."
   desSetProjectRequirementsBlock(input: DesSetProjectRequirementsBlockInput!): DesSetProjectRequirementsBlockPayload!
   "Updates the owner for the associated project."
@@ -162,6 +164,14 @@ type Mutation {
   desUploadCollaborationSimulation(input: DesUploadCollaborationSimulationInput!): DesUploadCollaborationSimulationPayload!
   "Uploads the project zip file."
   desUploadProject(input: DesUploadProjectInput!): DesUploadProjectPayload!
+}
+
+"An error that a mutation reports in its payload."
+interface DesignRuleCheckScriptGenerationMutationError {
+  "A stable code to base the text shown to the user on. One of \"FEATURE_DISABLED\", \"INVALID_PROMPT\", \"INVALID_SCRIPT_KIND\"."
+  code: String!
+  "What went wrong, for diagnostics or as a fallback when the code is not translated."
+  message: String!
 }
 
 "Area in mm^2 and mils^2. Mils are one thousandth of an inch."
@@ -2221,18 +2231,20 @@ type DesignPreviewQueries @experimental {
   ): [RuleCheck]! @deprecated(reason: "Use design.ruleCheck.byIds instead.")
 }
 
-"**Experimental** Design related queries entry point."
-type DesignQueries @experimental {
+"Design related queries entry point."
+type DesignQueries {
   "**Experimental** Queries for latest available design data."
-  designData: DesignDataQueries!
+  designData: DesignDataQueries! @experimental
   "**Experimental** Queries for the latest design data generation."
-  latestGeneration: LatestGenerationQueries!
+  latestGeneration: LatestGenerationQueries! @experimental
   "**Experimental** Experimental queries for design, which are subject to change or removal without deprecation."
-  preview: DesignPreviewQueries!
+  preview: DesignPreviewQueries! @experimental
   "**Experimental** Queries for design rule checks."
-  ruleCheck: RuleCheckQueries!
+  ruleCheck: RuleCheckQueries! @experimental
   "**Experimental** Queries for design rule checks."
-  ruleCheckExecution: RuleCheckExecutionQueries!
+  ruleCheckExecution: RuleCheckExecutionQueries! @experimental
+  "Queries for the scripts that check a design against a rule written from a natural language description."
+  ruleCheckScriptGeneration: DesignRuleCheckScriptGenerationQueries!
 }
 
 "**Experimental**"
@@ -2255,6 +2267,72 @@ type DesignRuleCheckExecutePayload @experimental {
   ruleCheckExecution: RuleCheckExecution!
   "**Experimental**"
   ruleCheckExecution_Preview: RuleCheckExecution! @deprecated(reason: "Use 'ruleCheckExecution' instead.")
+}
+
+"A request to write a script from a natural language description, with its outcome."
+type DesignRuleCheckScriptGeneration {
+  "When the generation was requested."
+  createdAt: DateTime!
+  "Why no script was written. Set when the status is \"FAILED\"."
+  error: DesignRuleCheckScriptGenerationError
+  "The identifier to read the generation with."
+  generationId: String!
+  "The Python script. Set when the status is \"COMPLETED\"."
+  script: String
+  "The kind of script that was requested. One of \"ELECTRICAL_RULE_CHECK\"."
+  scriptKind: String!
+  "The workspace user who requested the generation."
+  startedByUserId: ID!
+  "Where the generation is in its life cycle. One of \"PENDING\", \"COMPLETED\", \"FAILED\"."
+  status: String!
+}
+
+"The reason a script generation failed."
+type DesignRuleCheckScriptGenerationError {
+  "Why no script was written. One of \"SCRIPT_NOT_FEASIBLE\", \"NOT_A_RULE_CHECK\", \"GENERATION_FAILED\", \"SCRIPT_TOO_LONG\", \"GENERATION_TIMEOUT\", \"MODEL_UNAVAILABLE\", \"MODEL_NOT_CONFIGURED\"."
+  code: String!
+  "What went wrong, or what the prompt is missing."
+  message: String!
+}
+
+"The result of requesting a script generation."
+type DesignRuleCheckScriptGenerationExecutePayload {
+  "Why the generation was not started. Empty when it was."
+  errors: [DesignRuleCheckScriptGenerationExecuteError!]!
+  "The started generation. Null when the errors say why it was not started."
+  ruleCheckScriptGeneration: DesignRuleCheckScriptGeneration
+}
+
+"The feature is not available for the workspace, for example because it is not licensed."
+type DesignRuleCheckScriptGenerationFeatureDisabledError implements DesignRuleCheckScriptGenerationMutationError {
+  "A stable code to base the text shown to the user on. Always \"FEATURE_DISABLED\"."
+  code: String!
+  "What went wrong, for diagnostics or as a fallback when the code is not translated."
+  message: String!
+}
+
+"The prompt is missing or does not meet the requirements."
+type DesignRuleCheckScriptGenerationInvalidPromptError implements DesignRuleCheckScriptGenerationMutationError {
+  "A stable code to base the text shown to the user on. Always \"INVALID_PROMPT\"."
+  code: String!
+  "What went wrong, for diagnostics or as a fallback when the code is not translated."
+  message: String!
+}
+
+"The script kind is not one of the kinds the service writes scripts of."
+type DesignRuleCheckScriptGenerationInvalidScriptKindError implements DesignRuleCheckScriptGenerationMutationError {
+  "A stable code to base the text shown to the user on. Always \"INVALID_SCRIPT_KIND\"."
+  code: String!
+  "What went wrong, for diagnostics or as a fallback when the code is not translated."
+  message: String!
+}
+
+type DesignRuleCheckScriptGenerationQueries {
+  "Returns the script generation with the given identifier, or `null` when there is none, it has expired or another user started it."
+  byGenerationId(
+    "The identifier of the script generation, as returned when it was started."
+    generationId: String!
+  ): DesignRuleCheckScriptGeneration
 }
 
 "**Experimental** The entry point for queries related to the latest design data generation."
@@ -2590,6 +2668,9 @@ type UploadRegistrationResult @experimental {
   "**Experimental** The identifier of the design upload."
   uploadId: String!
 }
+
+"Why a script generation was not started."
+union DesignRuleCheckScriptGenerationExecuteError = DesignRuleCheckScriptGenerationFeatureDisabledError | DesignRuleCheckScriptGenerationInvalidPromptError | DesignRuleCheckScriptGenerationInvalidScriptKindError
 
 "Input for CAD bending line."
 input DesCadBendingLineInput {
@@ -3394,6 +3475,14 @@ input DesignRuleCheckExecutionConfigurationItemInput @experimental {
   name: String
   "**Experimental** The identifier of the rule check."
   ruleCheckId: ID!
+}
+
+"Describes the script to write."
+input DesignRuleCheckScriptGenerationExecuteInput {
+  "What the script has to do, as the user describes it. At most 4000 characters."
+  prompt: String!
+  "The kind of script to write. One of \"ELECTRICAL_RULE_CHECK\"."
+  scriptKind: String!
 }
 
 "**Experimental** Represents the execution of rule checks against a design."

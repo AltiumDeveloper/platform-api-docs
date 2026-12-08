@@ -45,6 +45,7 @@
 - [DesWorkspaceMembersPermission](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-workspace-members-permission.md)
 - [DesWorkspaceTeam](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-workspace-team.md): Represents a team of collaborators in a given workspace.
 - [DesWorkspaceUserPermission](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-workspace-user-permission.md)
+- [DesWorkspaceUserTag](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-workspace-user-tag.md): A tag describing the kind of user (e.g. guest, digital).
 - [GloAddAppClientSecretPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/glo-add-app-client-secret-payload.md)
 - [GloAddAppGrantTypePayload](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/glo-add-app-grant-type-payload.md)
 - [GloAddAppRedirectUriPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/glo-add-app-redirect-uri-payload.md)

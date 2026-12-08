@@ -35,12 +35,14 @@ type DesWorkspaceUser {
   groups: [DesWorkspaceGroup!]!
   id: ID!
   isActive: Boolean!
+  isDigitalUser: Boolean!
   isOnline: Boolean
   lastName: String!
   licenseFeatures: [String!]
   profilePicture(
     size: DesWorkspaceUserProfilePictureSize! = SIZE48X48
   ): URL
+  tags: [DesWorkspaceUserTag!]!
   type: DesWorkspaceUserType!
   userId: String!
 }
@@ -74,6 +76,10 @@ The node identifier for the workspace user.
 
 Indicates whether the user is currently a member of the workspace. False if the user has been removed.
 
+#### `isDigitalUser` · [`Boolean!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) non-null scalar
+
+Indicates whether the user is a digital user (an AI agent) rather than a human.
+
 #### `isOnline` · [`Boolean`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) scalar
 
 Specifies whether the user is active within any of the workspaces. Null if the information is unavailable (e.g. the requester does not belong to the user's organization).
@@ -89,6 +95,10 @@ The license features available to this user. Null if not the current user.
 A URL for a picture of this user.
 
 ##### `size` · [`DesWorkspaceUserProfilePictureSize!`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/enums/des-workspace-user-profile-picture-size.md) non-null enum
+
+#### `tags` · [`[DesWorkspaceUserTag!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-workspace-user-tag.md) non-null object
+
+Tags describing the kind of user (e.g. guest, digital), to be displayed next to the user.
 
 #### `type` · [`DesWorkspaceUserType!`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/enums/des-workspace-user-type.md) non-null enum
 
