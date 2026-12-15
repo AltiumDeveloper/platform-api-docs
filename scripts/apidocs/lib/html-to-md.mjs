@@ -119,6 +119,11 @@ function clean(node, ctx) {
   if (node.type === 'comment' || node.type === 'doctype') return [];
   if (node.type !== 'element') return [node];
   if (DROP_TAGS.has(node.tagName) || DROP_CLASSES.some((name) => hasClass(node, name))) return [];
+  // Changelog sections: keep the heading (summary) and body in place, just drop the collapsible wrapper.
+  if (node.tagName === 'details' && hasClass(node, 'cl-section')) {
+    return node.children.flatMap((child) => (child.type === 'element' && child.tagName === 'summary' ? child.children : [child]))
+      .flatMap((child) => clean(child, ctx));
+  }
   if (node.tagName === 'details') return details(node, ctx);
   if (hasClass(node, 'theme-admonition')) return admonition(node, ctx);
   if (hasClass(node, 'theme-code-block') || node.tagName === 'pre') return codeBlock(node);

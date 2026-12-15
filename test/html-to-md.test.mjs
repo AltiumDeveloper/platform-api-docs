@@ -128,3 +128,13 @@ test('falls back to <title> for the title and fails without article content', ()
   assert.match(md, /^title: "T"$/m);
   assert.throws(() => convert('<html><body><p>nothing</p></body></html>'), /no \.theme-doc-markdown content/);
 });
+
+test('changelog sections keep their heading and body; only the collapsible wrapper goes', () => {
+  const md = convert(wrap(`<details open class="cl-section" data-level="1"><summary><h3 id="15-dec-2026">15-Dec-2026</h3></summary>
+    <details open class="cl-section" data-level="2"><summary><h4>Non-Breaking Changes (1)</h4></summary>
+      <div class="cl-entry"><span class="cl-add">+</span> Field added</div></details></details>`), 'changelog/2026');
+  assert.match(md, /^### 15-Dec-2026$/m);
+  assert.match(md, /^#### Non-Breaking Changes \(1\)$/m);
+  assert.match(md, /Field added/);
+  assert.doesNotMatch(md, /Deprecated/);
+});

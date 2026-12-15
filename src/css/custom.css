@@ -305,15 +305,37 @@ h5:hover .hash-link {
 
 /* ---------- Changelog page ---------- */
 
-/* Year switcher under the title: the current year is bold plain text, the other years are links */
-.cl-years > p { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0 0 1rem; font-size: 1.05rem; }
+/* Toolbar under the title: year switcher (current year bold plain text, other years links) + expand/collapse all */
+.cl-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+.cl-years > p { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0; font-size: 1.05rem; }
 .cl-years strong { color: var(--ifm-font-color-base); font-weight: 700; }
+.cl-toggle-all { display: flex; gap: 0.5rem; }
 
-/* Progressive indentation + spacing; .markdown prefix raises specificity over .markdown h4/.markdown h5 */
-.markdown .changelog-page h3 { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--alt-border); }
-.markdown .changelog-page h4 { font-weight: 700; border-top: 0; }
-.markdown .changelog-page h5 { padding-left: 1.5rem; font-weight: 700; margin-top: 1.2rem; margin-bottom: 0.4rem; }
-.markdown .changelog-page h6 { padding-left: 3rem; font-weight: 700; margin-top: 0.8rem; margin-bottom: 0.3rem; }
+/* Collapsible sections (date › Breaking/Non-breaking › bounded context › kind): a chevron before each heading,
+   pointing right when collapsed and down when expanded; the whole heading row toggles. */
+.changelog-page .cl-section > summary { display: flex; align-items: baseline; gap: 0.5rem; list-style: none; cursor: pointer; }
+.changelog-page .cl-section > summary::-webkit-details-marker { display: none; }
+.changelog-page .cl-section > summary::before {
+  content: '';
+  flex: none;
+  align-self: center;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid var(--ifm-font-color-secondary);
+  border-bottom: 2px solid var(--ifm-font-color-secondary);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+.changelog-page .cl-section[open] > summary::before { transform: rotate(45deg); }
+.markdown .changelog-page .cl-section > summary > :is(h3, h4, h5, h6) { margin: 0; padding: 0; border: 0; }
+.markdown .changelog-page :is(h4, h5, h6) { font-weight: 700; }
+
+/* Progressive indentation + spacing per level; dates keep their divider line */
+.changelog-page .cl-section[data-level='1'] { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--alt-border); }
+.changelog-page .cl-section[data-level='1'] > summary { margin-bottom: 1rem; }
+.changelog-page .cl-section[data-level='2'] > summary { margin: 1.25rem 0 0.5rem; }
+.changelog-page .cl-section[data-level='3'] > summary { padding-left: 1.5rem; margin: 1.2rem 0 0.4rem; }
+.changelog-page .cl-section[data-level='4'] > summary { padding-left: 3rem; margin: 0.8rem 0 0.3rem; }
 .changelog-page .cl-entry { padding-left: 4.5rem; margin: 0.15rem 0; }
 
 /* Changelog entry icons */

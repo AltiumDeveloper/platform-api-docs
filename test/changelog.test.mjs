@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { htmlToChangelog, htmlToChangelogYears, renderYearNav, renderYearPage } from '../scripts/apidocs/lib/changelog.mjs';
+import { htmlToChangelog, htmlToChangelogYears, renderYearNav, renderYearPage, wrapSections } from '../scripts/apidocs/lib/changelog.mjs';
 import { readChangelogs } from '../scripts/apidocs/llms.mjs';
 
 const trackerHtml = `<html><body>
@@ -37,6 +37,32 @@ test('htmlToChangelogYears returns no years when the HTML has no year sections',
   assert.deepEqual(years, []);
 });
 
+test('wrapSections nests sections by heading level and closes them when the level goes back up', () => {
+  const md = [
+    '### 15-Dec-2026', '', '#### Breaking', '', '##### Design', '', '###### Query', '', 'a', '',
+    '#### Non-Breaking', '', 'b', '', '### 12-Dec-2026', '', 'c',
+  ].join('\n');
+  const open = (level) => `<ChangelogSection level={${level}}>`;
+  const close = '</ChangelogSection>';
+  assert.equal(wrapSections(md), [
+    open(1), '### 15-Dec-2026',
+    open(2), '#### Breaking',
+    open(3), '##### Design',
+    open(4), '###### Query', 'a', close, close, close,
+    open(2), '#### Non-Breaking', 'b', close, close,
+    open(1), '### 12-Dec-2026', 'c', close,
+  ].join('\n\n'));
+});
+
+test('wrapSections leaves text without section headings alone', () => {
+  assert.equal(wrapSections('# Title\n\nintro'), '# Title\n\nintro');
+});
+
+test('renderYearPage wraps the entries in collapsible sections', () => {
+  const page = renderYearPage({ year: '2026', years: ['2026'], markdown: '### 15-Dec-2026\n\nentry' });
+  assert.ok(page.includes('<ChangelogSection level={1}>\n\n### 15-Dec-2026\n\nentry\n\n</ChangelogSection>'), page);
+});
+
 test('renderYearNav bolds the current year and links the others; the newest year links to the index', () => {
   const years = ['2026', '2025', '2024'];
   assert.equal(renderYearNav(years, '2025').split('\n\n')[1], '[2026](./index.mdx)\n**2025**\n[2024](./2024.mdx)');
@@ -47,8 +73,9 @@ test('renderYearPage gives year pages a stable slug and the sidebar; the index p
   const page = renderYearPage({ year: '2025', years: ['2026', '2025'], header: '# Platform API\n\nGraphQL schema changelog', markdown: 'body' });
   assert.match(page, /^---\ntitle: Changelog\n/);
   assert.match(page, /\nslug: \/changelog\/2025\ndisplayed_sidebar: docs\n---\n/);
-  assert.match(page, /<div className="changelog-page">\n\n# Platform API\n\nGraphQL schema changelog\n\n<nav className="cl-years"/);
-  assert.match(page, /<\/nav>\n\nbody\n\n<\/div>\n$/);
+  assert.match(page, /\n---\n\nimport \{ ChangelogSection, ChangelogToggleAll \} from '@site\/src\/components\/Changelog';\n\n/);
+  assert.match(page, /<div className="changelog-page">\n\n# Platform API\n\nGraphQL schema changelog\n\n<div className="cl-toolbar">\n\n<nav className="cl-years"/);
+  assert.match(page, /<\/nav>\n\n<ChangelogToggleAll \/>\n\n<\/div>\n\nbody\n\n<\/div>\n$/);
   const index = renderYearPage({ year: '2026', years: ['2026', '2025'], markdown: 'body', index: true });
   assert.ok(!index.includes('slug:') && !index.includes('displayed_sidebar'), index);
   assert.ok(index.includes('**2026**\n[2025](./2025.mdx)'), index);

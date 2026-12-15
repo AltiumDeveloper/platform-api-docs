@@ -84,7 +84,39 @@ export function renderYearNav(years, current) {
 
 // One changelog page. index.mdx shows the newest year at /changelog; every year, the newest included, also gets a
 // stable /changelog/YYYY page (kept out of the sidebar, but displayed with it).
-// The tracker's header (its H1 and subtitle) comes first and overrides the frontmatter title as the page heading.
+const SECTION_HEADING = /^(#{3,6})\s/;
+
+// Wraps each ###–###### heading and everything under it in a collapsible <ChangelogSection>, nested by heading level
+// (### date › #### Breaking/Non-breaking › ##### bounded context › ###### kind), mirroring the tracker's <details>.
+// Headings stay Markdown lines so anchors and the search index (which reads them from the source) are unchanged.
+export function wrapSections(markdown) {
+  const out = [];
+  const open = [];
+  const closeFrom = (depth) => {
+    while (open.length > 0 && open.at(-1) >= depth) {
+      open.pop();
+      out.push('', '</ChangelogSection>', '');
+    }
+  };
+  for (const line of markdown.split('\n')) {
+    const match = SECTION_HEADING.exec(line);
+    if (!match) {
+      out.push(line);
+      continue;
+    }
+    const depth = match[1].length;
+    closeFrom(depth);
+    out.push(`<ChangelogSection level={${depth - 2}}>`, '', line, '');
+    open.push(depth);
+  }
+  closeFrom(0);
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+const COMPONENTS_IMPORT = "import { ChangelogSection, ChangelogToggleAll } from '@site/src/components/Changelog';";
+
+// The tracker's header (its H1 and subtitle) comes first and overrides the frontmatter title as the page heading;
+// then the toolbar (year switcher, expand/collapse all) and the collapsible entries.
 export function renderYearPage({ year, years, header = '', markdown, index = false }) {
   const frontmatter = [
     '---',
@@ -93,6 +125,7 @@ export function renderYearPage({ year, years, header = '', markdown, index = fal
     ...(index ? [] : [`slug: /changelog/${year}`, 'displayed_sidebar: docs']),
     '---',
   ].join('\n');
-  const body = [header, renderYearNav(years, year), markdown].filter(Boolean).join('\n\n');
-  return `${frontmatter}\n\n<div className="changelog-page">\n\n${body}\n\n</div>\n`;
+  const toolbar = `<div className="cl-toolbar">\n\n${renderYearNav(years, year)}\n\n<ChangelogToggleAll />\n\n</div>`;
+  const body = [header, toolbar, wrapSections(markdown)].filter(Boolean).join('\n\n');
+  return `${frontmatter}\n\n${COMPONENTS_IMPORT}\n\n<div className="changelog-page">\n\n${body}\n\n</div>\n`;
 }
