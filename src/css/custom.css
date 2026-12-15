@@ -17,6 +17,12 @@
   color: var(--ifm-font-color-secondary);
 }
 
+/* Changelog year pages (/changelog/YYYY) aren't sidebar items, so Docusaurus doesn't mark the link active there;
+   give it the active background, as on /changelog. Docusaurus tags <html> with the doc id (changelog/YYYY). */
+html[class*=' docs-doc-id-changelog/'] .sidebar-changelog > .menu__link {
+  background: var(--alt-accent-bg);
+}
+
 /* Experimental markers */
 .sidebar-exp > .menu__link::after {
   content: 'EXP';
@@ -298,6 +304,10 @@ h5:hover .hash-link {
 }
 
 /* ---------- Changelog page ---------- */
+
+/* Year switcher under the title: the current year is bold plain text, the other years are links */
+.cl-years > p { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0 0 1rem; font-size: 1.05rem; }
+.cl-years strong { color: var(--ifm-font-color-base); font-weight: 700; }
 
 /* Progressive indentation + spacing; .markdown prefix raises specificity over .markdown h4/.markdown h5 */
 .markdown .changelog-page h3 { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--alt-border); }

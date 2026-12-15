@@ -54,11 +54,19 @@ function guideRoute({ parents, file }, frontMatter, routeBase) {
   return routePath(routeBase, dirs, folderPage ? [] : name);
 }
 
-export function readChangelog(docsDir) {
-  const changelogMdx = join(docsDir, 'changelog', 'index.mdx');
-  if (!existsSync(changelogMdx)) return null;
-  const fm = readFrontMatter(readFileSync(changelogMdx, 'utf8'));
-  return { route: 'changelog', path: changelogMdx, title: fm.title ?? 'Changelog', description: fm.description ?? '' };
+// Changelog pages, newest year first: the per-year pages (changelog/YYYY) when present, since index.mdx duplicates the
+// newest of them; otherwise index.mdx alone (placeholder or single-page fallback). Empty when there is no changelog.
+export function readChangelogs(docsDir) {
+  const dir = join(docsDir, 'changelog');
+  if (!existsSync(dir)) return [];
+  const page = (file, route) => {
+    const path = join(dir, file);
+    const fm = readFrontMatter(readFileSync(path, 'utf8'));
+    return { route, path, title: fm.title ?? 'Changelog', description: fm.description ?? '' };
+  };
+  const years = readdirSync(dir).filter((file) => /^\d{4}\.mdx$/.test(file)).sort().reverse();
+  if (years.length > 0) return years.map((file) => page(file, `changelog/${file.slice(0, 4)}`));
+  return existsSync(join(dir, 'index.mdx')) ? [page('index.mdx', 'changelog')] : [];
 }
 
 // Hand-written guides in sidebar order: top-level guides first, then each subfolder (by its number prefix, then
@@ -117,7 +125,7 @@ export function runLlms({
   const contexts = manifest.contexts;
   const contextById = new Map(contexts.map((context) => [context.id, context]));
   const guides = readGuides(guidesDir);
-  const changelog = readChangelog(dirname(guidesDir));
+  const changelogs = readChangelogs(dirname(guidesDir));
 
   // 1. Clean .md pages.
   const markdown = new Map();
@@ -131,7 +139,7 @@ export function runLlms({
   const flags = { experimental: false, deprecated: false };
   convert('', { bounded_context: 'none', kind: 'overview', ...flags });
   for (const guide of guides) convert(guide.route, { bounded_context: 'none', kind: 'guide', ...flags });
-  if (changelog) convert(changelog.route, { bounded_context: 'none', kind: 'guide', ...flags });
+  for (const changelog of changelogs) convert(changelog.route, { bounded_context: 'none', kind: 'guide', ...flags });
   for (const context of contexts) convert(`reference/${context.slug}/overview`, { bounded_context: context.title, kind: 'overview', ...flags });
   for (const page of pages) {
     convert(page.url.replace(/^\/+/, ''), {
@@ -165,7 +173,7 @@ export function runLlms({
   // 3. llms-full.txt: guides, changelog, then each context (overview, operations, types, deprecated), each page with its front matter.
   const fullRoutes = [
     ...guides.map((guide) => guide.route),
-    ...(changelog ? [changelog.route] : []),
+    ...changelogs.map((changelog) => changelog.route),
     ...contexts.flatMap((context) => [
       `reference/${context.slug}/overview`,
       ...orderedPages(pages, context.id).map((page) => page.url.replace(/^\/+/, '')),
@@ -176,7 +184,7 @@ export function runLlms({
   tokens.full = estimateTokens(full);
 
   // 4. Root llms.txt.
-  const root = renderRootIndex({ contexts, guides, changelog, siteUrl, schemaTokens: estimateTokens(sdl), fullTokens: tokens.full });
+  const root = renderRootIndex({ contexts, guides, changelogs, siteUrl, schemaTokens: estimateTokens(sdl), fullTokens: tokens.full });
   write(join(buildDir, 'llms.txt'), root);
   tokens.root = estimateTokens(root);
   return { pages: markdown.size, tokens };
