@@ -193,7 +193,10 @@ export function search(index, records, query, options = {}) {
   };
   const hits = index.search(text, {
     boost: BOOST,
-    prefix: (term) => term.length >= 2,
+    // The leading two-letter word of a longer query term (`in` of IN_PROGRESS) is not a prefix of its own: the whole
+    // term already matches as a prefix, and `in*` would match "installing" in descriptions and outrank exact names.
+    prefix: (term, _i, terms) => term.length >= 3
+      || (term.length === 2 && !terms.some((other) => other.length > 2 && other.startsWith(term))),
     fuzzy: (term) => (term.length >= 5 ? 0.2 : false),
     combineWith: 'OR',
     filter,
@@ -227,7 +230,9 @@ export function search(index, records, query, options = {}) {
     if (currentContext !== null && record.c === currentContext) score *= 1.25;
     return { record, score, terms: hit.terms };
   });
-  scored.sort((a, b) => b.score - a.score || a.record.n.length - b.record.n.length);
+  // On a tie, stable beats experimental (IN_PROGRESS of DesTaskStatus before the one of an experimental enum).
+  scored.sort((a, b) => b.score - a.score || a.record.n.length - b.record.n.length
+    || (a.record.f & FLAG_EXPERIMENTAL) - (b.record.f & FLAG_EXPERIMENTAL));
   // The long tail of a broad OR query (one fuzzy word out of three in a description) is noise, and it inflates the
   // result counts: dropTail keeps what scores within 2% of the best.
   return dropTail(scored).slice(0, limit);
