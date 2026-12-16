@@ -22,6 +22,8 @@ input SolUpdateSolutionInput {
   name: String
   parameterBundle: String
   previewUrl: String @deprecated
+  primaryEsdId: ID
+  primaryHardwareProjectId: ID
   runScaffolding: Boolean
   solutionTemplateId: ID
 }
@@ -40,6 +42,10 @@ input SolUpdateSolutionInput {
 #### `name` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
 #### `parameterBundle` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
+
+#### `primaryEsdId` · [`ID`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) scalar
+
+#### `primaryHardwareProjectId` · [`ID`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) scalar
 
 #### `runScaffolding` · [`Boolean`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) scalar
 

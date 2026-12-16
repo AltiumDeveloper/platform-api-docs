@@ -36,6 +36,9 @@ type SolSolution {
   evalKitId: ID
   flowType: String
   folderId: String!
+  genericSolutionItems(
+    includeItemsWithDedicatedFields: Boolean! = false
+  ): [SolGenericSolutionItem!]!
   hardwareProjects: [DesProject!]!
   id: ID!
   isScaffolding: Boolean!
@@ -49,6 +52,8 @@ type SolSolution {
   parameterBundleValues: [SolParameterBundleValue!]
   permissions: [DesPermission!]
   previewUrl: String!
+  primaryEsdId: ID
+  primaryHardwareProjectId: ID
   sharedWith: [DesWorkspaceUser!]!
   simulations: [SftSimSimulation!]!
   softwareProjects: [SftSoftwareProject!]!
@@ -82,6 +87,14 @@ ESD documents associated with the solution.
 #### `flowType` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
 #### `folderId` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
+
+#### `genericSolutionItems` · [`[SolGenericSolutionItem!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/sol-generic-solution-item.md) non-null object
+
+Items linked to the solution in a uniform shape. By default only items of entity types that have no dedicated field on the solution are returned.
+
+##### `includeItemsWithDedicatedFields` · [`Boolean!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) non-null scalar
+
+Also return items that have a dedicated field on the solution, such as hardware projects. They keep the ids used by those fields.
 
 #### `hardwareProjects` · [`[DesProject!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-project.md) non-null object Design
 
@@ -118,6 +131,10 @@ Collection of the solution's permissions.
 #### `previewUrl` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 Relative URL for the preview image. Ensure you use the appropriate workspace domain when constructing the full URL.
+
+#### `primaryEsdId` · [`ID`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) scalar
+
+#### `primaryHardwareProjectId` · [`ID`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) scalar
 
 #### `sharedWith` · [`[DesWorkspaceUser!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-workspace-user.md) non-null object
 

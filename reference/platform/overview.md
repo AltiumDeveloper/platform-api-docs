@@ -62,7 +62,7 @@ Look up entities by identifier:
 | - | - | - |
 | Queries | 52 | 3 |
 | Mutations | 83 | 3 |
-| Objects | 207 | 8 |
+| Objects | 208 | 8 |
 | Inputs | 111 | 4 |
 | Enums | 22 | 2 |
 | Interfaces | 5 | 1 |

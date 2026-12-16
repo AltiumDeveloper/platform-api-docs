@@ -1,4 +1,4 @@
-# Altium 365 API — Platform schema slice (~33719 tokens)
+# Altium 365 API — Platform schema slice (~34094 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -2295,6 +2295,27 @@ type SolDeleteSolutionPayload {
   isDeleted: Boolean!
 }
 
+type SolGenericSolutionItem {
+  createdAt: DateTime!
+  description: String
+  "Explorer entity type of the item, for example 'Software'."
+  entityType: String!
+  id: ID!
+  "Vault GUID of the item. It can differ from the last part of the id, for example for requirements projects."
+  itemGuid: String!
+  modifiedAt: DateTime
+  "Display name of the item."
+  name: String!
+  "Item's owner."
+  owner: DesWorkspaceUser
+  "URL for the item's preview image, or null if its entity type has none. Relative URLs must be resolved against the appropriate workspace domain."
+  previewUrl: String
+  "URL of an endpoint that returns the data for the item's preview tile, or null if its entity type has none. The response is not an image. Relative URLs must be resolved against the appropriate workspace domain."
+  tilePreviewUrl: String
+  "Relative URL of the item's page. Ensure you use the appropriate workspace domain when constructing the full URL."
+  url: String!
+}
+
 type SolLinkItemToSolutionPayload {
   isSuccess: Boolean!
 }
@@ -2322,6 +2343,11 @@ type SolSolution {
   evalKitId: ID
   flowType: String
   folderId: String!
+  "Items linked to the solution in a uniform shape. By default only items of entity types that have no dedicated field on the solution are returned."
+  genericSolutionItems(
+    "Also return items that have a dedicated field on the solution, such as hardware projects. They keep the ids used by those fields."
+    includeItemsWithDedicatedFields: Boolean! = false
+  ): [SolGenericSolutionItem!]!
   "Hardware projects associated with the solution."
   hardwareProjects: [DesProject!]!
   id: ID!
@@ -2341,6 +2367,8 @@ type SolSolution {
   permissions: [DesPermission!]
   "Relative URL for the preview image. Ensure you use the appropriate workspace domain when constructing the full URL."
   previewUrl: String!
+  primaryEsdId: ID
+  primaryHardwareProjectId: ID
   "Workspace users with whom the solution has been shared."
   sharedWith: [DesWorkspaceUser!]!
   "Simulations associated with the solution."
@@ -3538,6 +3566,8 @@ input SolCreateSolutionInput {
   name: String!
   parameterBundle: String
   previewUrl: String @deprecated(reason: "The field is being removed as it is no longer required and does not serve any functional purpose in the current API design.")
+  primaryEsdId: ID
+  primaryHardwareProjectId: ID
   runScaffolding: Boolean
   sharedWith: [String!]
   solutionFolderName: String
@@ -3605,6 +3635,8 @@ input SolUpdateSolutionInput {
   name: String
   parameterBundle: String
   previewUrl: String @deprecated(reason: "The field is being removed as it is no longer required and does not serve any functional purpose in the current API design.")
+  primaryEsdId: ID
+  primaryHardwareProjectId: ID
   runScaffolding: Boolean
   solutionTemplateId: ID
 }

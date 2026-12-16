@@ -24,6 +24,8 @@ input SolCreateSolutionInput {
   name: String!
   parameterBundle: String
   previewUrl: String @deprecated
+  primaryEsdId: ID
+  primaryHardwareProjectId: ID
   runScaffolding: Boolean
   sharedWith: [String!]
   solutionFolderName: String
@@ -48,6 +50,10 @@ Items to link to the solution on creation. The solution is not created if any of
 #### `name` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 #### `parameterBundle` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
+
+#### `primaryEsdId` · [`ID`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) scalar
+
+#### `primaryHardwareProjectId` · [`ID`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) scalar
 
 #### `runScaffolding` · [`Boolean`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) scalar
 
