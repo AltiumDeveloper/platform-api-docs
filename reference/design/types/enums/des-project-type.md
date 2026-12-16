@@ -17,8 +17,11 @@ Type of project.
 
 ```graphql
 enum DesProjectType {
+  EAGLE_PROJECT
   HARNESS_DESIGN
+  KICAD_PROJECT
   NONE
+  ORCAD_PROJECT
   PCB_PROJECT
   SYSTEM_DESIGN
 }
@@ -26,9 +29,15 @@ enum DesProjectType {
 
 ### Values
 
+#### `EAGLE_PROJECT`
+
 #### `HARNESS_DESIGN`
 
+#### `KICAD_PROJECT`
+
 #### `NONE`
+
+#### `ORCAD_PROJECT`
 
 #### `PCB_PROJECT`
 

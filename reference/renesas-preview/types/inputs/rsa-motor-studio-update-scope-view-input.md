@@ -21,13 +21,13 @@ deprecated: false
 
 ```graphql
 input RsaMotorStudioUpdateScopeViewInput {
-  channelIndexes: [Int!]!
+  channels: [RsaMotorStudioScopeViewChannelInput!]!
   viewId: String
 }
 ```
 
 ### Fields
 
-#### `channelIndexes` · [`[Int!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/int.md) non-null scalar
+#### `channels` · [`[RsaMotorStudioScopeViewChannelInput!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/inputs/rsa-motor-studio-scope-view-channel-input.md) non-null input
 
 #### `viewId` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar

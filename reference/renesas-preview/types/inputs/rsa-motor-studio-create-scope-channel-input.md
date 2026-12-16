@@ -21,22 +21,13 @@ deprecated: false
 
 ```graphql
 input RsaMotorStudioCreateScopeChannelInput {
-  color: String!
   index: Int!
-  offset: Float
-  scale: Float
   variableName: String
 }
 ```
 
 ### Fields
 
-#### `color` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
-
 #### `index` · [`Int!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/int.md) non-null scalar
-
-#### `offset` · [`Float`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/float.md) scalar
-
-#### `scale` · [`Float`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/float.md) scalar
 
 #### `variableName` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar

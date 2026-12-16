@@ -1,0 +1,30 @@
+---
+title: "DmExecuteDeviceExtractionFromConfigurationUrlPayload"
+url: "https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-execute-device-extraction-from-configuration-url-payload"
+bounded_context: "Device Model"
+kind: "objects"
+experimental: true
+deprecated: false
+---
+
+# DmExecuteDeviceExtractionFromConfigurationUrlPayload
+
+**EXPERIMENTAL**
+
+### Experimental
+
+> **Caution:** Not production-ready. It may change or be removed without notice. See [Lifecycle](https://altiumdeveloper.github.io/platform-api-docs/guides/lifecycle.md).
+
+### Returned By
+
+[`dmExecuteDeviceExtractionFromConfigurationUrl`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/operations/mutations/dm-execute-device-extraction-from-configuration-url.md) mutation
+
+```graphql
+type DmExecuteDeviceExtractionFromConfigurationUrlPayload {
+  dmDeviceModelAsConfigured: DmDeviceModelAsConfigured
+}
+```
+
+### Fields
+
+#### `dmDeviceModelAsConfigured` · [`DmDeviceModelAsConfigured`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-device-model-as-configured.md) object

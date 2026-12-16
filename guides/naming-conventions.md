@@ -24,7 +24,10 @@ Older operations and types carry a short prefix for their business area. They re
 | `sol` | Solutions | `solSolutionById` |
 | `sys` | System design | `sysEsdDocumentById` |
 | `kg` | Knowledge graph | `kgNode` |
-| `dm`, `sft`, `rsa` | Renesas-specific APIs | `dmDeviceFamilies` |
+| `sft` | Software (embedded software projects, device configurations) | `sftSoftwareProjects`, `SftAIModel` |
+| `ota` | Over-the-air updates | `otaFleetCreate`, `OtaDevice` |
+| `dm` | Device models | `dmDeviceFamilies` |
+| `rsa` | Renesas-specific motor control tools | `RsaMotorStudioChart` |
 
 A prefix is a hint, not a rule: `des` operations are spread over several bounded contexts. The reference groups every name under its bounded context, so use the sidebar or a context's overview to be sure.
 

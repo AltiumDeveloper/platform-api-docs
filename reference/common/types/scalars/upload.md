@@ -19,7 +19,7 @@ The `Upload` scalar type represents a file upload.
 
 ### Member Of
 
-[`DmExecuteDeviceEvaluationFromXmlInput`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/inputs/dm-execute-device-evaluation-from-xml-input.md) input
+[`DmExecuteDeviceEvaluationFromXmlInput`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/inputs/dm-execute-device-evaluation-from-xml-input.md) input
 
 ```graphql
 scalar Upload

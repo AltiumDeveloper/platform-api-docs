@@ -1,0 +1,504 @@
+# Altium 365 API — Software schema slice (~4037 tokens)
+# Not a complete schema: types from other contexts are referenced, not defined.
+# Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
+# Referenced from other contexts:
+#   DateTime → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
+#   DesPermission → Platform: https://altiumdeveloper.github.io/platform-api-docs/reference/platform/schema.graphql
+#   DesWorkspaceUser → Platform: https://altiumdeveloper.github.io/platform-api-docs/reference/platform/schema.graphql
+#   DmDeviceModelAsConfigured → Device Model: https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/schema.graphql
+#   SolSolution → Platform: https://altiumdeveloper.github.io/platform-api-docs/reference/platform/schema.graphql
+
+type Query {
+  "Gets AI model by identifier."
+  sftAIModelById(id: ID!): SftAIModel
+  "Gets all available AI models."
+  sftAIModels: [SftAIModel!]!
+  "Gets AI models by identifiers."
+  sftAIModelsByIds(ids: [ID!]!): [SftAIModel!]!
+  "Gets device configuration by ID."
+  sftDevCfgDeviceConfigurationById(id: ID!): SftDevCfgDeviceConfiguration
+  "Gets device configuration revision by ID."
+  sftDevCfgDeviceConfigurationRevisionById(id: ID!): SftDevCfgDeviceConfigurationRevision!
+  "Gets revisions of given device configuration."
+  sftDevCfgDeviceConfigurationRevisionsByDeviceConfigurationId(id: ID!): [SftDevCfgDeviceConfigurationRevision!]!
+  "Gets device configuration revisions by IDs."
+  sftDevCfgDeviceConfigurationRevisionsByIds(ids: [ID!]!): [SftDevCfgDeviceConfigurationRevision!]!
+  "Gets all available device configurations."
+  sftDevCfgDeviceConfigurations: [SftDevCfgDeviceConfiguration!]!
+  "Gets device configurations by IDs."
+  sftDevCfgDeviceConfigurationsByIds(ids: [ID!]!): [SftDevCfgDeviceConfiguration!]!
+  "Gets simulation by identifier."
+  sftSimSimulationById(id: ID!): SftSimSimulation
+  "Gets all available simulations."
+  sftSimSimulations: [SftSimSimulation!]!
+  "Gets simulations by identifiers."
+  sftSimSimulationsByIds(ids: [ID!]!): [SftSimSimulation!]!
+  "Gets software project by ID."
+  sftSoftwareProjectById(id: ID!): SftSoftwareProject
+  "Gets all available software projects."
+  sftSoftwareProjects: [SftSoftwareProject!]!
+  "Gets software projects by IDs."
+  sftSoftwareProjectsByIds(ids: [ID!]!): [SftSoftwareProject!]!
+}
+
+type Mutation {
+  "Creates new AI model."
+  sftAIModelCreate(input: SftAIModelCreateInput!): SftAIModelCreatePayload!
+  "Creates the AI model custom properties."
+  sftAIModelCreateCustomProperties(input: SftAIModelCreatePropertiesInput!): SftAIModelCreatePropertiesPayload!
+  "Deletes the AI Model."
+  sftAIModelDelete(input: SftAIModelDeleteInput!): SftAIModelDeletePayload!
+  "Delete the AI model custom properties."
+  sftAIModelDeleteCustomProperties(input: SftAIModelDeletePropertiesInput!): SftAIModelDeletePropertiesPayload!
+  "Updates the AI model."
+  sftAIModelUpdate(input: SftAIModelUpdateInput!): SftAIModelUpdatePayload!
+  "Updates the AI model custom properties."
+  sftAIModelUpdateCustomProperties(input: SftAIModelUpdatePropertiesInput!): SftAIModelUpdatePropertiesPayload!
+  "Creates new device configuration."
+  sftDevCfgCreateDeviceConfiguration(input: SftDevCfgCreateDeviceConfigurationInput!): SftDevCfgCreateDeviceConfigurationPayload!
+  "Deletes device configuration by ID."
+  sftDevCfgDeleteDeviceConfiguration(input: SftDevCfgDeleteDeviceConfigurationInput!): SftDevCfgDeleteDeviceConfigurationPayload!
+  "Creates a link between device configuration revision and hardware project."
+  sftDevCfgLinkDeviceConfigurationRevisionToHardwareProject(input: SftDevCfgLinkDeviceConfigurationRevisionToHardwareProjectInput!): SftDevCfgLinkDeviceConfigurationRevisionToHardwareProjectPayload!
+  "Creates a link between device configuration and software project."
+  sftDevCfgLinkDeviceConfigurationToSoftwareProject(input: SftDevCfgLinkDeviceConfigurationToSoftwareProjectInput!): SftDevCfgLinkDeviceConfigurationToSoftwareProjectPayload!
+  "Removes a link between device configuration and software project."
+  sftDevCfgUnlinkDeviceConfigurationFromSoftwareProject(input: SftDevCfgUnlinkDeviceConfigurationFromSoftwareProjectInput!): SftDevCfgUnlinkDeviceConfigurationFromSoftwareProjectPayload!
+  "Removes an existing link between device configuration revision and hardware project."
+  sftDevCfgUnlinkDeviceConfigurationRevisionFromHardwareProject(input: SftDevCfgUnlinkDeviceConfigurationRevisionFromHardwareProjectInput!): SftDevCfgUnlinkDeviceConfigurationRevisionFromHardwareProjectPayload!
+  "Creates new simulation."
+  sftSimSimulationCreate(input: SftSimSimulationCreateInput!): SftSimSimulationCreatePayload!
+  "Creates the simulation custom properties."
+  sftSimSimulationCreateCustomProperties(input: SftSimSimulationCreatePropertiesInput!): SftSimSimulationCreatePropertiesPayload!
+  "Deletes simulation by identifier."
+  sftSimSimulationDelete(input: SftSimSimulationDeleteInput!): SftSimSimulationDeletePayload!
+  "Delete the simulation custom properties."
+  sftSimSimulationDeleteCustomProperties(input: SftSimSimulationDeletePropertiesInput!): SftSimSimulationDeletePropertiesPayload!
+  "Updates the simulation."
+  sftSimSimulationUpdate(input: SftSimSimulationUpdateInput!): SftSimSimulationUpdatePayload!
+  "Updates the simulation custom properties."
+  sftSimSimulationUpdateCustomProperties(input: SftSimSimulationUpdatePropertiesInput!): SftSimSimulationUpdatePropertiesPayload!
+  "Creates new Sofware Project."
+  sftSoftwareCreateProject(input: SftSoftwareCreateProjectInput!): SftSoftwareCreateProjectPayload!
+  "Creates the Software Project custom properties."
+  sftSoftwareCreateProjectCustomProperties(input: SftSoftwareCreateProjectPropertiesInput!): SftSoftwareCreateProjectPropertiesPayload!
+  "Deletes Software Project by ID."
+  sftSoftwareDeleteProject(input: SftSoftwareDeleteProjectInput!): SftSoftwareDeleteProjectPayload!
+  "Delete the Software Project custom properties."
+  sftSoftwareDeleteProjectCustomProperties(input: SftSoftwareDeleteProjectPropertiesInput!): SftSoftwareDeleteProjectPropertiesPayload!
+  "Updates the Software Project."
+  sftSoftwareUpdateProject(input: SftSoftwareUpdateProjectInput!): SftSoftwareUpdateProjectPayload!
+  "Updates the Software Project configuration."
+  sftSoftwareUpdateProjectConfiguration(input: SftSoftwareUpdateProjectConfigrationInput!): SftSoftwareProjectUpdateConfigurationPayload!
+  "Updates the Software Project custom properties."
+  sftSoftwareUpdateProjectCustomProperties(input: SftSoftwareUpdateProjectPropertiesInput!): SftSoftwareUpdateProjectPropertiesPayload!
+  "Updates the Software Project firmware."
+  sftSoftwareUpdateProjectFirmware(input: SftSoftwareUpdateProjectFirmwareInput!): SftSoftwareProjectUpdateFirmwarePayload!
+}
+
+type SftAIModel {
+  createdAt: DateTime!
+  createdBy: DesWorkspaceUser!
+  customProperties: [SftAIModelCustomProperty!]!
+  description: String
+  folderId: String!
+  id: ID!
+  modifiedAt: DateTime
+  modifiedBy: DesWorkspaceUser
+  name: String!
+  "Ai model's owner."
+  owner: DesWorkspaceUser
+  "Collection of the Ai model's permissions."
+  permissions: [DesPermission!]
+  previewUrl: String!
+  url: String
+}
+
+type SftAIModelCreatePayload {
+  data: SftAIModel!
+}
+
+type SftAIModelCreatePropertiesPayload {
+  customProperties: [SftAIModelCustomProperty!]!
+  id: ID!
+}
+
+type SftAIModelCustomProperty {
+  key: String!
+  value: String
+}
+
+type SftAIModelDeletePayload {
+  isDeleted: Boolean!
+}
+
+type SftAIModelDeletePropertiesPayload {
+  deletedParametersCount: Int!
+  id: ID!
+}
+
+type SftAIModelUpdatePayload {
+  data: SftAIModel
+}
+
+type SftAIModelUpdatePropertiesPayload {
+  customProperties: [SftAIModelCustomProperty!]!
+  id: ID!
+}
+
+type SftDevCfgCreateDeviceConfigurationPayload {
+  data: SftDevCfgDeviceConfiguration!
+}
+
+type SftDevCfgDeleteDeviceConfigurationPayload {
+  isDeleted: Boolean!
+}
+
+type SftDevCfgDeviceConfiguration {
+  createdAt: DateTime
+  createdBy: DesWorkspaceUser!
+  createdById: ID! @deprecated(reason: "Field plays a technical role for schema stitching purposes.")
+  folderId: String!
+  id: ID!
+  latestRevision: SftDevCfgDeviceConfigurationRevision
+  modifiedAt: DateTime
+  modifiedBy: DesWorkspaceUser
+  modifiedById: ID @deprecated(reason: "Field plays a technical role for schema stitching purposes.")
+  name: String!
+  "Device configuration's owner."
+  owner: DesWorkspaceUser
+  "Collection of the device configuration's permissions."
+  permissions: [DesPermission!]
+  revisions: [SftDevCfgDeviceConfigurationRevision!]!
+  softwareProject: SftSoftwareProject
+}
+
+type SftDevCfgDeviceConfigurationRevision {
+  commitId: String
+  createdAt: DateTime
+  createdBy: DesWorkspaceUser!
+  createdById: ID! @deprecated(reason: "Field plays a technical role for schema stitching purposes.")
+  description: String
+  deviceConfiguration: SftDevCfgDeviceConfiguration!
+  "Global resource identifiers (GRID) of device configuration which revision is assigned to."
+  deviceConfigurationId: ID! @deprecated(reason: "Field plays a technical role for schema stitching purposes.")
+  "**Experimental** Gets device model information associated with this device configuration revision."
+  deviceModel: DmDeviceModelAsConfigured! @experimental
+  hardwareProjectId: ID @deprecated(reason: "Field plays a technical role for schema stitching purposes.")
+  id: ID!
+  modifiedAt: DateTime
+  modifiedBy: DesWorkspaceUser
+  modifiedById: ID @deprecated(reason: "Field plays a technical role for schema stitching purposes.")
+  name: String!
+  url: String
+}
+
+type SftDevCfgLinkDeviceConfigurationRevisionToHardwareProjectPayload {
+  isSuccess: Boolean!
+}
+
+type SftDevCfgLinkDeviceConfigurationToSoftwareProjectPayload {
+  isSuccess: Boolean!
+}
+
+type SftDevCfgUnlinkDeviceConfigurationFromSoftwareProjectPayload {
+  isSuccess: Boolean!
+}
+
+type SftDevCfgUnlinkDeviceConfigurationRevisionFromHardwareProjectPayload {
+  isSuccess: Boolean!
+}
+
+type SftSimSimulation {
+  createdAt: DateTime!
+  createdBy: DesWorkspaceUser!
+  createdById: ID! @deprecated(reason: "Field plays a technical role for schema stitching purposes.")
+  customProperties: [SftSimSimulationCustomProperty!]!
+  description: String
+  folderId: String!
+  id: ID!
+  modifiedAt: DateTime
+  modifiedBy: DesWorkspaceUser
+  modifiedById: ID @deprecated(reason: "Field plays a technical role for schema stitching purposes.")
+  name: String!
+  "Simulation's owner."
+  owner: DesWorkspaceUser
+  "Collection of the simulation's permissions."
+  permissions: [DesPermission!]
+  previewUrl: String!
+  repositoryUrl: String
+  type: SftSimSimulationType!
+}
+
+type SftSimSimulationCreatePayload {
+  data: SftSimSimulation!
+}
+
+type SftSimSimulationCreatePropertiesPayload {
+  customProperties: [SftSimSimulationCustomProperty!]!
+  id: ID!
+}
+
+type SftSimSimulationCustomProperty {
+  key: String!
+  value: String
+}
+
+type SftSimSimulationDeletePayload {
+  isDeleted: Boolean!
+}
+
+type SftSimSimulationDeletePropertiesPayload {
+  deletedParametersCount: Int!
+  id: ID!
+}
+
+type SftSimSimulationUpdatePayload {
+  data: SftSimSimulation
+}
+
+type SftSimSimulationUpdatePropertiesPayload {
+  customProperties: [SftSimSimulationCustomProperty!]!
+  id: ID!
+}
+
+type SftSoftwareCreateProjectPayload {
+  data: SftSoftwareProject!
+}
+
+type SftSoftwareCreateProjectPropertiesPayload {
+  customProperties: [SftSoftwareProjectCustomProperty!]!
+  id: ID!
+}
+
+type SftSoftwareDeleteProjectPayload {
+  isDeleted: Boolean!
+}
+
+type SftSoftwareDeleteProjectPropertiesPayload {
+  deletedParametersCount: Int!
+  id: ID!
+}
+
+type SftSoftwareProject {
+  createdAt: DateTime!
+  createdBy: DesWorkspaceUser!
+  createdById: ID! @deprecated(reason: "Field plays a technical role for schema stitching purposes.")
+  customProperties: [SftSoftwareProjectCustomProperty!]!
+  description: String
+  deviceConfiguration: SftDevCfgDeviceConfiguration
+  firmwareUrl: String
+  folderId: String!
+  id: ID!
+  "Gets current scaffolding status."
+  isScaffolding: Boolean!
+  modifiedAt: DateTime
+  modifiedBy: DesWorkspaceUser
+  modifiedById: ID @deprecated(reason: "Field plays a technical role for schema stitching purposes.")
+  name: String!
+  "Software project's owner."
+  owner: DesWorkspaceUser
+  parentSolutions: [SolSolution!]!
+  "Collection of the software project's permissions."
+  permissions: [DesPermission!]
+  previewUrl: String!
+  repositoryType: SftSoftwareRepositoryType
+  repositoryUrl: String!
+}
+
+type SftSoftwareProjectCustomProperty {
+  key: String!
+  value: String
+}
+
+type SftSoftwareProjectUpdateConfigurationPayload {
+  data: SftSoftwareProject!
+}
+
+type SftSoftwareProjectUpdateFirmwarePayload {
+  data: SftSoftwareProject!
+}
+
+type SftSoftwareUpdateProjectPayload {
+  data: SftSoftwareProject
+}
+
+type SftSoftwareUpdateProjectPropertiesPayload {
+  customProperties: [SftSoftwareProjectCustomProperty!]!
+  id: ID!
+}
+
+input SftAIModelCreateInput {
+  customProperties: [SftAIModelCustomPropertyInput!]
+  description: String
+  fileToken: String
+  folderId: String!
+  name: String!
+}
+
+input SftAIModelCreatePropertiesInput {
+  customProperties: [SftAIModelCustomPropertyInput!]!
+  id: ID!
+}
+
+input SftAIModelCustomPropertyInput {
+  key: String!
+  value: String
+}
+
+input SftAIModelDeleteInput {
+  id: ID!
+}
+
+input SftAIModelDeletePropertiesInput {
+  customPropertyNames: [String!]!
+  id: ID!
+}
+
+input SftAIModelUpdateInput {
+  description: String
+  id: ID!
+  name: String
+}
+
+input SftAIModelUpdatePropertiesInput {
+  customProperties: [SftAIModelCustomPropertyInput!]!
+  id: ID!
+}
+
+input SftDevCfgCreateDeviceConfigurationInput {
+  folderId: String!
+  name: String!
+}
+
+input SftDevCfgDeleteDeviceConfigurationInput {
+  id: ID!
+}
+
+input SftDevCfgLinkDeviceConfigurationRevisionToHardwareProjectInput {
+  deviceConfigurationId: ID!
+  hardwareProjectId: ID!
+  revisionId: ID!
+}
+
+input SftDevCfgLinkDeviceConfigurationToSoftwareProjectInput {
+  deviceConfigurationId: ID!
+  softwareProjectId: ID!
+}
+
+input SftDevCfgUnlinkDeviceConfigurationFromSoftwareProjectInput {
+  deviceConfigurationId: ID!
+  softwareProjectId: ID!
+}
+
+input SftDevCfgUnlinkDeviceConfigurationRevisionFromHardwareProjectInput {
+  deviceConfigurationId: ID!
+  hardwareProjectId: ID!
+}
+
+input SftSimSimulationCreateInput {
+  customProperties: [SftSimSimulationCustomPropertyInput!]
+  description: String
+  folderId: String!
+  name: String!
+  repositoryType: SftSimSimulationRepositoryType
+  type: SftSimSimulationType!
+  url: String
+}
+
+input SftSimSimulationCreatePropertiesInput {
+  customProperties: [SftSimSimulationCustomPropertyInput!]!
+  id: ID!
+}
+
+input SftSimSimulationCustomPropertyInput {
+  key: String!
+  value: String
+}
+
+input SftSimSimulationDeleteInput {
+  id: ID!
+}
+
+input SftSimSimulationDeletePropertiesInput {
+  customPropertyNames: [String!]!
+  id: ID!
+}
+
+input SftSimSimulationUpdateInput {
+  folderId: String
+  id: ID!
+  name: String
+  url: String
+}
+
+input SftSimSimulationUpdatePropertiesInput {
+  customProperties: [SftSimSimulationCustomPropertyInput!]!
+  id: ID!
+}
+
+input SftSoftwareCreateProjectInput {
+  customProperties: [SftSoftwareProjectCustomPropertyInput!]
+  description: String
+  folderId: String!
+  name: String!
+  repositoryType: SftSoftwareRepositoryType
+  url: String
+}
+
+input SftSoftwareCreateProjectPropertiesInput {
+  customProperties: [SftSoftwareProjectCustomPropertyInput!]!
+  id: ID!
+}
+
+input SftSoftwareDeleteProjectInput {
+  id: ID!
+}
+
+input SftSoftwareDeleteProjectPropertiesInput {
+  customPropertyNames: [String!]!
+  id: ID!
+}
+
+input SftSoftwareProjectCustomPropertyInput {
+  key: String!
+  value: String
+}
+
+input SftSoftwareUpdateProjectConfigrationInput {
+  fileId: String!
+  id: ID!
+  message: String
+}
+
+input SftSoftwareUpdateProjectFirmwareInput {
+  fileId: String!
+  id: ID!
+}
+
+input SftSoftwareUpdateProjectInput {
+  folderId: String
+  id: ID!
+  name: String
+  url: String
+}
+
+input SftSoftwareUpdateProjectPropertiesInput {
+  customProperties: [SftSoftwareProjectCustomPropertyInput!]!
+  id: ID!
+}
+
+enum SftSimSimulationRepositoryType {
+  EXTERNAL
+  INTERNAL
+}
+
+enum SftSimSimulationType {
+  MATLAB
+  UNKNOWN
+}
+
+enum SftSoftwareRepositoryType {
+  EXTERNAL
+  INTERNAL
+}

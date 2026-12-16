@@ -11,7 +11,7 @@ deprecated: false
 
 ### Member Of
 
-[`SupEvalKitAddPreviewImagesInput`](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-add-preview-images-input.md) input · [`SupEvalKitCreateEvalKitInput`](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-create-eval-kit-input.md) input · [`SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput`](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-software-project-compatible-eval-kit-project-source-input.md) input · [`SupEvalKitUpdateEvalKitInput`](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-update-eval-kit-input.md) input
+[`SupEvalKitAddPreviewImagesInput`](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-add-preview-images-input.md) input · [`SupEvalKitCreateEvalKitInput`](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-create-eval-kit-input.md) input · [`SupEvalKitUpdateEvalKitInput`](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-update-eval-kit-input.md) input
 
 ```graphql
 input SupEvalKitFileInput {

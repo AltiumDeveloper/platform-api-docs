@@ -1,0 +1,30 @@
+---
+title: "dmExecuteDeviceExtractionFromConfiguration"
+url: "https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/operations/mutations/dm-execute-device-extraction-from-configuration"
+bounded_context: "Device Model"
+kind: "mutations"
+experimental: true
+deprecated: false
+---
+
+# dmExecuteDeviceExtractionFromConfiguration
+
+**EXPERIMENTAL**
+
+### Experimental
+
+> **Caution:** Not production-ready. It may change or be removed without notice. See [Lifecycle](https://altiumdeveloper.github.io/platform-api-docs/guides/lifecycle.md).
+
+### Type
+
+#### [`DmExecuteDeviceExtractionFromConfigurationPayload`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-execute-device-extraction-from-configuration-payload.md) object **EXPERIMENTAL**
+
+```graphql
+dmExecuteDeviceExtractionFromConfiguration(
+  input: DmExecuteDeviceExtractionFromConfigurationInput!
+): DmExecuteDeviceExtractionFromConfigurationPayload!
+```
+
+### Arguments
+
+#### `input` · [`DmExecuteDeviceExtractionFromConfigurationInput!`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/inputs/dm-execute-device-extraction-from-configuration-input.md) non-null input

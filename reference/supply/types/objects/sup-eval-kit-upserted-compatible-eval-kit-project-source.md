@@ -17,6 +17,7 @@ The result of one inserted or updated project source.
 
 ```graphql
 type SupEvalKitUpsertedCompatibleEvalKitProjectSource {
+  deduplicated: Boolean!
   projectSourceId: String!
   reference: String!
   taskId: String
@@ -24,6 +25,10 @@ type SupEvalKitUpsertedCompatibleEvalKitProjectSource {
 ```
 
 ### Fields
+
+#### `deduplicated` · [`Boolean!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) non-null scalar
+
+True when a task was already pending or running for this project source. False when a new task was created for this request.
 
 #### `projectSourceId` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 

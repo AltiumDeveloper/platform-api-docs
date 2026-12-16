@@ -19,6 +19,7 @@ Filter for part search suggestions.
 input DesPartSearchSuggestionFilterInput {
   categories: [String!]
   manufacturers: [String!]
+  workspaceLibrary: DesPartWorkspaceLibraryFilter
 }
 ```
 
@@ -31,3 +32,7 @@ The list of categories to filter by.
 #### `manufacturers` · [`[String!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) list scalar
 
 The list of manufacturers to filter by.
+
+#### `workspaceLibrary` · [`DesPartWorkspaceLibraryFilter`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/enums/des-part-workspace-library-filter.md) enum
+
+Restricts suggestions to the parts in the current workspace's Octopart library (`IN_LIBRARY`) or to the parts outside it (`NOT_IN_LIBRARY`).

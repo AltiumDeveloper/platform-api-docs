@@ -21,13 +21,13 @@ deprecated: false
 
 ```graphql
 type RsaMotorStudioScopeView {
-  channelIndexes: [Int!]!
+  channels: [RsaMotorStudioScopeViewChannel!]!
   viewId: String!
 }
 ```
 
 ### Fields
 
-#### `channelIndexes` · [`[Int!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/int.md) non-null scalar
+#### `channels` · [`[RsaMotorStudioScopeViewChannel!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/rsa-motor-studio-scope-view-channel.md) non-null object
 
 #### `viewId` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar

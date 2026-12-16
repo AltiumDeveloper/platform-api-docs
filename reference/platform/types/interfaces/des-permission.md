@@ -15,7 +15,7 @@ deprecated: false
 
 ### Member Of
 
-[`SftAIModel`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/sft-aimodel.md) object · [`SftDevCfgDeviceConfiguration`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/sft-dev-cfg-device-configuration.md) object · [`SftSimSimulation`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/sft-sim-simulation.md) object · [`SftSoftwareProject`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/sft-software-project.md) object · [`SolSolution`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/sol-solution.md) object · [`SysEsdDocument`](https://altiumdeveloper.github.io/platform-api-docs/reference/system-design/types/objects/sys-esd-document.md) object
+[`SftAIModel`](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-aimodel.md) object · [`SftDevCfgDeviceConfiguration`](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-dev-cfg-device-configuration.md) object · [`SftSimSimulation`](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-sim-simulation.md) object · [`SftSoftwareProject`](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-software-project.md) object · [`SolSolution`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/sol-solution.md) object · [`SysEsdDocument`](https://altiumdeveloper.github.io/platform-api-docs/reference/system-design/types/objects/sys-esd-document.md) object
 
 ### Implemented By
 

@@ -19,7 +19,10 @@ Conventions: prefer bounded-context queries (`platform.token.byWorkspace`, `requ
 - [Customization](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/llms.txt): Extension points, scripts, script executions and workflows. (CDM: [customization](https://altiumdeveloper.github.io/cdm/subsets/customization/))
 - [System Design](https://altiumdeveloper.github.io/platform-api-docs/reference/system-design/llms.txt): Electronic system design documents, system models and software libraries. (CDM: [system](https://altiumdeveloper.github.io/cdm/subsets/system/), [system-sdm](https://altiumdeveloper.github.io/cdm/subsets/system-sdm/))
 - [Requirements](https://altiumdeveloper.github.io/platform-api-docs/reference/requirements/llms.txt): Requirements projects and requirements data. (CDM: [requirements](https://altiumdeveloper.github.io/cdm/subsets/requirements/))
-- [Renesas (preview)](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/llms.txt): Renesas-specific device models, software projects and tools. Parked; not yet organised into bounded contexts. (preview, Renesas-specific) (CDM: [deviceModel](https://altiumdeveloper.github.io/cdm/subsets/deviceModel/), [software](https://altiumdeveloper.github.io/cdm/subsets/software/), [ota](https://altiumdeveloper.github.io/cdm/subsets/ota/))
+- [Device Model](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/llms.txt): Embedded device models (digital twins) with their address maps, registers, peripherals, pins and ports. (CDM: [deviceModel](https://altiumdeveloper.github.io/cdm/subsets/deviceModel/))
+- [Software](https://altiumdeveloper.github.io/platform-api-docs/reference/software/llms.txt): Embedded software projects, device configurations and their revisions, AI models and simulations. (CDM: [software](https://altiumdeveloper.github.io/cdm/subsets/software/))
+- [Over-the-Air Updates](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/llms.txt): Devices, fleets, update packages, deployments and their results, and device metrics for over-the-air firmware updates. (CDM: [ota](https://altiumdeveloper.github.io/cdm/subsets/ota/))
+- [Renesas (preview)](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/llms.txt): Renesas-specific motor control tools (Motor Studio). Parked; not yet organised into bounded contexts. (preview, Renesas-specific)
 
 ## Guides
 - [Getting started](https://altiumdeveloper.github.io/platform-api-docs/guides/getting-started.md): Regional and workspace endpoints, the Authorization header, a first query, and the Nitro and Voyager tools.
@@ -43,5 +46,5 @@ Conventions: prefer bounded-context queries (`platform.token.byWorkspace`, `requ
 ## Optional
 - [Common types](https://altiumdeveloper.github.io/platform-api-docs/reference/common/llms.txt): Shared scalars, paging, errors, filtering and sorting types, and directives used across all bounded contexts.
 - [Deprecated](https://altiumdeveloper.github.io/platform-api-docs/reference/deprecated/llms.txt): deprecated operations by bounded context
-- [Full schema SDL](https://altiumdeveloper.github.io/platform-api-docs/schema.graphql): ~175353 tokens — prefer per-context slices
-- [llms-full.txt](https://altiumdeveloper.github.io/platform-api-docs/llms-full.txt): all guides and reference pages as markdown (~1195345 tokens)
+- [Full schema SDL](https://altiumdeveloper.github.io/platform-api-docs/schema.graphql): ~184483 tokens — prefer per-context slices
+- [llms-full.txt](https://altiumdeveloper.github.io/platform-api-docs/llms-full.txt): all guides and reference pages as markdown (~1255756 tokens)

@@ -1,4 +1,4 @@
-# Altium 365 API — Platform schema slice (~33537 tokens)
+# Altium 365 API — Platform schema slice (~33719 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -29,9 +29,9 @@
 #   Node → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
 #   PageInfo → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
 #   RsaMotorStudioProject → Renesas (preview): https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/schema.graphql
-#   SftAIModel → Renesas (preview): https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/schema.graphql
-#   SftSimSimulation → Renesas (preview): https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/schema.graphql
-#   SftSoftwareProject → Renesas (preview): https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/schema.graphql
+#   SftAIModel → Software: https://altiumdeveloper.github.io/platform-api-docs/reference/software/schema.graphql
+#   SftSimSimulation → Software: https://altiumdeveloper.github.io/platform-api-docs/reference/software/schema.graphql
+#   SftSoftwareProject → Software: https://altiumdeveloper.github.io/platform-api-docs/reference/software/schema.graphql
 #   SortEnumType → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
 #   StringOperationFilterInput → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
 #   SysEsdDocument → System Design: https://altiumdeveloper.github.io/platform-api-docs/reference/system-design/schema.graphql
@@ -355,6 +355,8 @@ type Mutation {
   kgAddNode(input: KgAddNodeInput!): KgAddNodePayload! @experimental
   "**Experimental** Deletes a Vault entity registered in the knowledge graph."
   kgDeleteNode(input: KgDeleteNodeInput!): KgDeleteNodePayload! @experimental
+  "**Experimental** Updates the modification time of a Vault entity registered in the knowledge graph."
+  kgUpdateNodeLastModified(input: KgUpdateNodeLastModifiedInput!): KgUpdateNodeLastModifiedPayload! @experimental
   "Adds an entry and fails if the key already exists. Requires the `platform:storage.write` scope."
   platformKeyValueStoreAdd(input: PlatformKeyValueStoreAddInput!): PlatformKeyValueStoreAddPayload!
   "Deletes an entry, succeeding without changes if it does not exist; *isDeleted* tells whether it existed. Requires the `platform:storage.write` scope."
@@ -1889,6 +1891,12 @@ type KgRelationQueries @experimental {
   all: [KgRelation!]!
 }
 
+"**Experimental**"
+type KgUpdateNodeLastModifiedPayload @experimental {
+  "**Experimental** Whether the entity was found and its modification time was sent to Vault."
+  isUpdated: Boolean!
+}
+
 type PlatformKeyValueStoreAddPayload {
   entry: PlatformKeyValueStoreEntry
   errors: [PlatformKeyValueStoreAddError!]
@@ -3331,6 +3339,14 @@ input KgNodeParameterInput @experimental {
   name: String!
   "**Experimental** The parameter value."
   value: String!
+}
+
+"**Experimental**"
+input KgUpdateNodeLastModifiedInput @experimental {
+  "**Experimental** The grid identifier of the entity to update."
+  id: ID!
+  "**Experimental** The modification time to record. Defaults to the current time. An earlier value than the one already stored is ignored; a future value is capped at the current time."
+  lastModifiedDate: DateTime
 }
 
 input PlatformKeyValueStoreAddInput {

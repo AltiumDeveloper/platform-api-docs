@@ -21,7 +21,6 @@
 - [SupEvalKitPatchParametersPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/objects/sup-eval-kit-patch-parameters-payload.md): Payload returned after patching parameters on an evaluation kit.
 - [SupEvalKitSetMainRefDesignPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/objects/sup-eval-kit-set-main-ref-design-payload.md): Payload returned after setting the main reference design of an evaluation kit.
 - [SupEvalKitSetParametersPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/objects/sup-eval-kit-set-parameters-payload.md): Payload returned after setting parameters on an evaluation kit.
-- [SupEvalKitSoftwareProjectCompatibleEvalKitPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/objects/sup-eval-kit-software-project-compatible-eval-kit-payload.md): Payload associated with updating a software project compatible evaluation kits.
 - [SupEvalKitSoftwareProjectToolchain](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/objects/sup-eval-kit-software-project-toolchain.md)
 - [SupEvalKitSortPreviewImagesPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/objects/sup-eval-kit-sort-preview-images-payload.md)
 - [SupEvalKitTaskStatusPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/objects/sup-eval-kit-task-status-payload.md): The status of a task, for example the artifact generation of a project source.
@@ -124,7 +123,6 @@
 - [SupEvalKitPatchParametersError](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/unions/sup-eval-kit-patch-parameters-error.md)
 - [SupEvalKitSetMainRefDesignError](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/unions/sup-eval-kit-set-main-ref-design-error.md)
 - [SupEvalKitSetParametersError](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/unions/sup-eval-kit-set-parameters-error.md)
-- [SupEvalKitSoftwareProjectCompatibleEvalKitError](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/unions/sup-eval-kit-software-project-compatible-eval-kit-error.md)
 - [SupEvalKitSortPreviewImagesError](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/unions/sup-eval-kit-sort-preview-images-error.md)
 - [SupEvalKitUnsetMainRefDesignError](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/unions/sup-eval-kit-unset-main-ref-design-error.md)
 - [SupEvalKitUpdateEvalKitError](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/unions/sup-eval-kit-update-eval-kit-error.md)
@@ -168,7 +166,6 @@
 - [SupEvalKitByRefDesignFilterInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-by-ref-design-filter-input.md): Represents the filter for searching evaluation kits.
 - [SupEvalKitCompatibleSoftwareProjectFilterInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-compatible-software-project-filter-input.md): Represents the filter for searching compatible software projects.
 - [SupEvalKitCreateEvalKitInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-create-eval-kit-input.md): Input for evaluation kit creation.
-- [SupEvalKitCreateSoftwareProjectCompatibleEvalKitInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-create-software-project-compatible-eval-kit-input.md)
 - [SupEvalKitDeleteDevicesInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-delete-devices-input.md): Input for deleting devices from an evaluation kit.
 - [SupEvalKitDeleteEvalKitInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-delete-eval-kit-input.md): Input for evaluation kit delete.
 - [SupEvalKitDeletePreviewImagesInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-delete-preview-images-input.md): Input for deleting preview images from an evaluation kit.
@@ -180,12 +177,9 @@
 - [SupEvalKitParameterInfoInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-parameter-info-input.md): Identifies a parameter by its title.
 - [SupEvalKitParameterInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-parameter-input.md): A parameter and its values.
 - [SupEvalKitPatchParametersInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-patch-parameters-input.md): Input for patching parameters on an evaluation kit.
-- [SupEvalKitRemoveSoftwareProjectCompatibleEvalKitInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-remove-software-project-compatible-eval-kit-input.md)
 - [SupEvalKitSearchFilterInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-search-filter-input.md): Represents the filter for searching evaluation kits.
 - [SupEvalKitSetMainRefDesignInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-set-main-ref-design-input.md): Input for setting the main reference design of an evaluation kit.
 - [SupEvalKitSetParametersInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-set-parameters-input.md): Input for replacing all parameters on an evaluation kit.
-- [SupEvalKitSoftwareProjectCompatibleEvalKitInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-software-project-compatible-eval-kit-input.md): Input for software project update.
-- [SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-software-project-compatible-eval-kit-project-source-input.md)
 - [SupEvalKitSoftwareProjectToolchainFilterInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-software-project-toolchain-filter-input.md): Represents the filter for searching project source toolchains.
 - [SupEvalKitSoftwareProjectToolchainSortInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-software-project-toolchain-sort-input.md): Input type for sorting.
 - [SupEvalKitSortInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-sort-input.md): Input type for sorting.
@@ -193,7 +187,6 @@
 - [SupEvalKitUnsetMainRefDesignInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-unset-main-ref-design-input.md): Input for unsetting the main reference design of an evaluation kit.
 - [SupEvalKitUpdateEvalKitInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-update-eval-kit-input.md): Input for evaluation kit update.
 - [SupEvalKitUpdateEvalKitStatusInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-update-eval-kit-status-input.md): Input for evaluation kit status update.
-- [SupEvalKitUpdateSoftwareProjectCompatibleEvalKitInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-update-software-project-compatible-eval-kit-input.md)
 - [SupEvalKitUpsertCompatibleEvalKitProjectSourceInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-upsert-compatible-eval-kit-project-source-input.md): A project source to insert or update.
 - [SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-upsert-compatible-eval-kit-project-sources-input.md): Input for inserting or updating project sources of a software project compatible evaluation kit.
 - [SupEvalKitUpsertProjectSourceFileInput](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/inputs/sup-eval-kit-upsert-project-source-file-input.md): The zip file of a project source and, optionally, the file service region that holds it.

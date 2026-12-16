@@ -26,7 +26,10 @@ A **bounded context** is a business area with its own entities and vocabulary â€
 | Customization | Extension points, scripts, workflows | [Overview](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/overview.md) |
 | System Design | System design documents, system models, software libraries | [Overview](https://altiumdeveloper.github.io/platform-api-docs/reference/system-design/overview.md) |
 | Requirements | Requirements projects and data | [Overview](https://altiumdeveloper.github.io/platform-api-docs/reference/requirements/overview.md) |
-| Renesas (preview) | Renesas-specific device models, software projects and tools | [Overview](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/overview.md) |
+| Device Model | Embedded device models: address maps, registers, peripherals, pins and ports | [Overview](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/overview.md) |
+| Software | Embedded software projects, device configurations, AI models, simulations | [Overview](https://altiumdeveloper.github.io/platform-api-docs/reference/software/overview.md) |
+| Over-the-Air Updates | Devices, fleets, update packages, deployments, device metrics | [Overview](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/overview.md) |
+| Renesas (preview) | Renesas-specific motor control tools (Motor Studio) | [Overview](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/overview.md) |
 | Common | Shared scalars, paging, errors, filtering and sorting types, directives | [Overview](https://altiumdeveloper.github.io/platform-api-docs/reference/common/overview.md) |
 
 Each context's overview page links its concepts in the CDM, lists the API types that represent CDM entities, and names the entry-point queries that look entities up by identifier.

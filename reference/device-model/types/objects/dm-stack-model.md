@@ -1,0 +1,34 @@
+---
+title: "DmStackModel"
+url: "https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-stack-model"
+bounded_context: "Device Model"
+kind: "objects"
+experimental: true
+deprecated: false
+---
+
+# DmStackModel
+
+**EXPERIMENTAL**
+
+### Experimental
+
+> **Caution:** Not production-ready. It may change or be removed without notice. See [Lifecycle](https://altiumdeveloper.github.io/platform-api-docs/guides/lifecycle.md).
+
+FSP stack containing one or more configuration contexts.
+
+### Member Of
+
+[`DmDeviceModelAsConfigured`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-device-model-as-configured.md) object
+
+```graphql
+type DmStackModel {
+  contexts: [DmStackContext!]!
+}
+```
+
+### Fields
+
+#### `contexts` · [`[DmStackContext!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-stack-context.md) non-null object
+
+List of FSP configuration contexts.

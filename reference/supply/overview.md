@@ -52,8 +52,8 @@ Look up entities by identifier:
 | - | - | - |
 | Queries | 41 | 0 |
 | Mutations | 47 | 0 |
-| Objects | 131 | 0 |
-| Inputs | 111 | 0 |
+| Objects | 130 | 0 |
+| Inputs | 106 | 0 |
 | Enums | 22 | 0 |
 | Interfaces | 1 | 0 |
-| Unions | 49 | 0 |
+| Unions | 48 | 0 |

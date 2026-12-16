@@ -21,10 +21,10 @@ deprecated: false
 
 ```graphql
 input RsaMotorStudioCreateScopeViewInput {
-  channelIndexes: [Int!]!
+  channels: [RsaMotorStudioScopeViewChannelInput!]!
 }
 ```
 
 ### Fields
 
-#### `channelIndexes` · [`[Int!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/int.md) non-null scalar
+#### `channels` · [`[RsaMotorStudioScopeViewChannelInput!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/inputs/rsa-motor-studio-scope-view-channel-input.md) non-null input

@@ -29,12 +29,12 @@ type RsaMotorStudioProject {
   createdBy: DesWorkspaceUser!
   createdById: ID! @deprecated
   description: String
-  easyModeConfigs: [RsaMotorStudioEasyModeConfig!]!
   folderId: String!
   id: ID!
   modifiedAt: DateTime
   modifiedBy: DesWorkspaceUser
   modifiedById: ID @deprecated
+  monitorAndControlConfigs: [RsaMotorStudioMonitorAndControlConfig!]!
   name: String!
   parentSolutions: [SolSolution!]!
   scopeCaptures: [RsaMotorStudioScopeCapture!]!
@@ -52,10 +52,6 @@ type RsaMotorStudioProject {
 
 #### `description` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar **EXPERIMENTAL**
 
-#### `easyModeConfigs` · [`[RsaMotorStudioEasyModeConfig!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/rsa-motor-studio-easy-mode-config.md) non-null object **EXPERIMENTAL**
-
-Collection of easymode configurations associated with the motor studio project.
-
 #### `folderId` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar **EXPERIMENTAL**
 
 #### `id` · [`ID!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) non-null scalar
@@ -63,6 +59,10 @@ Collection of easymode configurations associated with the motor studio project.
 #### `modifiedAt` · [`DateTime`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/date-time.md) scalar **EXPERIMENTAL**
 
 #### `modifiedBy` · [`DesWorkspaceUser`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-workspace-user.md) object Platform **EXPERIMENTAL**
+
+#### `monitorAndControlConfigs` · [`[RsaMotorStudioMonitorAndControlConfig!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/rsa-motor-studio-monitor-and-control-config.md) non-null object **EXPERIMENTAL**
+
+Collection of monitor and control configurations associated with the motor studio project.
 
 #### `name` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar **EXPERIMENTAL**
 

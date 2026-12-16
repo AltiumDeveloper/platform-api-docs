@@ -41,7 +41,8 @@ type DesPart {
   siliconExpertPart: DesPartProviderPart
   supplyPart: DesPartSupplyPart
   tags: [DesPartTag!]!
-  usages: DesPartUsages
+  usages: DesPartUsages @deprecated
+  usedBy: DesPartUsedBy
   z2DataPart: DesPartProviderPart
 }
 ```
@@ -100,10 +101,18 @@ The supply part details.
 
 The tags assigned to the part. Empty when the part has no vault item yet.
 
-#### `usages` · [`DesPartUsages`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/objects/des-part-usages.md) object
+#### `usedBy` · [`DesPartUsedBy`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/objects/des-part-used-by.md) object
 
-The usage information for the part.
+The most relevant entities the part is used in. `null` when they are not available.
 
 #### `z2DataPart` · [`DesPartProviderPart`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/objects/des-part-provider-part.md) object
 
 The \*Z2Data\* part details.
+
+#### Deprecated
+
+#### `usages` · [`DesPartUsages`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/objects/des-part-usages.md) **DEPRECATED** object
+
+> **Deprecated:** Loads all usages of the part at once. Use `usedBy` and the [`desPartBomOrProjectUsages`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/operations/queries/des-part-bom-or-project-usages.md) and [`desPartComponentUsages`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/operations/queries/des-part-component-usages.md) queries, which read them page by page.
+
+The usage information for the part.

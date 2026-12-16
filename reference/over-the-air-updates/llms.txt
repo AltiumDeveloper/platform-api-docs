@@ -1,0 +1,52 @@
+# Over-the-Air Updates — Altium 365 API
+> Devices, fleets, update packages, deployments and their results, and device metrics for over-the-air firmware updates.
+
+Concepts: [ota](https://altiumdeveloper.github.io/cdm/subsets/ota/). Schema slice: [schema.graphql](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/schema.graphql) (~7708 tokens). Overview: [overview](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/overview.md).
+
+## Entities
+- [OtaDeployment](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-deployment.md): Deployment — Deployment represents the request for an OTA update that assigns packages to the ECUs of its target, either a single device or all devices of a single fleet. GRID `grid:workspace:{workspace-id}:ota:deployment/{id}`. Via: ota.deployment.byId, ota.deployment.byIds, ota.deployment.listByDevice, OtaDeploymentResult.deployment
+- [OtaDeploymentAssignment](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-deployment-assignment.md): Deployment Assignment — Deployment Assignment assigns a package to the ECUs with a given hardware identifier. Via: OtaDeployment.assignments
+- [OtaDeploymentResult](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-deployment-result.md): Deployment Result — Deployment Result is the outcome of a deployment on one target device, from the time the device is addressed by the deployment, before its update is created. GRID `grid:workspace:{workspace-id}:ota:deployment-result/{id}`. Via: ota.deploymentResult.byId, ota.deploymentResult.byIds, OtaDeployment.results
+- [OtaDevice](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-device.md): Device — Device represents a physical unit registered for OTA updates. GRID `grid:workspace:{workspace-id}:ota:device/{id}`. Via: ota.device.byId, ota.device.byIds, ota.device.list, OtaDeployment.targetDevice, OtaDeploymentResult.device, …
+- [OtaDeviceMetrics](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-device-metrics.md): Device Metrics — The metric series reported by one device. Via: ota.metrics.byDevice
+- [OtaFleet](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-fleet.md): Fleet — Fleet represents a named group of devices managed and updated together. GRID `grid:workspace:{workspace-id}:ota:fleet/{id}`. Via: ota.fleet.byId, ota.fleet.byIds, ota.fleet.list, OtaDeployment.targetFleet
+- [OtaMetricDataPoint](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-metric-data-point.md): Metric Data Point — Metric Data Point is the value of a metric at a point in time. Via: OtaMetricSeries.dataPoints
+- [OtaMetricSeries](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-metric-series.md): Metric Series — Metric Series is the time series of one metric reported by a device, with the values in each time bucket aggregated by one method. Via: OtaDeviceMetrics.series
+- [OtaPackage](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-package.md): Package — Package represents one version of a software package registered for OTA deployment. GRID `grid:workspace:{workspace-id}:ota:package/{id}`. Via: ota.package.byId, ota.package.byIds, ota.package.list, OtaDeploymentAssignment.package, OtaDevice.packages
+- [OtaPackageHash](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-package-hash.md): Package Hash — Package Hash is a checksum of a package binary, used for Uptane target metadata. Via: OtaPackage.hashes
+
+## Entry points
+- [ota.deployment.byId](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/deployment/by-id.md): Returns the OTA deployment with the given identifier.
+- [ota.deployment.byIds](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/deployment/by-ids.md): Returns the OTA deployments with the given identifiers, in the same order.
+- [ota.deploymentResult.byId](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/deployment-result/by-id.md): Returns the OTA deployment result with the given identifier.
+- [ota.deploymentResult.byIds](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/deployment-result/by-ids.md): Returns the OTA deployment results with the given identifiers, in the same order.
+- [ota.device.byId](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/device/by-id.md): Returns the OTA device with the given identifier.
+- [ota.device.byIds](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/device/by-ids.md): Returns the OTA devices with the given identifiers, in the same order.
+- [ota.fleet.byId](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/fleet/by-id.md): Returns the OTA fleet with the given identifier.
+- [ota.fleet.byIds](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/fleet/by-ids.md): Returns the OTA fleets with the given identifiers, in the same order.
+- [ota.package.byId](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/package/by-id.md): Returns the OTA package with the given identifier.
+- [ota.package.byIds](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/package/by-ids.md): Returns the OTA packages with the given identifiers, in the same order.
+- [ota.deployment.listByDevice](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/deployment/list-by-device.md) (list): Returns a page of OTA deployments that target the given device, in the order reported by the provider.
+- [ota.device.list](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/device/list.md) (list): Returns a page of OTA devices in the current workspace, filtered and sorted as requested.
+- [ota.fleet.list](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/fleet/list.md) (list): Returns a page of OTA fleets in the current workspace, filtered and sorted as requested. [EXPERIMENTAL]
+- [ota.package.list](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/package/list.md) (list): Returns a page of OTA packages in the current workspace, filtered and sorted as requested.
+
+## Queries
+- [ota.metrics.byDevice](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/queries/ota/metrics/by-device.md): Returns the metric series reported by the given device within the requested time range, or null when the device does not exist or is not accessible. [EXPERIMENTAL]
+
+## Mutations
+- [otaDeploymentCancel](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-deployment-cancel.md): Cancels an OTA deployment that has not yet been received by the device.
+- [otaDeploymentCreateForDevice](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-deployment-create-for-device.md): Creates an OTA deployment for a single device, immediately or at a scheduled date and time.
+- [otaDeploymentCreateForFleet](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-deployment-create-for-fleet.md): Creates an OTA deployment for all devices of a fleet.
+- [otaDeviceDelete](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-device-delete.md): Deletes an OTA device.
+- [otaFleetAddDevices](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-fleet-add-devices.md): Adds devices to an OTA fleet.
+- [otaFleetCreate](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-fleet-create.md): Creates a new OTA fleet in the current workspace.
+- [otaFleetDelete](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-fleet-delete.md): Deletes an OTA fleet without deleting its devices.
+- [otaFleetRemoveDevices](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-fleet-remove-devices.md): Removes devices from an OTA fleet.
+- [otaFleetUpdate](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-fleet-update.md): Updates the name of an OTA fleet.
+- [otaPackageCreate](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-package-create.md): Registers a new OTA package from a binary uploaded to the Nexar file service.
+- [otaPackageDelete](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-package-delete.md): Deletes an OTA package.
+- [otaProvisioningTokenCreate](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/operations/mutations/ota-provisioning-token-create.md): Creates a short-lived token that a device uses to register itself with the current workspace.
+
+## Optional
+- [All types in Over-the-Air Updates](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types.txt): one line per type (~2802 tokens)

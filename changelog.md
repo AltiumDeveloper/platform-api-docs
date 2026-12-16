@@ -1,5 +1,5 @@
 ---
-title: "Platform API"
+title: "Altium 365 API"
 url: "https://altiumdeveloper.github.io/platform-api-docs/changelog"
 bounded_context: "none"
 kind: "guide"
@@ -7,9 +7,1759 @@ experimental: false
 deprecated: false
 ---
 
-# Platform API
+# Altium 365 API
 
-GraphQL schema changelog
+### 15-Dec-2026
+
+#### ✅ Non-Breaking Changes (61)
+
+##### Library Management
+
+###### 🔍 Query
+
+\+ Field `desPartBomOrProjectUsages` was added to object type `Query`
+
+\+ Argument `after: String` added to `Query.desPartBomOrProjectUsages`
+
+\+ Argument `first: Int` added to `Query.desPartBomOrProjectUsages`
+
+\+ Argument `partId: ID!` added to `Query.desPartBomOrProjectUsages`
+
+Δ Directive `listSize` was added to `Query.desPartBomOrProjectUsages`
+
+\+ Field `desPartComponentUsages` was added to object type `Query`
+
+\+ Argument `after: String` added to `Query.desPartComponentUsages`
+
+\+ Argument `first: Int` added to `Query.desPartComponentUsages`
+
+\+ Argument `partId: ID!` added to `Query.desPartComponentUsages`
+
+Δ Directive `listSize` was added to `Query.desPartComponentUsages`
+
+###### Types
+
+\+ Type `DesPartBomOrProjectUsage` was added
+
+Δ Object type `DesPartBomOrProjectUsage` has description `Represents a usage of a part in a BOM, a consolidated BOM, a release of them, a project or an assembly variant.`
+
+\+ Type `DesPartBomOrProjectUsagesConnection` was added
+
+Δ Object type `DesPartBomOrProjectUsagesConnection` has description `A connection to a list of items.`
+
+\+ Type `DesPartBomOrProjectUsagesEdge` was added
+
+Δ Object type `DesPartBomOrProjectUsagesEdge` has description `An edge in a connection.`
+
+\+ Type `DesPartComponentRevisionUsage` was added
+
+Δ Object type `DesPartComponentRevisionUsage` has description `Represents a usage of a part in a component revision.`
+
+\+ Type `DesPartComponentUsagesConnection` was added
+
+Δ Object type `DesPartComponentUsagesConnection` has description `A connection to a list of items.`
+
+\+ Type `DesPartComponentUsagesEdge` was added
+
+Δ Object type `DesPartComponentUsagesEdge` has description `An edge in a connection.`
+
+\+ Type `DesPartTopBomOrProjectUsages` was added
+
+Δ Object type `DesPartTopBomOrProjectUsages` has description ``Represents the most relevant usages of a part in BOMs, consolidated BOMs, their releases, projects and assembly variants. Use the `desPartBomOrProjectUsages` query to get all of them.``
+
+\+ Type `DesPartTopComponentUsages` was added
+
+Δ Object type `DesPartTopComponentUsages` has description ``Represents the most relevant usages of a part in component revisions. Use the `desPartComponentUsages` query to get all of them.``
+
+\+ Type `DesPartUsedBy` was added
+
+Δ Object type `DesPartUsedBy` has description `Represents the entities a part is used in, the most relevant first: work in progress or of an applicable lifecycle state before the others, deleted ones last, the most recently modified first.`
+
+\+ Type `DesPartWorkspaceLibraryFilter` was added
+
+\+ Enum value `IN_LIBRARY` was added to enum `DesPartWorkspaceLibraryFilter`
+
+\+ Enum value `NOT_IN_LIBRARY` was added to enum `DesPartWorkspaceLibraryFilter`
+
+###### Fields
+
+\+ Field `alternativeForElementIds` was added to object type `DesPartBomOrProjectUsage`
+
+\+ Field `alternativePartsForElementIds` was added to object type `DesPartBomOrProjectUsage`
+
+\+ Field `designators` was added to object type `DesPartBomOrProjectUsage`
+
+\+ Field `elementIds` was added to object type `DesPartBomOrProjectUsage`
+
+\+ Field `entityId` was added to object type `DesPartBomOrProjectUsage`
+
+\+ Field `linkedComponentIds` was added to object type `DesPartBomOrProjectUsage`
+
+\+ Field `variantId` was added to object type `DesPartBomOrProjectUsage`
+
+\+ Field `edges` was added to object type `DesPartBomOrProjectUsagesConnection`
+
+\+ Field `nodes` was added to object type `DesPartBomOrProjectUsagesConnection`
+
+\+ Field `pageInfo` was added to object type `DesPartBomOrProjectUsagesConnection`
+
+\+ Field `cursor` was added to object type `DesPartBomOrProjectUsagesEdge`
+
+\+ Field `node` was added to object type `DesPartBomOrProjectUsagesEdge`
+
+\+ Field `componentRevisionId` was added to object type `DesPartComponentRevisionUsage`
+
+\+ Field `partChoiceIds` was added to object type `DesPartComponentRevisionUsage`
+
+\+ Field `edges` was added to object type `DesPartComponentUsagesConnection`
+
+\+ Field `nodes` was added to object type `DesPartComponentUsagesConnection`
+
+\+ Field `pageInfo` was added to object type `DesPartComponentUsagesConnection`
+
+\+ Field `cursor` was added to object type `DesPartComponentUsagesEdge`
+
+\+ Field `node` was added to object type `DesPartComponentUsagesEdge`
+
+\+ Field `hasMore` was added to object type `DesPartTopBomOrProjectUsages`
+
+\+ Field `usages` was added to object type `DesPartTopBomOrProjectUsages`
+
+\+ Field `hasMore` was added to object type `DesPartTopComponentUsages`
+
+\+ Field `usages` was added to object type `DesPartTopComponentUsages`
+
+\+ Field `bomOrProjectUsages` was added to object type `DesPartUsedBy`
+
+\+ Field `componentUsages` was added to object type `DesPartUsedBy`
+
+\+ Field `usedBy` was added to object type `DesPart`
+
+Δ Field `DesPart.usages` is deprecated
+
+Δ Directive `deprecated` was added to `DesPart.usages`
+
+###### Input / Payload
+
+\+ Input field `workspaceLibrary` of type `DesPartWorkspaceLibraryFilter` was added to input object type `DesPartGlobalSearchFilterInput`
+
+\+ Input field `workspaceLibrary` of type `DesPartWorkspaceLibraryFilter` was added to input object type `DesPartSearchSuggestionFilterInput`
+
+### 12-Dec-2026
+
+#### 🔴 Breaking Changes (8)
+
+##### Supply
+
+###### ✏️ Mutation
+
+− Field `supEvalKitSoftwareProjectCompatibleEvalKit` (deprecated) was removed from object type `Mutation`
+
+###### Types
+
+− Type `SupEvalKitSoftwareProjectCompatibleEvalKitPayload` was removed
+
+− Type `SupEvalKitSoftwareProjectCompatibleEvalKitError` was removed
+
+− Type `SupEvalKitCreateSoftwareProjectCompatibleEvalKitInput` was removed
+
+− Type `SupEvalKitRemoveSoftwareProjectCompatibleEvalKitInput` was removed
+
+− Type `SupEvalKitSoftwareProjectCompatibleEvalKitInput` was removed
+
+− Type `SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput` was removed
+
+− Type `SupEvalKitUpdateSoftwareProjectCompatibleEvalKitInput` was removed
+
+#### ⚠️ Dangerous Changes (2)
+
+##### Supply
+
+###### Input / Payload
+
+\+ Input field `force` of type `Boolean!` with default value `false` was added to input object type `SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput`
+
+\+ Input field `replaceExisting` of type `Boolean!` with default value `false` was added to input object type `SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput`
+
+#### ✅ Non-Breaking Changes (14)
+
+##### Common
+
+###### ✏️ Mutation
+
+\+ Field `kgUpdateNodeLastModified` was added to object type `Mutation`
+
+\+ Argument `input: KgUpdateNodeLastModifiedInput!` added to `Mutation.kgUpdateNodeLastModified`
+
+Δ Directive `authorize` was added to `Mutation.kgUpdateNodeLastModified`
+
+Δ Directive `experimental` was added to `Mutation.kgUpdateNodeLastModified`
+
+###### Types
+
+\+ Type `KgUpdateNodeLastModifiedPayload` was added
+
+Δ Object type `KgUpdateNodeLastModifiedPayload` has description `**Experimental**`
+
+\+ Type `KgUpdateNodeLastModifiedInput` was added
+
+Δ Object type `KgUpdateNodeLastModifiedInput` has description `**Experimental**`
+
+###### Fields
+
+\+ Field `isUpdated` was added to object type `KgUpdateNodeLastModifiedPayload`
+
+Δ Directive `experimental` was added to object `KgUpdateNodeLastModifiedPayload`
+
+###### Input / Payload
+
+\+ Input field `id` of type `ID!` was added to input object type `KgUpdateNodeLastModifiedInput`
+
+\+ Input field `lastModifiedDate` of type `DateTime` was added to input object type `KgUpdateNodeLastModifiedInput`
+
+Δ Directive `experimental` was added to input object `KgUpdateNodeLastModifiedInput`
+
+##### Supply
+
+###### Fields
+
+\+ Field `deduplicated` was added to object type `SupEvalKitUpsertedCompatibleEvalKitProjectSource`
+
+### 11-Dec-2026
+
+#### 🔴 Breaking Changes (30)
+
+##### Renesas (preview)
+
+###### 🔍 Query
+
+− Field `rsaMotorStudioEasyModeConfigById` was removed from object type `Query`
+
+− Field `rsaMotorStudioEasyModeConfigs` was removed from object type `Query`
+
+###### ✏️ Mutation
+
+− Field `rsaMotorStudioCreateEasyModeConfig` was removed from object type `Mutation`
+
+− Field `rsaMotorStudioDeleteEasyModeConfig` was removed from object type `Mutation`
+
+− Field `rsaMotorStudioUpdateEasyModeConfig` was removed from object type `Mutation`
+
+###### Types
+
+− Type `RsaMotorStudioCreateEasyModeConfigPayload` was removed
+
+− Type `RsaMotorStudioDeleteEasyModeConfigPayload` was removed
+
+− Type `RsaMotorStudioEasyModeConfig` was removed
+
+− Type `RsaMotorStudioSlider` was removed
+
+− Type `RsaMotorStudioUpdateEasyModeConfigPayload` was removed
+
+− Type `RsaMotorStudioCreateEasyModeConfigInput` was removed
+
+− Type `RsaMotorStudioCreateSliderInput` was removed
+
+− Type `RsaMotorStudioDeleteEasyModeConfigInput` was removed
+
+− Type `RsaMotorStudioUpdateEasyModeConfigInput` was removed
+
+− Type `RsaMotorStudioUpdateSliderInput` was removed
+
+###### Fields
+
+− Field `easyModeConfigs` was removed from object type `RsaMotorStudioProject`
+
+− Field `color` was removed from object type `RsaMotorStudioScopeChannelConfig`
+
+− Field `offset` was removed from object type `RsaMotorStudioScopeChannelConfig`
+
+− Field `scale` was removed from object type `RsaMotorStudioScopeChannelConfig`
+
+− Field `channelIndexes` was removed from object type `RsaMotorStudioScopeView`
+
+###### Input / Payload
+
+− Input field `color` was removed from input object type `RsaMotorStudioCreateScopeChannelInput`
+
+− Input field `offset` was removed from input object type `RsaMotorStudioCreateScopeChannelInput`
+
+− Input field `scale` was removed from input object type `RsaMotorStudioCreateScopeChannelInput`
+
+− Input field `channelIndexes` was removed from input object type `RsaMotorStudioCreateScopeViewInput`
+
+\+ Input field `channels` of type `[RsaMotorStudioScopeViewChannelInput!]!` was added to input object type `RsaMotorStudioCreateScopeViewInput`
+
+− Input field `color` was removed from input object type `RsaMotorStudioScopeChannelInput`
+
+− Input field `offset` was removed from input object type `RsaMotorStudioScopeChannelInput`
+
+− Input field `scale` was removed from input object type `RsaMotorStudioScopeChannelInput`
+
+− Input field `channelIndexes` was removed from input object type `RsaMotorStudioUpdateScopeViewInput`
+
+\+ Input field `channels` of type `[RsaMotorStudioScopeViewChannelInput!]!` was added to input object type `RsaMotorStudioUpdateScopeViewInput`
+
+#### ✅ Non-Breaking Changes (146)
+
+##### Renesas (preview)
+
+###### 🔍 Query
+
+\+ Field `rsaMotorStudioMonitorAndControlConfigById` was added to object type `Query`
+
+\+ Argument `configId: String!` added to `Query.rsaMotorStudioMonitorAndControlConfigById`
+
+\+ Argument `projectId: ID!` added to `Query.rsaMotorStudioMonitorAndControlConfigById`
+
+Δ Directive `experimental` was added to `Query.rsaMotorStudioMonitorAndControlConfigById`
+
+\+ Field `rsaMotorStudioMonitorAndControlConfigs` was added to object type `Query`
+
+\+ Argument `projectId: ID!` added to `Query.rsaMotorStudioMonitorAndControlConfigs`
+
+Δ Directive `experimental` was added to `Query.rsaMotorStudioMonitorAndControlConfigs`
+
+###### ✏️ Mutation
+
+\+ Field `rsaMotorStudioCreateMonitorAndControlConfig` was added to object type `Mutation`
+
+\+ Argument `input: RsaMotorStudioCreateMonitorAndControlConfigInput!` added to `Mutation.rsaMotorStudioCreateMonitorAndControlConfig`
+
+Δ Directive `experimental` was added to `Mutation.rsaMotorStudioCreateMonitorAndControlConfig`
+
+\+ Field `rsaMotorStudioDeleteMonitorAndControlConfig` was added to object type `Mutation`
+
+\+ Argument `input: RsaMotorStudioDeleteMonitorAndControlConfigInput!` added to `Mutation.rsaMotorStudioDeleteMonitorAndControlConfig`
+
+Δ Directive `experimental` was added to `Mutation.rsaMotorStudioDeleteMonitorAndControlConfig`
+
+\+ Field `rsaMotorStudioUpdateMonitorAndControlConfig` was added to object type `Mutation`
+
+\+ Argument `input: RsaMotorStudioUpdateMonitorAndControlConfigInput!` added to `Mutation.rsaMotorStudioUpdateMonitorAndControlConfig`
+
+Δ Directive `experimental` was added to `Mutation.rsaMotorStudioUpdateMonitorAndControlConfig`
+
+###### Types
+
+\+ Type `RsaMotorStudioChart` was added
+
+Δ Object type `RsaMotorStudioChart` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioControlVariable` was added
+
+Δ Object type `RsaMotorStudioControlVariable` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioCreateMonitorAndControlConfigPayload` was added
+
+Δ Object type `RsaMotorStudioCreateMonitorAndControlConfigPayload` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioDeleteMonitorAndControlConfigPayload` was added
+
+Δ Object type `RsaMotorStudioDeleteMonitorAndControlConfigPayload` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioGauge` was added
+
+Δ Object type `RsaMotorStudioGauge` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioMonitorAndControlConfig` was added
+
+Δ Object type `RsaMotorStudioMonitorAndControlConfig` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioScopeViewChannel` was added
+
+Δ Object type `RsaMotorStudioScopeViewChannel` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioUpdateMonitorAndControlConfigPayload` was added
+
+Δ Object type `RsaMotorStudioUpdateMonitorAndControlConfigPayload` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioChartInput` was added
+
+Δ Object type `RsaMotorStudioChartInput` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioControlVariableInput` was added
+
+Δ Object type `RsaMotorStudioControlVariableInput` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioCreateMonitorAndControlConfigInput` was added
+
+Δ Object type `RsaMotorStudioCreateMonitorAndControlConfigInput` has description `**Experimental** Represents input value for motor studio project monitor and control config creation.`
+
+\+ Type `RsaMotorStudioDeleteMonitorAndControlConfigInput` was added
+
+Δ Object type `RsaMotorStudioDeleteMonitorAndControlConfigInput` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioGaugeInput` was added
+
+Δ Object type `RsaMotorStudioGaugeInput` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioScopeViewChannelInput` was added
+
+Δ Object type `RsaMotorStudioScopeViewChannelInput` has description `**Experimental**`
+
+\+ Type `RsaMotorStudioUpdateMonitorAndControlConfigInput` was added
+
+Δ Object type `RsaMotorStudioUpdateMonitorAndControlConfigInput` has description `**Experimental**`
+
+###### Fields
+
+\+ Field `chartId` was added to object type `RsaMotorStudioChart`
+
+\+ Field `isAutoScale` was added to object type `RsaMotorStudioChart`
+
+\+ Field `maxValue` was added to object type `RsaMotorStudioChart`
+
+\+ Field `minValue` was added to object type `RsaMotorStudioChart`
+
+\+ Field `variableNames` was added to object type `RsaMotorStudioChart`
+
+Δ Directive `experimental` was added to object `RsaMotorStudioChart`
+
+\+ Field `defaultValue` was added to object type `RsaMotorStudioControlVariable`
+
+\+ Field `description` was added to object type `RsaMotorStudioControlVariable`
+
+\+ Field `displayName` was added to object type `RsaMotorStudioControlVariable`
+
+\+ Field `isReadOnly` was added to object type `RsaMotorStudioControlVariable`
+
+\+ Field `max` was added to object type `RsaMotorStudioControlVariable`
+
+\+ Field `min` was added to object type `RsaMotorStudioControlVariable`
+
+\+ Field `snap` was added to object type `RsaMotorStudioControlVariable`
+
+\+ Field `step` was added to object type `RsaMotorStudioControlVariable`
+
+\+ Field `unit` was added to object type `RsaMotorStudioControlVariable`
+
+\+ Field `variableId` was added to object type `RsaMotorStudioControlVariable`
+
+\+ Field `variableName` was added to object type `RsaMotorStudioControlVariable`
+
+Δ Directive `experimental` was added to object `RsaMotorStudioControlVariable`
+
+\+ Field `config` was added to object type `RsaMotorStudioCreateMonitorAndControlConfigPayload`
+
+Δ Directive `experimental` was added to object `RsaMotorStudioCreateMonitorAndControlConfigPayload`
+
+\+ Field `isDeleted` was added to object type `RsaMotorStudioDeleteMonitorAndControlConfigPayload`
+
+Δ Directive `experimental` was added to object `RsaMotorStudioDeleteMonitorAndControlConfigPayload`
+
+\+ Field `gaugeId` was added to object type `RsaMotorStudioGauge`
+
+\+ Field `isAutoScale` was added to object type `RsaMotorStudioGauge`
+
+\+ Field `limit` was added to object type `RsaMotorStudioGauge`
+
+\+ Field `unit` was added to object type `RsaMotorStudioGauge`
+
+\+ Field `variableName` was added to object type `RsaMotorStudioGauge`
+
+Δ Directive `experimental` was added to object `RsaMotorStudioGauge`
+
+\+ Field `charts` was added to object type `RsaMotorStudioMonitorAndControlConfig`
+
+\+ Field `configId` was added to object type `RsaMotorStudioMonitorAndControlConfig`
+
+\+ Field `gauges` was added to object type `RsaMotorStudioMonitorAndControlConfig`
+
+\+ Field `modifiedAt` was added to object type `RsaMotorStudioMonitorAndControlConfig`
+
+\+ Field `modifiedBy` was added to object type `RsaMotorStudioMonitorAndControlConfig`
+
+\+ Field `modifiedById` was added to object type `RsaMotorStudioMonitorAndControlConfig`
+
+Δ Field `RsaMotorStudioMonitorAndControlConfig.modifiedById` is deprecated
+
+Δ Directive `deprecated` was added to `RsaMotorStudioMonitorAndControlConfig.modifiedById`
+
+\+ Field `path` was added to object type `RsaMotorStudioMonitorAndControlConfig`
+
+\+ Field `projectId` was added to object type `RsaMotorStudioMonitorAndControlConfig`
+
+\+ Field `tuningParameterKeys` was added to object type `RsaMotorStudioMonitorAndControlConfig`
+
+\+ Field `variables` was added to object type `RsaMotorStudioMonitorAndControlConfig`
+
+Δ Directive `experimental` was added to object `RsaMotorStudioMonitorAndControlConfig`
+
+\+ Field `channelIndex` was added to object type `RsaMotorStudioScopeViewChannel`
+
+\+ Field `color` was added to object type `RsaMotorStudioScopeViewChannel`
+
+\+ Field `offset` was added to object type `RsaMotorStudioScopeViewChannel`
+
+\+ Field `scale` was added to object type `RsaMotorStudioScopeViewChannel`
+
+Δ Directive `experimental` was added to object `RsaMotorStudioScopeViewChannel`
+
+\+ Field `config` was added to object type `RsaMotorStudioUpdateMonitorAndControlConfigPayload`
+
+Δ Directive `experimental` was added to object `RsaMotorStudioUpdateMonitorAndControlConfigPayload`
+
+\+ Field `monitorAndControlConfigs` was added to object type `RsaMotorStudioProject`
+
+Δ Directive `experimental` was added to `RsaMotorStudioProject.monitorAndControlConfigs`
+
+\+ Field `name` was added to object type `RsaMotorStudioScopeCapture`
+
+\+ Field `channels` was added to object type `RsaMotorStudioScopeView`
+
+###### Input / Payload
+
+\+ Input field `chartId` of type `String` was added to input object type `RsaMotorStudioChartInput`
+
+\+ Input field `isAutoScale` of type `Boolean!` was added to input object type `RsaMotorStudioChartInput`
+
+\+ Input field `maxValue` of type `Float` was added to input object type `RsaMotorStudioChartInput`
+
+\+ Input field `minValue` of type `Float` was added to input object type `RsaMotorStudioChartInput`
+
+\+ Input field `variableNames` of type `[String!]!` was added to input object type `RsaMotorStudioChartInput`
+
+Δ Directive `experimental` was added to input object `RsaMotorStudioChartInput`
+
+\+ Input field `defaultValue` of type `Float` was added to input object type `RsaMotorStudioControlVariableInput`
+
+\+ Input field `description` of type `String` was added to input object type `RsaMotorStudioControlVariableInput`
+
+\+ Input field `displayName` of type `String!` was added to input object type `RsaMotorStudioControlVariableInput`
+
+\+ Input field `isReadOnly` of type `Boolean!` was added to input object type `RsaMotorStudioControlVariableInput`
+
+\+ Input field `max` of type `Float!` was added to input object type `RsaMotorStudioControlVariableInput`
+
+\+ Input field `min` of type `Float!` was added to input object type `RsaMotorStudioControlVariableInput`
+
+\+ Input field `snap` of type `Boolean!` was added to input object type `RsaMotorStudioControlVariableInput`
+
+\+ Input field `step` of type `Float` was added to input object type `RsaMotorStudioControlVariableInput`
+
+\+ Input field `unit` of type `String` was added to input object type `RsaMotorStudioControlVariableInput`
+
+\+ Input field `variableId` of type `String` was added to input object type `RsaMotorStudioControlVariableInput`
+
+\+ Input field `variableName` of type `String!` was added to input object type `RsaMotorStudioControlVariableInput`
+
+Δ Directive `experimental` was added to input object `RsaMotorStudioControlVariableInput`
+
+\+ Input field `charts` of type `[RsaMotorStudioChartInput!]!` was added to input object type `RsaMotorStudioCreateMonitorAndControlConfigInput`
+
+\+ Input field `gauges` of type `[RsaMotorStudioGaugeInput!]!` was added to input object type `RsaMotorStudioCreateMonitorAndControlConfigInput`
+
+\+ Input field `path` of type `String!` was added to input object type `RsaMotorStudioCreateMonitorAndControlConfigInput`
+
+\+ Input field `projectId` of type `ID!` was added to input object type `RsaMotorStudioCreateMonitorAndControlConfigInput`
+
+\+ Input field `tuningParameterKeys` of type `[String!]!` was added to input object type `RsaMotorStudioCreateMonitorAndControlConfigInput`
+
+\+ Input field `variables` of type `[RsaMotorStudioControlVariableInput!]!` was added to input object type `RsaMotorStudioCreateMonitorAndControlConfigInput`
+
+Δ Directive `experimental` was added to input object `RsaMotorStudioCreateMonitorAndControlConfigInput`
+
+\+ Input field `configId` of type `String!` was added to input object type `RsaMotorStudioDeleteMonitorAndControlConfigInput`
+
+\+ Input field `projectId` of type `ID!` was added to input object type `RsaMotorStudioDeleteMonitorAndControlConfigInput`
+
+Δ Directive `experimental` was added to input object `RsaMotorStudioDeleteMonitorAndControlConfigInput`
+
+\+ Input field `gaugeId` of type `String` was added to input object type `RsaMotorStudioGaugeInput`
+
+\+ Input field `isAutoScale` of type `Boolean!` was added to input object type `RsaMotorStudioGaugeInput`
+
+\+ Input field `limit` of type `Float` was added to input object type `RsaMotorStudioGaugeInput`
+
+\+ Input field `unit` of type `String` was added to input object type `RsaMotorStudioGaugeInput`
+
+\+ Input field `variableName` of type `String!` was added to input object type `RsaMotorStudioGaugeInput`
+
+Δ Directive `experimental` was added to input object `RsaMotorStudioGaugeInput`
+
+\+ Input field `channelIndex` of type `Int!` was added to input object type `RsaMotorStudioScopeViewChannelInput`
+
+\+ Input field `color` of type `String!` was added to input object type `RsaMotorStudioScopeViewChannelInput`
+
+\+ Input field `offset` of type `Float` was added to input object type `RsaMotorStudioScopeViewChannelInput`
+
+\+ Input field `scale` of type `Float` was added to input object type `RsaMotorStudioScopeViewChannelInput`
+
+Δ Directive `experimental` was added to input object `RsaMotorStudioScopeViewChannelInput`
+
+\+ Input field `charts` of type `[RsaMotorStudioChartInput!]!` was added to input object type `RsaMotorStudioUpdateMonitorAndControlConfigInput`
+
+\+ Input field `configId` of type `String!` was added to input object type `RsaMotorStudioUpdateMonitorAndControlConfigInput`
+
+\+ Input field `gauges` of type `[RsaMotorStudioGaugeInput!]!` was added to input object type `RsaMotorStudioUpdateMonitorAndControlConfigInput`
+
+\+ Input field `path` of type `String` was added to input object type `RsaMotorStudioUpdateMonitorAndControlConfigInput`
+
+\+ Input field `projectId` of type `ID!` was added to input object type `RsaMotorStudioUpdateMonitorAndControlConfigInput`
+
+\+ Input field `tuningParameterKeys` of type `[String!]!` was added to input object type `RsaMotorStudioUpdateMonitorAndControlConfigInput`
+
+\+ Input field `variables` of type `[RsaMotorStudioControlVariableInput!]!` was added to input object type `RsaMotorStudioUpdateMonitorAndControlConfigInput`
+
+Δ Directive `experimental` was added to input object `RsaMotorStudioUpdateMonitorAndControlConfigInput`
+
+\+ Input field `name` of type `String` was added to input object type `RsaMotorStudioCreateScopeCaptureInput`
+
+### 10-Dec-2026
+
+#### ⚠️ Dangerous Changes (3)
+
+##### Design
+
+###### Types
+
+\+ Enum value `EAGLE_PROJECT` was added to enum `DesProjectType`
+
+\+ Enum value `KICAD_PROJECT` was added to enum `DesProjectType`
+
+\+ Enum value `ORCAD_PROJECT` was added to enum `DesProjectType`
+
+### 09-Dec-2026
+
+#### ✅ Non-Breaking Changes (481)
+
+##### Common
+
+###### 🔍 Query
+
+\+ Field `ota` was added to object type `Query`
+
+Δ Directive `authorize` was added to `Query.ota`
+
+###### ✏️ Mutation
+
+\+ Field `otaDeploymentCancel` was added to object type `Mutation`
+
+\+ Argument `input: OtaDeploymentCancelInput!` added to `Mutation.otaDeploymentCancel`
+
+Δ Directive `authorize` was added to `Mutation.otaDeploymentCancel`
+
+\+ Field `otaDeploymentCreateForDevice` was added to object type `Mutation`
+
+\+ Argument `input: OtaDeploymentCreateForDeviceInput!` added to `Mutation.otaDeploymentCreateForDevice`
+
+Δ Directive `authorize` was added to `Mutation.otaDeploymentCreateForDevice`
+
+\+ Field `otaDeploymentCreateForFleet` was added to object type `Mutation`
+
+\+ Argument `input: OtaDeploymentCreateForFleetInput!` added to `Mutation.otaDeploymentCreateForFleet`
+
+Δ Directive `authorize` was added to `Mutation.otaDeploymentCreateForFleet`
+
+\+ Field `otaDeviceDelete` was added to object type `Mutation`
+
+\+ Argument `input: OtaDeviceDeleteInput!` added to `Mutation.otaDeviceDelete`
+
+Δ Directive `authorize` was added to `Mutation.otaDeviceDelete`
+
+\+ Field `otaFleetAddDevices` was added to object type `Mutation`
+
+\+ Argument `input: OtaFleetAddDevicesInput!` added to `Mutation.otaFleetAddDevices`
+
+Δ Directive `authorize` was added to `Mutation.otaFleetAddDevices`
+
+\+ Field `otaFleetCreate` was added to object type `Mutation`
+
+\+ Argument `input: OtaFleetCreateInput!` added to `Mutation.otaFleetCreate`
+
+Δ Directive `authorize` was added to `Mutation.otaFleetCreate`
+
+\+ Field `otaFleetDelete` was added to object type `Mutation`
+
+\+ Argument `input: OtaFleetDeleteInput!` added to `Mutation.otaFleetDelete`
+
+Δ Directive `authorize` was added to `Mutation.otaFleetDelete`
+
+\+ Field `otaFleetRemoveDevices` was added to object type `Mutation`
+
+\+ Argument `input: OtaFleetRemoveDevicesInput!` added to `Mutation.otaFleetRemoveDevices`
+
+Δ Directive `authorize` was added to `Mutation.otaFleetRemoveDevices`
+
+\+ Field `otaFleetUpdate` was added to object type `Mutation`
+
+\+ Argument `input: OtaFleetUpdateInput!` added to `Mutation.otaFleetUpdate`
+
+Δ Directive `authorize` was added to `Mutation.otaFleetUpdate`
+
+\+ Field `otaPackageCreate` was added to object type `Mutation`
+
+\+ Argument `input: OtaPackageCreateInput!` added to `Mutation.otaPackageCreate`
+
+Δ Directive `authorize` was added to `Mutation.otaPackageCreate`
+
+\+ Field `otaPackageDelete` was added to object type `Mutation`
+
+\+ Argument `input: OtaPackageDeleteInput!` added to `Mutation.otaPackageDelete`
+
+Δ Directive `authorize` was added to `Mutation.otaPackageDelete`
+
+\+ Field `otaProvisioningTokenCreate` was added to object type `Mutation`
+
+Δ Directive `authorize` was added to `Mutation.otaProvisioningTokenCreate`
+
+###### Types
+
+\+ Type `OtaAlreadyExistsError` was added
+
+Δ `OtaAlreadyExistsError` object implements `Error` interface
+
+Δ Object type `OtaAlreadyExistsError` has description `An error that occurs when an OTA resource with the same unique key already exists.`
+
+\+ Type `OtaDeployment` was added
+
+Δ Object type `OtaDeployment` has description `An OTA update request that assigns packages to the ECUs of a single device or of all devices in a fleet. Each target device reports its outcome as a separate deployment result.`
+
+\+ Type `OtaDeploymentAssignment` was added
+
+Δ Object type `OtaDeploymentAssignment` has description `A package assigned to the ECUs with a given hardware identifier.`
+
+\+ Type `OtaDeploymentCancelPayload` was added
+
+Δ Object type `OtaDeploymentCancelPayload` has description `The result of cancelling an OTA deployment.`
+
+\+ Type `OtaDeploymentConnection` was added
+
+Δ Object type `OtaDeploymentConnection` has description `A connection to a list of OTA deployments.`
+
+\+ Type `OtaDeploymentCreateForDevicePayload` was added
+
+Δ Object type `OtaDeploymentCreateForDevicePayload` has description `The result of creating an OTA deployment for a single device.`
+
+\+ Type `OtaDeploymentCreateForFleetPayload` was added
+
+Δ Object type `OtaDeploymentCreateForFleetPayload` has description `The result of creating an OTA deployment for a fleet.`
+
+\+ Type `OtaDeploymentEdge` was added
+
+Δ Object type `OtaDeploymentEdge` has description `An edge in a connection of OTA deployments.`
+
+\+ Type `OtaDeploymentNotCancellableError` was added
+
+Δ `OtaDeploymentNotCancellableError` object implements `Error` interface
+
+Δ Object type `OtaDeploymentNotCancellableError` has description `An error that occurs when a deployment has already been received by the device and cannot be cancelled.`
+
+\+ Type `OtaDeploymentQueries` was added
+
+Δ Object type `OtaDeploymentQueries` has description `Queries for OTA deployments.`
+
+\+ Type `OtaDeploymentResult` was added
+
+Δ Object type `OtaDeploymentResult` has description `The outcome of an OTA deployment on one target device. It is updated from the reports of the device as the update progresses.`
+
+\+ Type `OtaDeploymentResultConnection` was added
+
+Δ Object type `OtaDeploymentResultConnection` has description `A connection to a list of OTA deployment results.`
+
+\+ Type `OtaDeploymentResultEdge` was added
+
+Δ Object type `OtaDeploymentResultEdge` has description `An edge in a connection of OTA deployment results.`
+
+\+ Type `OtaDeploymentResultQueries` was added
+
+Δ Object type `OtaDeploymentResultQueries` has description `Queries for OTA deployment results.`
+
+\+ Type `OtaDevice` was added
+
+Δ Object type `OtaDevice` has description `A physical unit registered for OTA updates, consisting of one primary ECU and optional secondary ECUs.`
+
+\+ Type `OtaDeviceConnection` was added
+
+Δ Object type `OtaDeviceConnection` has description `A connection to a list of OTA devices.`
+
+\+ Type `OtaDeviceDeletePayload` was added
+
+Δ Object type `OtaDeviceDeletePayload` has description `The result of deleting an OTA device.`
+
+\+ Type `OtaDeviceEdge` was added
+
+Δ Object type `OtaDeviceEdge` has description `An edge in a connection of OTA devices.`
+
+\+ Type `OtaDeviceMetrics` was added
+
+Δ Object type `OtaDeviceMetrics` has description `**Experimental** The metric series reported by one OTA device.`
+
+\+ Type `OtaDeviceQueries` was added
+
+Δ Object type `OtaDeviceQueries` has description `Queries for OTA devices.`
+
+\+ Type `OtaFleet` was added
+
+Δ Object type `OtaFleet` has description `A named group of OTA devices managed and updated together.`
+
+\+ Type `OtaFleetAddDevicesPayload` was added
+
+Δ Object type `OtaFleetAddDevicesPayload` has description `The result of adding devices to an OTA fleet.`
+
+\+ Type `OtaFleetConnection` was added
+
+Δ Object type `OtaFleetConnection` has description `A connection to a list of OTA fleets.`
+
+\+ Type `OtaFleetCreatePayload` was added
+
+Δ Object type `OtaFleetCreatePayload` has description `The result of creating an OTA fleet.`
+
+\+ Type `OtaFleetDeletePayload` was added
+
+Δ Object type `OtaFleetDeletePayload` has description `The result of deleting an OTA fleet.`
+
+\+ Type `OtaFleetEdge` was added
+
+Δ Object type `OtaFleetEdge` has description `An edge in a connection of OTA fleets.`
+
+\+ Type `OtaFleetQueries` was added
+
+Δ Object type `OtaFleetQueries` has description `Queries for OTA fleets.`
+
+\+ Type `OtaFleetRemoveDevicesPayload` was added
+
+Δ Object type `OtaFleetRemoveDevicesPayload` has description `The result of removing devices from an OTA fleet.`
+
+\+ Type `OtaFleetUpdatePayload` was added
+
+Δ Object type `OtaFleetUpdatePayload` has description `The result of updating an OTA fleet.`
+
+\+ Type `OtaIncompatibleHardwareError` was added
+
+Δ `OtaIncompatibleHardwareError` object implements `Error` interface
+
+Δ Object type `OtaIncompatibleHardwareError` has description `An error that occurs when a package is not compatible with the target hardware.`
+
+\+ Type `OtaMetricDataPoint` was added
+
+Δ Object type `OtaMetricDataPoint` has description `**Experimental** The value of a metric at a point in time.`
+
+\+ Type `OtaMetricSeries` was added
+
+Δ Object type `OtaMetricSeries` has description `**Experimental** The time series of one metric reported by an OTA device, with the values in each time bucket aggregated by one method.`
+
+\+ Type `OtaMetricsQueries` was added
+
+Δ Object type `OtaMetricsQueries` has description `**Experimental** Queries for the metrics reported by OTA devices.`
+
+\+ Type `OtaNotFoundError` was added
+
+Δ `OtaNotFoundError` object implements `Error` interface
+
+Δ Object type `OtaNotFoundError` has description `An error that occurs when a referenced OTA resource does not exist.`
+
+\+ Type `OtaPackage` was added
+
+Δ Object type `OtaPackage` has description `One version of a software package registered for OTA deployment. Packages sharing a name are versions of the same package.`
+
+\+ Type `OtaPackageConnection` was added
+
+Δ Object type `OtaPackageConnection` has description `A connection to a list of OTA packages.`
+
+\+ Type `OtaPackageCreatePayload` was added
+
+Δ Object type `OtaPackageCreatePayload` has description `The result of registering an OTA package.`
+
+\+ Type `OtaPackageDeletePayload` was added
+
+Δ Object type `OtaPackageDeletePayload` has description `The result of deleting an OTA package.`
+
+\+ Type `OtaPackageEdge` was added
+
+Δ Object type `OtaPackageEdge` has description `An edge in a connection of OTA packages.`
+
+\+ Type `OtaPackageHash` was added
+
+Δ Object type `OtaPackageHash` has description `A checksum of an OTA package binary, used for Uptane target metadata.`
+
+\+ Type `OtaPackageQueries` was added
+
+Δ Object type `OtaPackageQueries` has description `Queries for OTA packages.`
+
+\+ Type `OtaProvisioningToken` was added
+
+Δ Object type `OtaProvisioningToken` has description `A short-lived token and the endpoints a device uses to register itself.`
+
+\+ Type `OtaProvisioningTokenCreatePayload` was added
+
+Δ Object type `OtaProvisioningTokenCreatePayload` has description `The result of creating an OTA provisioning token.`
+
+\+ Type `OtaQueries` was added
+
+Δ Object type `OtaQueries` has description `OTA queries grouped by entity.`
+
+\+ Type `OtaValidationError` was added
+
+Δ `OtaValidationError` object implements `Error` interface
+
+Δ Object type `OtaValidationError` has description `An error that occurs when an OTA input fails validation.`
+
+\+ Type `OtaVersionDowngradeError` was added
+
+Δ `OtaVersionDowngradeError` object implements `Error` interface
+
+Δ Object type `OtaVersionDowngradeError` has description `No longer returned; kept for schema compatibility.`
+
+\+ Type `OtaDeploymentCancelError` was added
+
+\+ Member `OtaNotFoundError` was added to Union type `OtaDeploymentCancelError`
+
+\+ Member `OtaDeploymentNotCancellableError` was added to Union type `OtaDeploymentCancelError`
+
+Δ Object type `OtaDeploymentCancelError` has description `Errors that may occur when cancelling an OTA deployment.`
+
+\+ Type `OtaDeploymentCreateForDeviceError` was added
+
+\+ Member `OtaNotFoundError` was added to Union type `OtaDeploymentCreateForDeviceError`
+
+\+ Member `OtaValidationError` was added to Union type `OtaDeploymentCreateForDeviceError`
+
+\+ Member `OtaVersionDowngradeError` was added to Union type `OtaDeploymentCreateForDeviceError`
+
+\+ Member `OtaIncompatibleHardwareError` was added to Union type `OtaDeploymentCreateForDeviceError`
+
+Δ Object type `OtaDeploymentCreateForDeviceError` has description `Errors that may occur when creating an OTA deployment for a single device.`
+
+\+ Type `OtaDeploymentCreateForFleetError` was added
+
+\+ Member `OtaNotFoundError` was added to Union type `OtaDeploymentCreateForFleetError`
+
+\+ Member `OtaValidationError` was added to Union type `OtaDeploymentCreateForFleetError`
+
+\+ Member `OtaIncompatibleHardwareError` was added to Union type `OtaDeploymentCreateForFleetError`
+
+Δ Object type `OtaDeploymentCreateForFleetError` has description `Errors that may occur when creating an OTA deployment for a fleet.`
+
+\+ Type `OtaDeviceDeleteError` was added
+
+\+ Member `OtaNotFoundError` was added to Union type `OtaDeviceDeleteError`
+
+Δ Object type `OtaDeviceDeleteError` has description `Errors that may occur when deleting an OTA device.`
+
+\+ Type `OtaFleetAddDevicesError` was added
+
+\+ Member `OtaNotFoundError` was added to Union type `OtaFleetAddDevicesError`
+
+\+ Member `OtaValidationError` was added to Union type `OtaFleetAddDevicesError`
+
+Δ Object type `OtaFleetAddDevicesError` has description `Errors that may occur when adding devices to an OTA fleet.`
+
+\+ Type `OtaFleetCreateError` was added
+
+\+ Member `OtaValidationError` was added to Union type `OtaFleetCreateError`
+
+\+ Member `OtaAlreadyExistsError` was added to Union type `OtaFleetCreateError`
+
+Δ Object type `OtaFleetCreateError` has description `Errors that may occur when creating an OTA fleet.`
+
+\+ Type `OtaFleetDeleteError` was added
+
+\+ Member `OtaNotFoundError` was added to Union type `OtaFleetDeleteError`
+
+Δ Object type `OtaFleetDeleteError` has description `Errors that may occur when deleting an OTA fleet.`
+
+\+ Type `OtaFleetRemoveDevicesError` was added
+
+\+ Member `OtaNotFoundError` was added to Union type `OtaFleetRemoveDevicesError`
+
+\+ Member `OtaValidationError` was added to Union type `OtaFleetRemoveDevicesError`
+
+Δ Object type `OtaFleetRemoveDevicesError` has description `Errors that may occur when removing devices from an OTA fleet.`
+
+\+ Type `OtaFleetUpdateError` was added
+
+\+ Member `OtaNotFoundError` was added to Union type `OtaFleetUpdateError`
+
+\+ Member `OtaValidationError` was added to Union type `OtaFleetUpdateError`
+
+\+ Member `OtaAlreadyExistsError` was added to Union type `OtaFleetUpdateError`
+
+Δ Object type `OtaFleetUpdateError` has description `Errors that may occur when updating an OTA fleet.`
+
+\+ Type `OtaPackageCreateError` was added
+
+\+ Member `OtaNotFoundError` was added to Union type `OtaPackageCreateError`
+
+\+ Member `OtaValidationError` was added to Union type `OtaPackageCreateError`
+
+\+ Member `OtaAlreadyExistsError` was added to Union type `OtaPackageCreateError`
+
+Δ Object type `OtaPackageCreateError` has description `Errors that may occur when registering an OTA package.`
+
+\+ Type `OtaPackageDeleteError` was added
+
+\+ Member `OtaNotFoundError` was added to Union type `OtaPackageDeleteError`
+
+Δ Object type `OtaPackageDeleteError` has description `Errors that may occur when deleting an OTA package.`
+
+\+ Type `OtaDeploymentAssignmentInput` was added
+
+Δ Object type `OtaDeploymentAssignmentInput` has description `A package to assign to the ECUs with a given hardware identifier.`
+
+\+ Type `OtaDeploymentCancelInput` was added
+
+Δ Object type `OtaDeploymentCancelInput` has description `Input for cancelling an OTA deployment.`
+
+\+ Type `OtaDeploymentCreateForDeviceInput` was added
+
+Δ Object type `OtaDeploymentCreateForDeviceInput` has description `Input for creating an OTA deployment for a single device.`
+
+\+ Type `OtaDeploymentCreateForFleetInput` was added
+
+Δ Object type `OtaDeploymentCreateForFleetInput` has description `Input for creating an OTA deployment for all devices of a single fleet.`
+
+\+ Type `OtaDeviceDeleteInput` was added
+
+Δ Object type `OtaDeviceDeleteInput` has description `Input for deleting an OTA device.`
+
+\+ Type `OtaDeviceListInput` was added
+
+Δ Object type `OtaDeviceListInput` has description `Filter criteria for listing OTA devices.`
+
+\+ Type `OtaDeviceMetricsInput` was added
+
+Δ Object type `OtaDeviceMetricsInput` has description `**Experimental** The time range and the metrics to return for an OTA device.`
+
+\+ Type `OtaDeviceSortInput` was added
+
+Δ Object type `OtaDeviceSortInput` has description `Sort order for OTA devices.`
+
+\+ Type `OtaFleetAddDevicesInput` was added
+
+Δ Object type `OtaFleetAddDevicesInput` has description `Input for adding devices to an OTA fleet.`
+
+\+ Type `OtaFleetCreateInput` was added
+
+Δ Object type `OtaFleetCreateInput` has description `Input for creating a new OTA fleet.`
+
+\+ Type `OtaFleetDeleteInput` was added
+
+Δ Object type `OtaFleetDeleteInput` has description `Input for deleting an OTA fleet.`
+
+\+ Type `OtaFleetListInput` was added
+
+Δ Object type `OtaFleetListInput` has description `Filter criteria for listing OTA fleets.`
+
+\+ Type `OtaFleetRemoveDevicesInput` was added
+
+Δ Object type `OtaFleetRemoveDevicesInput` has description `Input for removing devices from an OTA fleet.`
+
+\+ Type `OtaFleetUpdateInput` was added
+
+Δ Object type `OtaFleetUpdateInput` has description `Input for updating an OTA fleet.`
+
+\+ Type `OtaPackageCreateInput` was added
+
+Δ Object type `OtaPackageCreateInput` has description `Input for registering a new OTA package.`
+
+\+ Type `OtaPackageDeleteInput` was added
+
+Δ Object type `OtaPackageDeleteInput` has description `Input for deleting an OTA package.`
+
+\+ Type `OtaPackageListInput` was added
+
+Δ Object type `OtaPackageListInput` has description `Filter criteria for listing OTA packages.`
+
+\+ Type `OtaPackageSortInput` was added
+
+Δ Object type `OtaPackageSortInput` has description `Sort order for OTA packages.`
+
+\+ Type `OtaDeploymentStatus` was added
+
+\+ Enum value `CANCELLED` was added to enum `OtaDeploymentStatus`
+
+\+ Enum value `COMPLETED` was added to enum `OtaDeploymentStatus`
+
+\+ Enum value `IN_PROGRESS` was added to enum `OtaDeploymentStatus`
+
+\+ Enum value `PENDING` was added to enum `OtaDeploymentStatus`
+
+\+ Enum value `SCHEDULED` was added to enum `OtaDeploymentStatus`
+
+Δ Object type `OtaDeploymentStatus` has description `**Experimental** The status of an OTA deployment on one target device. Whether a completed deployment succeeded is reported by the deployment result.`
+
+\+ Type `OtaDeviceStatus` was added
+
+\+ Enum value `ERROR` was added to enum `OtaDeviceStatus`
+
+\+ Enum value `NOT_SEEN` was added to enum `OtaDeviceStatus`
+
+\+ Enum value `OUTDATED` was added to enum `OtaDeviceStatus`
+
+\+ Enum value `UP_TO_DATE` was added to enum `OtaDeviceStatus`
+
+\+ Enum value `UPDATE_PENDING` was added to enum `OtaDeviceStatus`
+
+\+ Enum value `UPDATE_SCHEDULED` was added to enum `OtaDeviceStatus`
+
+Δ Object type `OtaDeviceStatus` has description `**Experimental** The OTA update status of a device.`
+
+\+ Type `OtaFleetSortField` was added
+
+\+ Enum value `CREATED_AT` was added to enum `OtaFleetSortField`
+
+\+ Enum value `NAME` was added to enum `OtaFleetSortField`
+
+Δ Object type `OtaFleetSortField` has description `**Experimental** The field to sort OTA fleets by. Fleets are always sorted in ascending order.`
+
+\+ Type `OtaMetricAggregationMethod` was added
+
+\+ Enum value `AVERAGE` was added to enum `OtaMetricAggregationMethod`
+
+\+ Enum value `COUNT` was added to enum `OtaMetricAggregationMethod`
+
+\+ Enum value `LAST` was added to enum `OtaMetricAggregationMethod`
+
+\+ Enum value `MAX` was added to enum `OtaMetricAggregationMethod`
+
+\+ Enum value `MIN` was added to enum `OtaMetricAggregationMethod`
+
+\+ Enum value `RAW` was added to enum `OtaMetricAggregationMethod`
+
+Δ Object type `OtaMetricAggregationMethod` has description `**Experimental** The method used to aggregate the values a device reported within one time bucket.`
+
+###### Arguments
+
+\+ Argument `after: String` added to `OtaDeployment.results`
+
+\+ Argument `before: String` added to `OtaDeployment.results`
+
+\+ Argument `first: Int` added to `OtaDeployment.results`
+
+\+ Argument `last: Int` added to `OtaDeployment.results`
+
+\+ Argument `id: ID!` added to `OtaDeploymentQueries.byId`
+
+\+ Argument `ids: [ID!]!` added to `OtaDeploymentQueries.byIds`
+
+\+ Argument `after: String` added to `OtaDeploymentQueries.listByDevice`
+
+\+ Argument `before: String` added to `OtaDeploymentQueries.listByDevice`
+
+\+ Argument `deviceId: ID!` added to `OtaDeploymentQueries.listByDevice`
+
+\+ Argument `first: Int` added to `OtaDeploymentQueries.listByDevice`
+
+\+ Argument `last: Int` added to `OtaDeploymentQueries.listByDevice`
+
+\+ Argument `id: ID!` added to `OtaDeploymentResultQueries.byId`
+
+\+ Argument `ids: [ID!]!` added to `OtaDeploymentResultQueries.byIds`
+
+\+ Argument `id: ID!` added to `OtaDeviceQueries.byId`
+
+\+ Argument `ids: [ID!]!` added to `OtaDeviceQueries.byIds`
+
+\+ Argument `after: String` added to `OtaDeviceQueries.list`
+
+\+ Argument `args: OtaDeviceListInput` added to `OtaDeviceQueries.list`
+
+\+ Argument `before: String` added to `OtaDeviceQueries.list`
+
+\+ Argument `first: Int` added to `OtaDeviceQueries.list`
+
+\+ Argument `last: Int` added to `OtaDeviceQueries.list`
+
+\+ Argument `order: [OtaDeviceSortInput!]` added to `OtaDeviceQueries.list`
+
+\+ Argument `after: String` added to `OtaFleet.devices`
+
+\+ Argument `before: String` added to `OtaFleet.devices`
+
+\+ Argument `first: Int` added to `OtaFleet.devices`
+
+\+ Argument `last: Int` added to `OtaFleet.devices`
+
+\+ Argument `id: ID!` added to `OtaFleetQueries.byId`
+
+\+ Argument `ids: [ID!]!` added to `OtaFleetQueries.byIds`
+
+\+ Argument `after: String` added to `OtaFleetQueries.list`
+
+\+ Argument `args: OtaFleetListInput` added to `OtaFleetQueries.list`
+
+\+ Argument `before: String` added to `OtaFleetQueries.list`
+
+\+ Argument `first: Int` added to `OtaFleetQueries.list`
+
+\+ Argument `last: Int` added to `OtaFleetQueries.list`
+
+\+ Argument `orderBy: OtaFleetSortField` added to `OtaFleetQueries.list`
+
+\+ Argument `args: OtaDeviceMetricsInput!` added to `OtaMetricsQueries.byDevice`
+
+\+ Argument `deviceId: ID!` added to `OtaMetricsQueries.byDevice`
+
+\+ Argument `id: ID!` added to `OtaPackageQueries.byId`
+
+\+ Argument `ids: [ID!]!` added to `OtaPackageQueries.byIds`
+
+\+ Argument `after: String` added to `OtaPackageQueries.list`
+
+\+ Argument `args: OtaPackageListInput` added to `OtaPackageQueries.list`
+
+\+ Argument `before: String` added to `OtaPackageQueries.list`
+
+\+ Argument `first: Int` added to `OtaPackageQueries.list`
+
+\+ Argument `last: Int` added to `OtaPackageQueries.list`
+
+\+ Argument `order: [OtaPackageSortInput!]` added to `OtaPackageQueries.list`
+
+###### Fields
+
+\+ Field `field` was added to object type `OtaAlreadyExistsError`
+
+\+ Field `message` was added to object type `OtaAlreadyExistsError`
+
+\+ Field `assignments` was added to object type `OtaDeployment`
+
+\+ Field `createdAt` was added to object type `OtaDeployment`
+
+\+ Field `id` was added to object type `OtaDeployment`
+
+\+ Field `results` was added to object type `OtaDeployment`
+
+\+ Field `scheduledFor` was added to object type `OtaDeployment`
+
+\+ Field `targetDevice` was added to object type `OtaDeployment`
+
+\+ Field `targetFleet` was added to object type `OtaDeployment`
+
+\+ Field `hardwareId` was added to object type `OtaDeploymentAssignment`
+
+\+ Field `package` was added to object type `OtaDeploymentAssignment`
+
+\+ Field `deployment` was added to object type `OtaDeploymentCancelPayload`
+
+\+ Field `errors` was added to object type `OtaDeploymentCancelPayload`
+
+\+ Field `edges` was added to object type `OtaDeploymentConnection`
+
+\+ Field `nodes` was added to object type `OtaDeploymentConnection`
+
+\+ Field `pageInfo` was added to object type `OtaDeploymentConnection`
+
+\+ Field `totalCount` was added to object type `OtaDeploymentConnection`
+
+\+ Field `deployment` was added to object type `OtaDeploymentCreateForDevicePayload`
+
+\+ Field `errors` was added to object type `OtaDeploymentCreateForDevicePayload`
+
+\+ Field `deployment` was added to object type `OtaDeploymentCreateForFleetPayload`
+
+\+ Field `errors` was added to object type `OtaDeploymentCreateForFleetPayload`
+
+\+ Field `cursor` was added to object type `OtaDeploymentEdge`
+
+\+ Field `node` was added to object type `OtaDeploymentEdge`
+
+\+ Field `message` was added to object type `OtaDeploymentNotCancellableError`
+
+\+ Field `status` was added to object type `OtaDeploymentNotCancellableError`
+
+Δ Directive `experimental` was added to `OtaDeploymentNotCancellableError.status`
+
+\+ Field `byId` was added to object type `OtaDeploymentQueries`
+
+\+ Field `byIds` was added to object type `OtaDeploymentQueries`
+
+\+ Field `listByDevice` was added to object type `OtaDeploymentQueries`
+
+\+ Field `completedAt` was added to object type `OtaDeploymentResult`
+
+\+ Field `deployment` was added to object type `OtaDeploymentResult`
+
+\+ Field `device` was added to object type `OtaDeploymentResult`
+
+\+ Field `id` was added to object type `OtaDeploymentResult`
+
+\+ Field `isSuccessful` was added to object type `OtaDeploymentResult`
+
+\+ Field `resultCode` was added to object type `OtaDeploymentResult`
+
+\+ Field `resultDescription` was added to object type `OtaDeploymentResult`
+
+\+ Field `status` was added to object type `OtaDeploymentResult`
+
+Δ Directive `experimental` was added to `OtaDeploymentResult.status`
+
+\+ Field `edges` was added to object type `OtaDeploymentResultConnection`
+
+\+ Field `nodes` was added to object type `OtaDeploymentResultConnection`
+
+\+ Field `pageInfo` was added to object type `OtaDeploymentResultConnection`
+
+\+ Field `totalCount` was added to object type `OtaDeploymentResultConnection`
+
+\+ Field `cursor` was added to object type `OtaDeploymentResultEdge`
+
+\+ Field `node` was added to object type `OtaDeploymentResultEdge`
+
+\+ Field `byId` was added to object type `OtaDeploymentResultQueries`
+
+\+ Field `byIds` was added to object type `OtaDeploymentResultQueries`
+
+\+ Field `activatedAt` was added to object type `OtaDevice`
+
+\+ Field `createdAt` was added to object type `OtaDevice`
+
+\+ Field `deviceId` was added to object type `OtaDevice`
+
+\+ Field `hardwareId` was added to object type `OtaDevice`
+
+\+ Field `id` was added to object type `OtaDevice`
+
+\+ Field `lastSeenAt` was added to object type `OtaDevice`
+
+\+ Field `lastUpdatedAt` was added to object type `OtaDevice`
+
+\+ Field `name` was added to object type `OtaDevice`
+
+\+ Field `packages` was added to object type `OtaDevice`
+
+\+ Field `status` was added to object type `OtaDevice`
+
+Δ Directive `experimental` was added to `OtaDevice.status`
+
+\+ Field `edges` was added to object type `OtaDeviceConnection`
+
+\+ Field `nodes` was added to object type `OtaDeviceConnection`
+
+\+ Field `pageInfo` was added to object type `OtaDeviceConnection`
+
+\+ Field `totalCount` was added to object type `OtaDeviceConnection`
+
+\+ Field `deletedDeviceId` was added to object type `OtaDeviceDeletePayload`
+
+\+ Field `errors` was added to object type `OtaDeviceDeletePayload`
+
+\+ Field `cursor` was added to object type `OtaDeviceEdge`
+
+\+ Field `node` was added to object type `OtaDeviceEdge`
+
+\+ Field `device` was added to object type `OtaDeviceMetrics`
+
+\+ Field `series` was added to object type `OtaDeviceMetrics`
+
+Δ Directive `experimental` was added to object `OtaDeviceMetrics`
+
+\+ Field `byId` was added to object type `OtaDeviceQueries`
+
+\+ Field `byIds` was added to object type `OtaDeviceQueries`
+
+\+ Field `list` was added to object type `OtaDeviceQueries`
+
+\+ Field `createdAt` was added to object type `OtaFleet`
+
+\+ Field `devices` was added to object type `OtaFleet`
+
+\+ Field `id` was added to object type `OtaFleet`
+
+\+ Field `name` was added to object type `OtaFleet`
+
+\+ Field `errors` was added to object type `OtaFleetAddDevicesPayload`
+
+\+ Field `fleet` was added to object type `OtaFleetAddDevicesPayload`
+
+\+ Field `edges` was added to object type `OtaFleetConnection`
+
+\+ Field `nodes` was added to object type `OtaFleetConnection`
+
+\+ Field `pageInfo` was added to object type `OtaFleetConnection`
+
+\+ Field `totalCount` was added to object type `OtaFleetConnection`
+
+\+ Field `errors` was added to object type `OtaFleetCreatePayload`
+
+\+ Field `fleet` was added to object type `OtaFleetCreatePayload`
+
+\+ Field `deletedFleetId` was added to object type `OtaFleetDeletePayload`
+
+\+ Field `errors` was added to object type `OtaFleetDeletePayload`
+
+\+ Field `cursor` was added to object type `OtaFleetEdge`
+
+\+ Field `node` was added to object type `OtaFleetEdge`
+
+\+ Field `byId` was added to object type `OtaFleetQueries`
+
+\+ Field `byIds` was added to object type `OtaFleetQueries`
+
+\+ Field `list` was added to object type `OtaFleetQueries`
+
+Δ Directive `experimental` was added to `OtaFleetQueries.list`
+
+\+ Field `errors` was added to object type `OtaFleetRemoveDevicesPayload`
+
+\+ Field `fleet` was added to object type `OtaFleetRemoveDevicesPayload`
+
+\+ Field `errors` was added to object type `OtaFleetUpdatePayload`
+
+\+ Field `fleet` was added to object type `OtaFleetUpdatePayload`
+
+\+ Field `hardwareId` was added to object type `OtaIncompatibleHardwareError`
+
+\+ Field `message` was added to object type `OtaIncompatibleHardwareError`
+
+\+ Field `packageId` was added to object type `OtaIncompatibleHardwareError`
+
+\+ Field `timestamp` was added to object type `OtaMetricDataPoint`
+
+\+ Field `value` was added to object type `OtaMetricDataPoint`
+
+Δ Directive `experimental` was added to object `OtaMetricDataPoint`
+
+\+ Field `aggregationBucket` was added to object type `OtaMetricSeries`
+
+\+ Field `aggregationMethod` was added to object type `OtaMetricSeries`
+
+\+ Field `dataPoints` was added to object type `OtaMetricSeries`
+
+\+ Field `name` was added to object type `OtaMetricSeries`
+
+Δ Directive `experimental` was added to object `OtaMetricSeries`
+
+\+ Field `byDevice` was added to object type `OtaMetricsQueries`
+
+Δ Directive `experimental` was added to object `OtaMetricsQueries`
+
+\+ Field `message` was added to object type `OtaNotFoundError`
+
+\+ Field `resourceId` was added to object type `OtaNotFoundError`
+
+\+ Field `createdAt` was added to object type `OtaPackage`
+
+\+ Field `description` was added to object type `OtaPackage`
+
+\+ Field `hardwareIds` was added to object type `OtaPackage`
+
+\+ Field `hashes` was added to object type `OtaPackage`
+
+\+ Field `id` was added to object type `OtaPackage`
+
+\+ Field `name` was added to object type `OtaPackage`
+
+\+ Field `size` was added to object type `OtaPackage`
+
+\+ Field `version` was added to object type `OtaPackage`
+
+\+ Field `edges` was added to object type `OtaPackageConnection`
+
+\+ Field `nodes` was added to object type `OtaPackageConnection`
+
+\+ Field `pageInfo` was added to object type `OtaPackageConnection`
+
+\+ Field `totalCount` was added to object type `OtaPackageConnection`
+
+\+ Field `errors` was added to object type `OtaPackageCreatePayload`
+
+\+ Field `package` was added to object type `OtaPackageCreatePayload`
+
+\+ Field `deletedPackageId` was added to object type `OtaPackageDeletePayload`
+
+\+ Field `errors` was added to object type `OtaPackageDeletePayload`
+
+\+ Field `cursor` was added to object type `OtaPackageEdge`
+
+\+ Field `node` was added to object type `OtaPackageEdge`
+
+\+ Field `algorithm` was added to object type `OtaPackageHash`
+
+\+ Field `value` was added to object type `OtaPackageHash`
+
+\+ Field `byId` was added to object type `OtaPackageQueries`
+
+\+ Field `byIds` was added to object type `OtaPackageQueries`
+
+\+ Field `list` was added to object type `OtaPackageQueries`
+
+\+ Field `gatewayUrl` was added to object type `OtaProvisioningToken`
+
+\+ Field `provisioningUrl` was added to object type `OtaProvisioningToken`
+
+\+ Field `token` was added to object type `OtaProvisioningToken`
+
+\+ Field `provisioningToken` was added to object type `OtaProvisioningTokenCreatePayload`
+
+\+ Field `deployment` was added to object type `OtaQueries`
+
+\+ Field `deploymentResult` was added to object type `OtaQueries`
+
+\+ Field `device` was added to object type `OtaQueries`
+
+\+ Field `fleet` was added to object type `OtaQueries`
+
+\+ Field `metrics` was added to object type `OtaQueries`
+
+Δ Directive `experimental` was added to `OtaQueries.metrics`
+
+\+ Field `package` was added to object type `OtaQueries`
+
+\+ Field `field` was added to object type `OtaValidationError`
+
+\+ Field `message` was added to object type `OtaValidationError`
+
+\+ Field `hardwareId` was added to object type `OtaVersionDowngradeError`
+
+\+ Field `installedVersion` was added to object type `OtaVersionDowngradeError`
+
+\+ Field `message` was added to object type `OtaVersionDowngradeError`
+
+\+ Field `requestedVersion` was added to object type `OtaVersionDowngradeError`
+
+Δ Directive `experimental` was added to enum `OtaDeploymentStatus`
+
+Δ Directive `experimental` was added to enum `OtaDeviceStatus`
+
+Δ Directive `experimental` was added to enum `OtaFleetSortField`
+
+Δ Directive `experimental` was added to enum `OtaMetricAggregationMethod`
+
+###### Input / Payload
+
+\+ Input field `hardwareId` of type `String` was added to input object type `OtaDeploymentAssignmentInput`
+
+\+ Input field `packageId` of type `ID!` was added to input object type `OtaDeploymentAssignmentInput`
+
+\+ Input field `id` of type `ID!` was added to input object type `OtaDeploymentCancelInput`
+
+\+ Input field `assignments` of type `[OtaDeploymentAssignmentInput!]!` was added to input object type `OtaDeploymentCreateForDeviceInput`
+
+\+ Input field `deviceId` of type `ID!` was added to input object type `OtaDeploymentCreateForDeviceInput`
+
+\+ Input field `scheduledFor` of type `DateTime` was added to input object type `OtaDeploymentCreateForDeviceInput`
+
+\+ Input field `assignments` of type `[OtaDeploymentAssignmentInput!]!` was added to input object type `OtaDeploymentCreateForFleetInput`
+
+\+ Input field `fleetId` of type `ID!` was added to input object type `OtaDeploymentCreateForFleetInput`
+
+\+ Input field `id` of type `ID!` was added to input object type `OtaDeviceDeleteInput`
+
+\+ Input field `nameContains` of type `String` was added to input object type `OtaDeviceListInput`
+
+\+ Input field `from` of type `DateTime!` was added to input object type `OtaDeviceMetricsInput`
+
+\+ Input field `names` of type `[String!]` was added to input object type `OtaDeviceMetricsInput`
+
+\+ Input field `resolution` of type `Int` was added to input object type `OtaDeviceMetricsInput`
+
+\+ Input field `to` of type `DateTime!` was added to input object type `OtaDeviceMetricsInput`
+
+Δ Directive `experimental` was added to input object `OtaDeviceMetricsInput`
+
+\+ Input field `activatedAt` of type `SortEnumType` was added to input object type `OtaDeviceSortInput`
+
+\+ Input field `createdAt` of type `SortEnumType` was added to input object type `OtaDeviceSortInput`
+
+\+ Input field `deviceId` of type `SortEnumType` was added to input object type `OtaDeviceSortInput`
+
+\+ Input field `lastSeenAt` of type `SortEnumType` was added to input object type `OtaDeviceSortInput`
+
+\+ Input field `name` of type `SortEnumType` was added to input object type `OtaDeviceSortInput`
+
+\+ Input field `deviceIds` of type `[ID!]!` was added to input object type `OtaFleetAddDevicesInput`
+
+\+ Input field `fleetId` of type `ID!` was added to input object type `OtaFleetAddDevicesInput`
+
+\+ Input field `name` of type `String!` was added to input object type `OtaFleetCreateInput`
+
+\+ Input field `id` of type `ID!` was added to input object type `OtaFleetDeleteInput`
+
+\+ Input field `nameContains` of type `String` was added to input object type `OtaFleetListInput`
+
+\+ Input field `deviceIds` of type `[ID!]!` was added to input object type `OtaFleetRemoveDevicesInput`
+
+\+ Input field `fleetId` of type `ID!` was added to input object type `OtaFleetRemoveDevicesInput`
+
+\+ Input field `id` of type `ID!` was added to input object type `OtaFleetUpdateInput`
+
+\+ Input field `name` of type `String!` was added to input object type `OtaFleetUpdateInput`
+
+\+ Input field `description` of type `String` was added to input object type `OtaPackageCreateInput`
+
+\+ Input field `fileId` of type `String!` was added to input object type `OtaPackageCreateInput`
+
+\+ Input field `hardwareIds` of type `[String!]!` was added to input object type `OtaPackageCreateInput`
+
+\+ Input field `name` of type `String!` was added to input object type `OtaPackageCreateInput`
+
+\+ Input field `version` of type `String!` was added to input object type `OtaPackageCreateInput`
+
+\+ Input field `id` of type `ID!` was added to input object type `OtaPackageDeleteInput`
+
+\+ Input field `hardwareIds` of type `[String!]` was added to input object type `OtaPackageListInput`
+
+\+ Input field `name` of type `String` was added to input object type `OtaPackageListInput`
+
+\+ Input field `nameContains` of type `String` was added to input object type `OtaPackageListInput`
+
+\+ Input field `createdAt` of type `SortEnumType` was added to input object type `OtaPackageSortInput`
+
+\+ Input field `name` of type `SortEnumType` was added to input object type `OtaPackageSortInput`
+
+### 08-Dec-2026
+
+#### ⚠️ Dangerous Changes (7)
+
+##### Design
+
+###### 🔍 Query
+
+Δ Directive `experimental` was removed from field `Query.design`
+
+###### Fields
+
+Δ Directive `experimental` was added to `DesignQueries.designData`
+
+Δ Directive `experimental` was added to `DesignQueries.latestGeneration`
+
+Δ Directive `experimental` was added to `DesignQueries.preview`
+
+Δ Directive `experimental` was added to `DesignQueries.ruleCheck`
+
+Δ Directive `experimental` was added to `DesignQueries.ruleCheckExecution`
+
+Δ Directive `experimental` was removed from object `DesignQueries`
+
+#### ✅ Non-Breaking Changes (58)
+
+##### Design
+
+###### ✏️ Mutation
+
+\+ Field `designRuleCheckScriptGenerationExecute` was added to object type `Mutation`
+
+\+ Argument `input: DesignRuleCheckScriptGenerationExecuteInput!` added to `Mutation.designRuleCheckScriptGenerationExecute`
+
+###### Types
+
+\+ Type `DesignRuleCheckScriptGenerationMutationError` was added
+
+Δ Object type `DesignRuleCheckScriptGenerationMutationError` has description `An error that a mutation reports in its payload.`
+
+\+ Type `DesignRuleCheckScriptGeneration` was added
+
+Δ Object type `DesignRuleCheckScriptGeneration` has description `A request to write a script from a natural language description, with its outcome.`
+
+\+ Type `DesignRuleCheckScriptGenerationError` was added
+
+Δ Object type `DesignRuleCheckScriptGenerationError` has description `The reason a script generation failed.`
+
+\+ Type `DesignRuleCheckScriptGenerationExecutePayload` was added
+
+Δ Object type `DesignRuleCheckScriptGenerationExecutePayload` has description `The result of requesting a script generation.`
+
+\+ Type `DesignRuleCheckScriptGenerationFeatureDisabledError` was added
+
+Δ `DesignRuleCheckScriptGenerationFeatureDisabledError` object implements `DesignRuleCheckScriptGenerationMutationError` interface
+
+Δ Object type `DesignRuleCheckScriptGenerationFeatureDisabledError` has description `The feature is not available for the workspace, for example because it is not licensed.`
+
+\+ Type `DesignRuleCheckScriptGenerationInvalidPromptError` was added
+
+Δ `DesignRuleCheckScriptGenerationInvalidPromptError` object implements `DesignRuleCheckScriptGenerationMutationError` interface
+
+Δ Object type `DesignRuleCheckScriptGenerationInvalidPromptError` has description `The prompt is missing or does not meet the requirements.`
+
+\+ Type `DesignRuleCheckScriptGenerationInvalidScriptKindError` was added
+
+Δ `DesignRuleCheckScriptGenerationInvalidScriptKindError` object implements `DesignRuleCheckScriptGenerationMutationError` interface
+
+Δ Object type `DesignRuleCheckScriptGenerationInvalidScriptKindError` has description `The script kind is not one of the kinds the service writes scripts of.`
+
+\+ Type `DesignRuleCheckScriptGenerationQueries` was added
+
+\+ Type `DesignRuleCheckScriptGenerationExecuteError` was added
+
+\+ Member `DesignRuleCheckScriptGenerationFeatureDisabledError` was added to Union type `DesignRuleCheckScriptGenerationExecuteError`
+
+\+ Member `DesignRuleCheckScriptGenerationInvalidPromptError` was added to Union type `DesignRuleCheckScriptGenerationExecuteError`
+
+\+ Member `DesignRuleCheckScriptGenerationInvalidScriptKindError` was added to Union type `DesignRuleCheckScriptGenerationExecuteError`
+
+Δ Object type `DesignRuleCheckScriptGenerationExecuteError` has description `Why a script generation was not started.`
+
+\+ Type `DesignRuleCheckScriptGenerationExecuteInput` was added
+
+Δ Object type `DesignRuleCheckScriptGenerationExecuteInput` has description `Describes the script to write.`
+
+###### Arguments
+
+\+ Argument `generationId: String!` added to `DesignRuleCheckScriptGenerationQueries.byGenerationId`
+
+###### Fields
+
+Δ Field `code` was added to interface `DesignRuleCheckScriptGenerationMutationError`
+
+Δ Field `message` was added to interface `DesignRuleCheckScriptGenerationMutationError`
+
+\+ Field `createdAt` was added to object type `DesignRuleCheckScriptGeneration`
+
+\+ Field `error` was added to object type `DesignRuleCheckScriptGeneration`
+
+\+ Field `generationId` was added to object type `DesignRuleCheckScriptGeneration`
+
+\+ Field `script` was added to object type `DesignRuleCheckScriptGeneration`
+
+\+ Field `scriptKind` was added to object type `DesignRuleCheckScriptGeneration`
+
+\+ Field `startedByUserId` was added to object type `DesignRuleCheckScriptGeneration`
+
+\+ Field `status` was added to object type `DesignRuleCheckScriptGeneration`
+
+\+ Field `code` was added to object type `DesignRuleCheckScriptGenerationError`
+
+\+ Field `message` was added to object type `DesignRuleCheckScriptGenerationError`
+
+\+ Field `errors` was added to object type `DesignRuleCheckScriptGenerationExecutePayload`
+
+\+ Field `ruleCheckScriptGeneration` was added to object type `DesignRuleCheckScriptGenerationExecutePayload`
+
+\+ Field `code` was added to object type `DesignRuleCheckScriptGenerationFeatureDisabledError`
+
+\+ Field `message` was added to object type `DesignRuleCheckScriptGenerationFeatureDisabledError`
+
+\+ Field `code` was added to object type `DesignRuleCheckScriptGenerationInvalidPromptError`
+
+\+ Field `message` was added to object type `DesignRuleCheckScriptGenerationInvalidPromptError`
+
+\+ Field `code` was added to object type `DesignRuleCheckScriptGenerationInvalidScriptKindError`
+
+\+ Field `message` was added to object type `DesignRuleCheckScriptGenerationInvalidScriptKindError`
+
+\+ Field `byGenerationId` was added to object type `DesignRuleCheckScriptGenerationQueries`
+
+Δ Directive `authorize` was added to object `DesignRuleCheckScriptGenerationQueries`
+
+\+ Field `ruleCheckScriptGeneration` was added to object type `DesignQueries`
+
+###### Input / Payload
+
+\+ Input field `prompt` of type `String!` was added to input object type `DesignRuleCheckScriptGenerationExecuteInput`
+
+\+ Input field `scriptKind` of type `String!` was added to input object type `DesignRuleCheckScriptGenerationExecuteInput`
+
+##### Platform
+
+###### Types
+
+\+ Type `DesWorkspaceUserTag` was added
+
+Δ Object type `DesWorkspaceUserTag` has description `A tag describing the kind of user (e.g. guest, digital).`
+
+###### Fields
+
+\+ Field `hrid` was added to object type `DesWorkspaceUserTag`
+
+\+ Field `name` was added to object type `DesWorkspaceUserTag`
+
+\+ Field `isDigitalUser` was added to object type `DesWorkspaceUser`
+
+\+ Field `tags` was added to object type `DesWorkspaceUser`
 
 ### 03-Dec-2026
 

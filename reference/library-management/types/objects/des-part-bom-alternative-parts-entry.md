@@ -13,7 +13,7 @@ Represents the alternative parts of a single element.
 
 ### Member Of
 
-[`DesPartBomUsage`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/objects/des-part-bom-usage.md) object · [`DesPartProjectUsage`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/objects/des-part-project-usage.md) object
+[`DesPartBomOrProjectUsage`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/objects/des-part-bom-or-project-usage.md) object · [`DesPartBomUsage`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/objects/des-part-bom-usage.md) object · [`DesPartProjectUsage`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/objects/des-part-project-usage.md) object
 
 ```graphql
 type DesPartBomAlternativePartsEntry {

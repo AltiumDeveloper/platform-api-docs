@@ -58,9 +58,9 @@ Look up entities by identifier:
 
 | Kind | Items | Experimental |
 | - | - | - |
-| Queries | 32 | 0 |
+| Queries | 34 | 0 |
 | Mutations | 35 | 0 |
-| Objects | 147 | 0 |
+| Objects | 156 | 0 |
 | Inputs | 84 | 0 |
-| Enums | 2 | 0 |
+| Enums | 3 | 0 |
 | Unions | 1 | 0 |

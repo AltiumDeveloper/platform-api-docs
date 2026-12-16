@@ -9,7 +9,7 @@ deprecated: false
 
 # supEvalKitUpsertCompatibleEvalKitProjectSources
 
-Insert or update project sources of a software project compatible evaluation kit. A project source is identified by type, device family, toolchain, toolchain version and framework (CMAKE and RASC\_CMAKE count as the same type); a match is updated, otherwise a new project source is added. SDM generation is started for every project source.
+Insert or update project sources of a software project compatible evaluation kit. A project source is identified by type, device family, toolchain, toolchain version and framework (CMAKE and RASC\_CMAKE count as the same type); a match is updated, otherwise a new project source is added. SDM generation is started for every project source. With replace existing, the upload is always added as a new project source, and every current project source is removed once its SDM generation finishes.
 
 ### Type
 

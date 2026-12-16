@@ -1,0 +1,26 @@
+---
+title: "sftDevCfgDeviceConfigurationRevisionsByIds"
+url: "https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-dev-cfg-device-configuration-revisions-by-ids"
+bounded_context: "Software"
+kind: "queries"
+experimental: false
+deprecated: false
+---
+
+# sftDevCfgDeviceConfigurationRevisionsByIds
+
+Gets device configuration revisions by IDs.
+
+### Type
+
+#### [`SftDevCfgDeviceConfigurationRevision`](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-dev-cfg-device-configuration-revision.md) object
+
+```graphql
+sftDevCfgDeviceConfigurationRevisionsByIds(
+  ids: [ID!]!
+): [SftDevCfgDeviceConfigurationRevision!]!
+```
+
+### Arguments
+
+#### `ids` · [`[ID!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) non-null scalar

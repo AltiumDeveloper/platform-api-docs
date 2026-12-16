@@ -1,0 +1,39 @@
+---
+title: "DmPortPreset"
+url: "https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-port-preset"
+bounded_context: "Device Model"
+kind: "objects"
+experimental: true
+deprecated: false
+---
+
+# DmPortPreset
+
+**EXPERIMENTAL**
+
+### Experimental
+
+> **Caution:** Not production-ready. It may change or be removed without notice. See [Lifecycle](https://altiumdeveloper.github.io/platform-api-docs/guides/lifecycle.md).
+
+A port that carries a board-level preset function preference.
+
+### Member Of
+
+[`DmResolverResult`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-resolver-result.md) object
+
+```graphql
+type DmPortPreset {
+  portName: String!
+  presetFunctionName: String!
+}
+```
+
+### Fields
+
+#### `portName` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
+
+Physical port name (e.g., P202).
+
+#### `presetFunctionName` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
+
+Function name the board preset steers the solver toward (e.g., RXD9).

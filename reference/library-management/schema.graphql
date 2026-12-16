@@ -1,4 +1,4 @@
-# Altium 365 API — Library Management schema slice (~26277 tokens)
+# Altium 365 API — Library Management schema slice (~27657 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -61,6 +61,15 @@ type Query {
   ): DesLibrary!
   "Gets part attributes by provider."
   desPartAttributesByProvider: DesPartAttributes!
+  "Gets the usages of a part in BOMs, consolidated BOMs, their releases, projects and assembly variants, page by page, in the order of `DesPart.usedBy`."
+  desPartBomOrProjectUsages(
+    "The cursor to return the usages after, such as `PageInfo.endCursor` of the previous page."
+    after: String
+    "The maximum number of usages to return, at most 100."
+    first: Int
+    "The identifier of the part."
+    partId: ID!
+  ): DesPartBomOrProjectUsagesConnection @listSize(assumedSize: 100, slicingArguments: ["first"], slicingArgumentDefaultValue: 10, sizedFields: ["edges", "nodes"], requireOneSlicingArgument: false)
   "Gets a part by its identifier."
   desPartById(
     "The unique identifier of the part."
@@ -77,6 +86,15 @@ type Query {
   ): [DesPart]!
   "Gets part categories by provider."
   desPartCategoriesByProvider: DesPartCategoriesByProviders!
+  "Gets the usages of a part in component revisions, page by page, in the order of `DesPart.usedBy`."
+  desPartComponentUsages(
+    "The cursor to return the usages after, such as `PageInfo.endCursor` of the previous page."
+    after: String
+    "The maximum number of usages to return, at most 100."
+    first: Int
+    "The identifier of the part."
+    partId: ID!
+  ): DesPartComponentUsagesConnection @listSize(assumedSize: 100, slicingArguments: ["first"], slicingArgumentDefaultValue: 10, sizedFields: ["edges", "nodes"], requireOneSlicingArgument: false)
   "Gets global parts by their identifiers."
   desPartGlobalPartByIds(
     "The unique identifiers of the global parts."
@@ -803,7 +821,9 @@ type DesPart {
   "The tags assigned to the part. Empty when the part has no vault item yet."
   tags: [DesPartTag!]!
   "The usage information for the part."
-  usages: DesPartUsages
+  usages: DesPartUsages @deprecated(reason: "Loads all usages of the part at once. Use `usedBy` and the `desPartBomOrProjectUsages` and `desPartComponentUsages` queries, which read them page by page.")
+  "The most relevant entities the part is used in. `null` when they are not available."
+  usedBy: DesPartUsedBy
   "The *Z2Data* part details."
   z2DataPart: DesPartProviderPart
 }
@@ -898,6 +918,42 @@ type DesPartBomAlternativePartsEntry {
   elementId: String!
 }
 
+"Represents a usage of a part in a BOM, a consolidated BOM, a release of them, a project or an assembly variant."
+type DesPartBomOrProjectUsage {
+  "The identifiers of the elements the part is an alternative for."
+  alternativeForElementIds: [String!]!
+  "The alternative parts of each element of the entity that is the part."
+  alternativePartsForElementIds: [DesPartBomAlternativePartsEntry!]!
+  "The designators of the part in the entity."
+  designators: [String!]!
+  "The identifiers of the elements of the entity that are the part."
+  elementIds: [String!]!
+  "The identifier of the BOM, consolidated BOM, release of them, project or assembly variant the part is used in."
+  entityId: ID!
+  "The identifiers of the component revisions the elements are linked to."
+  linkedComponentIds: [ID!]!
+  "The identifier of the variant the part is used in. `null` when the usage is not of a variant."
+  variantId: String
+}
+
+"A connection to a list of items."
+type DesPartBomOrProjectUsagesConnection {
+  "A list of edges."
+  edges: [DesPartBomOrProjectUsagesEdge!]
+  "A flattened list of the nodes."
+  nodes: [DesPartBomOrProjectUsage!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+}
+
+"An edge in a connection."
+type DesPartBomOrProjectUsagesEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: DesPartBomOrProjectUsage!
+}
+
 "Represents a BOM usage."
 type DesPartBomUsage {
   "A collection of element identifiers that this part is an alternative for."
@@ -984,12 +1040,38 @@ type DesPartCompanyOffer {
   updated: DateTime
 }
 
+"Represents a usage of a part in a component revision."
+type DesPartComponentRevisionUsage {
+  "The identifier of the component revision the part is used in."
+  componentRevisionId: ID!
+  "The identifiers of the part choices of the component revision that are the part."
+  partChoiceIds: [String!]!
+}
+
 "Represents a component usage."
 type DesPartComponentUsage {
   "The identifier of the component."
   id: ID!
   "A collection of part choice identifiers."
   partChoiceIds: [String!]!
+}
+
+"A connection to a list of items."
+type DesPartComponentUsagesConnection {
+  "A list of edges."
+  edges: [DesPartComponentUsagesEdge!]
+  "A flattened list of the nodes."
+  nodes: [DesPartComponentRevisionUsage!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+}
+
+"An edge in a connection."
+type DesPartComponentUsagesEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: DesPartComponentRevisionUsage!
 }
 
 "Represents the payload returned after creating a part tag."
@@ -1632,6 +1714,22 @@ type DesPartTag {
   tagId: String!
 }
 
+"Represents the most relevant usages of a part in BOMs, consolidated BOMs, their releases, projects and assembly variants. Use the `desPartBomOrProjectUsages` query to get all of them."
+type DesPartTopBomOrProjectUsages {
+  "Whether the part has more usages than these. Use the `desPartBomOrProjectUsages` query to get all of them."
+  hasMore: Boolean!
+  "The usages, the most relevant first."
+  usages: [DesPartBomOrProjectUsage!]!
+}
+
+"Represents the most relevant usages of a part in component revisions. Use the `desPartComponentUsages` query to get all of them."
+type DesPartTopComponentUsages {
+  "Whether the part has more usages than these. Use the `desPartComponentUsages` query to get all of them."
+  hasMore: Boolean!
+  "The usages, the most relevant first."
+  usages: [DesPartComponentRevisionUsage!]!
+}
+
 "Represents the result of one record of the upload components operation."
 type DesPartUploadComponentOperationResult {
   "The result of the component processing: *Created*, *AlreadyExists*, *Failed* or *Skipped*."
@@ -1778,6 +1876,14 @@ type DesPartUsages {
   wipBomUsages: [DesPartBomUsage!]
   "The WIP consolidated BOM usages."
   wipConsolidatedBomUsages: [DesPartBomUsage!]
+}
+
+"Represents the entities a part is used in, the most relevant first: work in progress or of an applicable lifecycle state before the others, deleted ones last, the most recently modified first."
+type DesPartUsedBy {
+  "The most relevant usages of the part in BOMs, consolidated BOMs, their releases, projects and assembly variants. Use the `desPartBomOrProjectUsages` query to get all of them."
+  bomOrProjectUsages: DesPartTopBomOrProjectUsages!
+  "The most relevant usages of the part in component revisions. Use the `desPartComponentUsages` query to get all of them."
+  componentUsages: DesPartTopComponentUsages!
 }
 
 "Pin properties."
@@ -2495,6 +2601,8 @@ input DesPartGlobalSearchFilterInput {
   keyword: String
   "A collection of manufacturer names to search by."
   manufacturerName: [String!]
+  "Restricts results to the parts in the current workspace's Octopart library (`IN_LIBRARY`) or to the parts outside it (`NOT_IN_LIBRARY`)."
+  workspaceLibrary: DesPartWorkspaceLibraryFilter
 }
 
 "Represents the input for sorting parts."
@@ -2625,6 +2733,8 @@ input DesPartSearchSuggestionFilterInput {
   categories: [String!]
   "The list of manufacturers to filter by."
   manufacturers: [String!]
+  "Restricts suggestions to the parts in the current workspace's Octopart library (`IN_LIBRARY`) or to the parts outside it (`NOT_IN_LIBRARY`)."
+  workspaceLibrary: DesPartWorkspaceLibraryFilter
 }
 
 "Represents the filter for searching by usages."
@@ -3127,4 +3237,9 @@ enum DesPartPartChoiceUpdateMode {
   RECREATE
   "Adds only new part choices."
   UPDATE
+}
+
+enum DesPartWorkspaceLibraryFilter {
+  IN_LIBRARY
+  NOT_IN_LIBRARY
 }

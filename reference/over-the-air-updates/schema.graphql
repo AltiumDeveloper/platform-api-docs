@@ -1,0 +1,880 @@
+# Altium 365 API — Over-the-Air Updates schema slice (~7708 tokens)
+# Not a complete schema: types from other contexts are referenced, not defined.
+# Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
+# Referenced from other contexts:
+#   DateTime → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
+#   Error → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
+#   Long → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
+#   PageInfo → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
+#   SortEnumType → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
+
+type Query {
+  "OTA queries for devices, fleets, packages, deployments, deployment results, and device metrics."
+  ota: OtaQueries!
+}
+
+type Mutation {
+  "Cancels an OTA deployment that has not yet been received by the device."
+  otaDeploymentCancel(
+    "Input for cancelling an OTA deployment."
+    input: OtaDeploymentCancelInput!
+  ): OtaDeploymentCancelPayload!
+  "Creates an OTA deployment for a single device, immediately or at a scheduled date and time."
+  otaDeploymentCreateForDevice(
+    "Input for creating an OTA deployment for a single device."
+    input: OtaDeploymentCreateForDeviceInput!
+  ): OtaDeploymentCreateForDevicePayload!
+  "Creates an OTA deployment for all devices of a fleet."
+  otaDeploymentCreateForFleet(
+    "Input for creating an OTA deployment for a fleet."
+    input: OtaDeploymentCreateForFleetInput!
+  ): OtaDeploymentCreateForFleetPayload!
+  "Deletes an OTA device."
+  otaDeviceDelete(
+    "Input for deleting an OTA device."
+    input: OtaDeviceDeleteInput!
+  ): OtaDeviceDeletePayload!
+  "Adds devices to an OTA fleet."
+  otaFleetAddDevices(
+    "Input for adding devices to an OTA fleet."
+    input: OtaFleetAddDevicesInput!
+  ): OtaFleetAddDevicesPayload!
+  "Creates a new OTA fleet in the current workspace."
+  otaFleetCreate(
+    "Input for creating a new OTA fleet."
+    input: OtaFleetCreateInput!
+  ): OtaFleetCreatePayload!
+  "Deletes an OTA fleet without deleting its devices."
+  otaFleetDelete(
+    "Input for deleting an OTA fleet."
+    input: OtaFleetDeleteInput!
+  ): OtaFleetDeletePayload!
+  "Removes devices from an OTA fleet."
+  otaFleetRemoveDevices(
+    "Input for removing devices from an OTA fleet."
+    input: OtaFleetRemoveDevicesInput!
+  ): OtaFleetRemoveDevicesPayload!
+  "Updates the name of an OTA fleet."
+  otaFleetUpdate(
+    "Input for updating an OTA fleet."
+    input: OtaFleetUpdateInput!
+  ): OtaFleetUpdatePayload!
+  "Registers a new OTA package from a binary uploaded to the Nexar file service."
+  otaPackageCreate(
+    "Input for registering a new OTA package."
+    input: OtaPackageCreateInput!
+  ): OtaPackageCreatePayload!
+  "Deletes an OTA package."
+  otaPackageDelete(
+    "Input for deleting an OTA package."
+    input: OtaPackageDeleteInput!
+  ): OtaPackageDeletePayload!
+  "Creates a short-lived token that a device uses to register itself with the current workspace."
+  otaProvisioningTokenCreate: OtaProvisioningTokenCreatePayload!
+}
+
+"An error that occurs when an OTA resource with the same unique key already exists."
+type OtaAlreadyExistsError implements Error {
+  "The name of the input field holding the conflicting value."
+  field: String!
+  "The human-readable error message."
+  message: String!
+}
+
+"An OTA update request that assigns packages to the ECUs of a single device or of all devices in a fleet. Each target device reports its outcome as a separate deployment result."
+type OtaDeployment {
+  "The packages assigned per hardware identifier, at least one. These correspond to the targets in Uptane terminology."
+  assignments: [OtaDeploymentAssignment!]!
+  "The date and time the deployment was requested, in UTC, when reported by the provider."
+  createdAt: DateTime
+  "The unique identifier of the deployment."
+  id: ID!
+  "Returns a page of the results of the deployment, one per target device."
+  results(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+  ): OtaDeploymentResultConnection
+  "The date and time the deployment is scheduled to start, in UTC."
+  scheduledFor: DateTime
+  "The single device targeted by the deployment. Exactly one of `targetDevice` and `targetFleet` is set."
+  targetDevice: OtaDevice
+  "The fleet targeted by the deployment; all devices of the fleet are addressed. Exactly one of `targetDevice` and `targetFleet` is set."
+  targetFleet: OtaFleet
+}
+
+"A package assigned to the ECUs with a given hardware identifier."
+type OtaDeploymentAssignment {
+  "The hardware identifier of the target ECUs. When absent, the hardware identifiers of the package apply."
+  hardwareId: String
+  "The package to install on the target ECUs."
+  package: OtaPackage!
+}
+
+"The result of cancelling an OTA deployment."
+type OtaDeploymentCancelPayload {
+  "The cancelled deployment."
+  deployment: OtaDeployment
+  "Errors that occurred during the operation."
+  errors: [OtaDeploymentCancelError!]
+}
+
+"A connection to a list of OTA deployments."
+type OtaDeploymentConnection {
+  "A list of edges."
+  edges: [OtaDeploymentEdge!]
+  "A flattened list of the nodes."
+  nodes: [OtaDeployment!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "The total number of deployments matching the criteria."
+  totalCount: Int!
+}
+
+"The result of creating an OTA deployment for a single device."
+type OtaDeploymentCreateForDevicePayload {
+  "The created deployment."
+  deployment: OtaDeployment
+  "Errors that occurred during the operation."
+  errors: [OtaDeploymentCreateForDeviceError!]
+}
+
+"The result of creating an OTA deployment for a fleet."
+type OtaDeploymentCreateForFleetPayload {
+  "The created deployment."
+  deployment: OtaDeployment
+  "Errors that occurred during the operation."
+  errors: [OtaDeploymentCreateForFleetError!]
+}
+
+"An edge in a connection of OTA deployments."
+type OtaDeploymentEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: OtaDeployment!
+}
+
+"An error that occurs when a deployment has already been received by the device and cannot be cancelled."
+type OtaDeploymentNotCancellableError implements Error {
+  "The human-readable error message."
+  message: String!
+  "**Experimental** The current status of the deployment."
+  status: OtaDeploymentStatus! @experimental
+}
+
+"Queries for OTA deployments."
+type OtaDeploymentQueries {
+  "Returns the OTA deployment with the given identifier."
+  byId(
+    "The identifier of the deployment."
+    id: ID!
+  ): OtaDeployment
+  "Returns the OTA deployments with the given identifiers, in the same order."
+  byIds(
+    "The identifiers of the deployments."
+    ids: [ID!]!
+  ): [OtaDeployment]!
+  "Returns a page of OTA deployments that target the given device, in the order reported by the provider. Fleet deployments that reach the device are included."
+  listByDevice(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "The identifier of the device."
+    deviceId: ID!
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+  ): OtaDeploymentConnection
+}
+
+"The outcome of an OTA deployment on one target device. It is updated from the reports of the device as the update progresses."
+type OtaDeploymentResult {
+  "The date and time the deployment finished on the device, in UTC."
+  completedAt: DateTime
+  "The deployment whose outcome the result records."
+  deployment: OtaDeployment!
+  "The target device the result applies to."
+  device: OtaDevice!
+  "The unique identifier of the deployment result."
+  id: ID!
+  "Indicates whether the deployment on the device succeeded, once reported. False when any ECU of the device failed to install its package."
+  isSuccessful: Boolean
+  "The result code reported by the device."
+  resultCode: String
+  "The human-readable result reported by the device."
+  resultDescription: String
+  "**Experimental** The status of the deployment on the device."
+  status: OtaDeploymentStatus @experimental
+}
+
+"A connection to a list of OTA deployment results."
+type OtaDeploymentResultConnection {
+  "A list of edges."
+  edges: [OtaDeploymentResultEdge!]
+  "A flattened list of the nodes."
+  nodes: [OtaDeploymentResult!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "The total number of target devices."
+  totalCount: Int!
+}
+
+"An edge in a connection of OTA deployment results."
+type OtaDeploymentResultEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: OtaDeploymentResult!
+}
+
+"Queries for OTA deployment results."
+type OtaDeploymentResultQueries {
+  "Returns the OTA deployment result with the given identifier."
+  byId(
+    "The identifier of the deployment result."
+    id: ID!
+  ): OtaDeploymentResult
+  "Returns the OTA deployment results with the given identifiers, in the same order."
+  byIds(
+    "The identifiers of the deployment results."
+    ids: [ID!]!
+  ): [OtaDeploymentResult]!
+}
+
+"A physical unit registered for OTA updates, consisting of one primary ECU and optional secondary ECUs."
+type OtaDevice {
+  "The date and time the device first connected, in UTC. Absent while the device has never connected."
+  activatedAt: DateTime
+  "The date and time the device was registered, in UTC."
+  createdAt: DateTime
+  "The device-side identifier provided at provisioning."
+  deviceId: String
+  "The hardware type of the whole device, such as the board type, as reported by the provider. It is not matched against package hardware identifiers."
+  hardwareId: String
+  "The unique identifier of the device."
+  id: ID!
+  "The date and time the device last connected, in UTC. Absent while the device has never connected."
+  lastSeenAt: DateTime
+  "The date and time the device was last updated, in UTC. Absent while the device has never been updated."
+  lastUpdatedAt: DateTime
+  "The name of the device."
+  name: String
+  "The registered packages installed on the device, when known."
+  packages: [OtaPackage!]
+  "**Experimental** The current OTA update status of the device, set by the provider."
+  status: OtaDeviceStatus @experimental
+}
+
+"A connection to a list of OTA devices."
+type OtaDeviceConnection {
+  "A list of edges."
+  edges: [OtaDeviceEdge!]
+  "A flattened list of the nodes."
+  nodes: [OtaDevice!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "The total number of devices matching the criteria."
+  totalCount: Int!
+}
+
+"The result of deleting an OTA device."
+type OtaDeviceDeletePayload {
+  "The identifier of the deleted device."
+  deletedDeviceId: ID
+  "Errors that occurred during the operation."
+  errors: [OtaDeviceDeleteError!]
+}
+
+"An edge in a connection of OTA devices."
+type OtaDeviceEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: OtaDevice!
+}
+
+"**Experimental** The metric series reported by one OTA device."
+type OtaDeviceMetrics @experimental {
+  "**Experimental** The device associated with the metrics."
+  device: OtaDevice!
+  "**Experimental** The metric series reported by the device."
+  series: [OtaMetricSeries!]
+}
+
+"Queries for OTA devices."
+type OtaDeviceQueries {
+  "Returns the OTA device with the given identifier."
+  byId(
+    "The identifier of the device."
+    id: ID!
+  ): OtaDevice
+  "Returns the OTA devices with the given identifiers, in the same order."
+  byIds(
+    "The identifiers of the devices."
+    ids: [ID!]!
+  ): [OtaDevice]!
+  "Returns a page of OTA devices in the current workspace, filtered and sorted as requested."
+  list(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "The filter criteria."
+    args: OtaDeviceListInput
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "The sort order."
+    order: [OtaDeviceSortInput!]
+  ): OtaDeviceConnection
+}
+
+"A named group of OTA devices managed and updated together."
+type OtaFleet {
+  "The date and time the fleet was created, in UTC."
+  createdAt: DateTime
+  "Returns a page of the devices in the fleet. Use this field to list the devices of a fleet. A device can be a member of several fleets."
+  devices(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+  ): OtaDeviceConnection
+  "The unique identifier of the fleet."
+  id: ID!
+  "The name of the fleet."
+  name: String!
+}
+
+"The result of adding devices to an OTA fleet."
+type OtaFleetAddDevicesPayload {
+  "Errors that occurred during the operation."
+  errors: [OtaFleetAddDevicesError!]
+  "The updated fleet."
+  fleet: OtaFleet
+}
+
+"A connection to a list of OTA fleets."
+type OtaFleetConnection {
+  "A list of edges."
+  edges: [OtaFleetEdge!]
+  "A flattened list of the nodes."
+  nodes: [OtaFleet!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "The total number of fleets matching the criteria."
+  totalCount: Int!
+}
+
+"The result of creating an OTA fleet."
+type OtaFleetCreatePayload {
+  "Errors that occurred during the operation."
+  errors: [OtaFleetCreateError!]
+  "The created fleet."
+  fleet: OtaFleet
+}
+
+"The result of deleting an OTA fleet."
+type OtaFleetDeletePayload {
+  "The identifier of the deleted fleet."
+  deletedFleetId: ID
+  "Errors that occurred during the operation."
+  errors: [OtaFleetDeleteError!]
+}
+
+"An edge in a connection of OTA fleets."
+type OtaFleetEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: OtaFleet!
+}
+
+"Queries for OTA fleets."
+type OtaFleetQueries {
+  "Returns the OTA fleet with the given identifier."
+  byId(
+    "The identifier of the fleet."
+    id: ID!
+  ): OtaFleet
+  "Returns the OTA fleets with the given identifiers, in the same order."
+  byIds(
+    "The identifiers of the fleets."
+    ids: [ID!]!
+  ): [OtaFleet]!
+  "**Experimental** Returns a page of OTA fleets in the current workspace, filtered and sorted as requested."
+  list(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "The filter criteria."
+    args: OtaFleetListInput
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "The field to sort by, always in ascending order."
+    orderBy: OtaFleetSortField
+  ): OtaFleetConnection @experimental
+}
+
+"The result of removing devices from an OTA fleet."
+type OtaFleetRemoveDevicesPayload {
+  "Errors that occurred during the operation."
+  errors: [OtaFleetRemoveDevicesError!]
+  "The updated fleet."
+  fleet: OtaFleet
+}
+
+"The result of updating an OTA fleet."
+type OtaFleetUpdatePayload {
+  "Errors that occurred during the operation."
+  errors: [OtaFleetUpdateError!]
+  "The updated fleet."
+  fleet: OtaFleet
+}
+
+"An error that occurs when a package is not compatible with the target hardware."
+type OtaIncompatibleHardwareError implements Error {
+  "The hardware identifier the package does not support."
+  hardwareId: String!
+  "The human-readable error message."
+  message: String!
+  "The identifier of the incompatible package."
+  packageId: ID!
+}
+
+"**Experimental** The value of a metric at a point in time."
+type OtaMetricDataPoint @experimental {
+  "**Experimental** The date and time of the data point, in UTC."
+  timestamp: DateTime!
+  "**Experimental** The metric value. Absent when no value is available."
+  value: Float
+}
+
+"**Experimental** The time series of one metric reported by an OTA device, with the values in each time bucket aggregated by one method."
+type OtaMetricSeries @experimental {
+  "**Experimental** The length of each aggregation bucket as reported by the provider."
+  aggregationBucket: String
+  "**Experimental** The method used to aggregate values within each time bucket."
+  aggregationMethod: OtaMetricAggregationMethod
+  "**Experimental** The data points of the metric series, in chronological order."
+  dataPoints: [OtaMetricDataPoint!]
+  "**Experimental** The metric name, for example *mem_free*."
+  name: String!
+}
+
+"**Experimental** Queries for the metrics reported by OTA devices."
+type OtaMetricsQueries @experimental {
+  "**Experimental** Returns the metric series reported by the given device within the requested time range, or null when the device does not exist or is not accessible."
+  byDevice(
+    "The time range and the metrics to return."
+    args: OtaDeviceMetricsInput!
+    "The identifier of the device."
+    deviceId: ID!
+  ): OtaDeviceMetrics
+}
+
+"An error that occurs when a referenced OTA resource does not exist."
+type OtaNotFoundError implements Error {
+  "The human-readable error message."
+  message: String!
+  "The identifier of the resource that was not found."
+  resourceId: ID!
+}
+
+"One version of a software package registered for OTA deployment. Packages sharing a name are versions of the same package."
+type OtaPackage {
+  "The date and time the package was registered, in UTC."
+  createdAt: DateTime
+  "The optional description of the package version."
+  description: String
+  "The hardware identifiers of the ECU types compatible with the package, matched against the hardware identifiers reported by the ECUs of the target devices."
+  hardwareIds: [String!]
+  "The checksums of the package binary."
+  hashes: [OtaPackageHash!]
+  "The unique identifier of the package."
+  id: ID!
+  "The name of the package. Packages sharing a name are versions of the same package."
+  name: String!
+  "The size of the package binary in bytes."
+  size: Long
+  "The version identifier assigned to the package."
+  version: String!
+}
+
+"A connection to a list of OTA packages."
+type OtaPackageConnection {
+  "A list of edges."
+  edges: [OtaPackageEdge!]
+  "A flattened list of the nodes."
+  nodes: [OtaPackage!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "The total number of packages matching the criteria."
+  totalCount: Int!
+}
+
+"The result of registering an OTA package."
+type OtaPackageCreatePayload {
+  "Errors that occurred during the operation."
+  errors: [OtaPackageCreateError!]
+  "The registered package."
+  package: OtaPackage
+}
+
+"The result of deleting an OTA package."
+type OtaPackageDeletePayload {
+  "The identifier of the deleted package."
+  deletedPackageId: ID
+  "Errors that occurred during the operation."
+  errors: [OtaPackageDeleteError!]
+}
+
+"An edge in a connection of OTA packages."
+type OtaPackageEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: OtaPackage!
+}
+
+"A checksum of an OTA package binary, used for Uptane target metadata."
+type OtaPackageHash {
+  "The lowercase hash algorithm identifier, for example *sha256* or *sha512*."
+  algorithm: String!
+  "The hash value encoded as hexadecimal characters. Its length matches the digest length of the algorithm (64 characters for *sha256*, 128 for *sha512*)."
+  value: String!
+}
+
+"Queries for OTA packages."
+type OtaPackageQueries {
+  "Returns the OTA package with the given identifier."
+  byId(
+    "The identifier of the package."
+    id: ID!
+  ): OtaPackage
+  "Returns the OTA packages with the given identifiers, in the same order."
+  byIds(
+    "The identifiers of the packages."
+    ids: [ID!]!
+  ): [OtaPackage]!
+  "Returns a page of OTA packages in the current workspace, filtered and sorted as requested."
+  list(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "The filter criteria."
+    args: OtaPackageListInput
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "The sort order."
+    order: [OtaPackageSortInput!]
+  ): OtaPackageConnection
+}
+
+"A short-lived token and the endpoints a device uses to register itself."
+type OtaProvisioningToken {
+  "The device gateway URL the registered device connects to."
+  gatewayUrl: String!
+  "The URL the device calls with the token to register itself."
+  provisioningUrl: String!
+  "The short-lived provisioning token."
+  token: String!
+}
+
+"The result of creating an OTA provisioning token."
+type OtaProvisioningTokenCreatePayload {
+  "The created provisioning token."
+  provisioningToken: OtaProvisioningToken
+}
+
+"OTA queries grouped by entity."
+type OtaQueries {
+  "Queries for OTA deployments."
+  deployment: OtaDeploymentQueries!
+  "Queries for OTA deployment results."
+  deploymentResult: OtaDeploymentResultQueries!
+  "Queries for OTA devices."
+  device: OtaDeviceQueries!
+  "Queries for OTA fleets."
+  fleet: OtaFleetQueries!
+  "**Experimental** Queries for the metrics reported by OTA devices."
+  metrics: OtaMetricsQueries! @experimental
+  "Queries for OTA packages."
+  package: OtaPackageQueries!
+}
+
+"An error that occurs when an OTA input fails validation."
+type OtaValidationError implements Error {
+  "The name of the input field that failed validation."
+  field: String!
+  "The human-readable error message."
+  message: String!
+}
+
+"No longer returned; kept for schema compatibility."
+type OtaVersionDowngradeError implements Error {
+  "The hardware identifier of the affected ECUs."
+  hardwareId: String!
+  "The version currently installed."
+  installedVersion: String!
+  "The human-readable error message."
+  message: String!
+  "The version requested by the deployment."
+  requestedVersion: String!
+}
+
+"Errors that may occur when cancelling an OTA deployment."
+union OtaDeploymentCancelError = OtaNotFoundError | OtaDeploymentNotCancellableError
+
+"Errors that may occur when creating an OTA deployment for a single device."
+union OtaDeploymentCreateForDeviceError = OtaNotFoundError | OtaValidationError | OtaVersionDowngradeError | OtaIncompatibleHardwareError
+
+"Errors that may occur when creating an OTA deployment for a fleet."
+union OtaDeploymentCreateForFleetError = OtaNotFoundError | OtaValidationError | OtaIncompatibleHardwareError
+
+"Errors that may occur when deleting an OTA device."
+union OtaDeviceDeleteError = OtaNotFoundError
+
+"Errors that may occur when adding devices to an OTA fleet."
+union OtaFleetAddDevicesError = OtaNotFoundError | OtaValidationError
+
+"Errors that may occur when creating an OTA fleet."
+union OtaFleetCreateError = OtaValidationError | OtaAlreadyExistsError
+
+"Errors that may occur when deleting an OTA fleet."
+union OtaFleetDeleteError = OtaNotFoundError
+
+"Errors that may occur when removing devices from an OTA fleet."
+union OtaFleetRemoveDevicesError = OtaNotFoundError | OtaValidationError
+
+"Errors that may occur when updating an OTA fleet."
+union OtaFleetUpdateError = OtaNotFoundError | OtaValidationError | OtaAlreadyExistsError
+
+"Errors that may occur when registering an OTA package."
+union OtaPackageCreateError = OtaNotFoundError | OtaValidationError | OtaAlreadyExistsError
+
+"Errors that may occur when deleting an OTA package."
+union OtaPackageDeleteError = OtaNotFoundError
+
+"A package to assign to the ECUs with a given hardware identifier."
+input OtaDeploymentAssignmentInput {
+  "The hardware identifier of the target ECUs. When omitted, it is resolved from the hardware identifiers of the package, which must then list at least one."
+  hardwareId: String
+  "The identifier of the package to install."
+  packageId: ID!
+}
+
+"Input for cancelling an OTA deployment."
+input OtaDeploymentCancelInput {
+  "The identifier of the deployment to cancel."
+  id: ID!
+}
+
+"Input for creating an OTA deployment for a single device."
+input OtaDeploymentCreateForDeviceInput {
+  "The packages to assign per hardware identifier, at least one."
+  assignments: [OtaDeploymentAssignmentInput!]!
+  "The identifier of the target device."
+  deviceId: ID!
+  "The date and time to start the deployment, in UTC, or null to start immediately. A date and time in the past is rejected with a validation error."
+  scheduledFor: DateTime
+}
+
+"Input for creating an OTA deployment for all devices of a single fleet."
+input OtaDeploymentCreateForFleetInput {
+  "The packages to assign per hardware identifier, at least one."
+  assignments: [OtaDeploymentAssignmentInput!]!
+  "The identifier of the target fleet."
+  fleetId: ID!
+}
+
+"Input for deleting an OTA device."
+input OtaDeviceDeleteInput {
+  "The identifier of the device to delete."
+  id: ID!
+}
+
+"Filter criteria for listing OTA devices."
+input OtaDeviceListInput {
+  "Returns devices whose name contains the given text."
+  nameContains: String
+}
+
+"**Experimental** The time range and the metrics to return for an OTA device."
+input OtaDeviceMetricsInput @experimental {
+  "**Experimental** The start of the time range, in UTC."
+  from: DateTime!
+  "**Experimental** The names of the metrics to return. When omitted, all metrics reported by the device are returned."
+  names: [String!]
+  "**Experimental** The number of time buckets the time range is divided into, from 1 to 2000. When omitted, the provider default of 200 is used."
+  resolution: Int
+  "**Experimental** The end of the time range, in UTC. Must be later than `from`."
+  to: DateTime!
+}
+
+"Sort order for OTA devices."
+input OtaDeviceSortInput {
+  "Sorts by the first connection date and time."
+  activatedAt: SortEnumType
+  "Sorts by the registration date and time."
+  createdAt: SortEnumType
+  "Sorts by the device-side identifier."
+  deviceId: SortEnumType
+  "Sorts by the last seen date and time."
+  lastSeenAt: SortEnumType
+  "Sorts by the device name."
+  name: SortEnumType
+}
+
+"Input for adding devices to an OTA fleet."
+input OtaFleetAddDevicesInput {
+  "The identifiers of the devices to add, at least one."
+  deviceIds: [ID!]!
+  "The identifier of the fleet."
+  fleetId: ID!
+}
+
+"Input for creating a new OTA fleet."
+input OtaFleetCreateInput {
+  "The name of the fleet."
+  name: String!
+}
+
+"Input for deleting an OTA fleet."
+input OtaFleetDeleteInput {
+  "The identifier of the fleet to delete."
+  id: ID!
+}
+
+"Filter criteria for listing OTA fleets."
+input OtaFleetListInput {
+  "Returns fleets whose name contains the given text."
+  nameContains: String
+}
+
+"Input for removing devices from an OTA fleet."
+input OtaFleetRemoveDevicesInput {
+  "The identifiers of the devices to remove, at least one."
+  deviceIds: [ID!]!
+  "The identifier of the fleet."
+  fleetId: ID!
+}
+
+"Input for updating an OTA fleet."
+input OtaFleetUpdateInput {
+  "The identifier of the fleet to update."
+  id: ID!
+  "The new name of the fleet."
+  name: String!
+}
+
+"Input for registering a new OTA package."
+input OtaPackageCreateInput {
+  "The optional description of the package version."
+  description: String
+  "The Nexar file service identifier of the uploaded package binary."
+  fileId: String!
+  "The hardware identifiers of the ECUs compatible with the package. Exactly one is currently supported."
+  hardwareIds: [String!]!
+  "The name of the package, up to 127 ASCII letters, digits, underscores, periods, or hyphens."
+  name: String!
+  "The version of the package, up to 64 characters: letters and digits, separated by periods (.) or underscores (_)."
+  version: String!
+}
+
+"Input for deleting an OTA package."
+input OtaPackageDeleteInput {
+  "The identifier of the package to delete."
+  id: ID!
+}
+
+"Filter criteria for listing OTA packages."
+input OtaPackageListInput {
+  "Returns packages compatible with any of the given hardware identifiers."
+  hardwareIds: [String!]
+  "Returns the versions of the package with exactly the given name."
+  name: String
+  "Returns packages whose name contains the given text."
+  nameContains: String
+}
+
+"Sort order for OTA packages."
+input OtaPackageSortInput {
+  "Sorts by the registration date and time."
+  createdAt: SortEnumType
+  "Sorts by the package name."
+  name: SortEnumType
+}
+
+"**Experimental** The status of an OTA deployment on one target device. Whether a completed deployment succeeded is reported by the deployment result."
+enum OtaDeploymentStatus @experimental {
+  "**Experimental** The deployment was cancelled before it was received by the device."
+  CANCELLED
+  "**Experimental** The deployment finished. A deployment where only some ECUs succeeded is also completed and reported as unsuccessful."
+  COMPLETED
+  "**Experimental** The device has received the update instructions and is installing."
+  IN_PROGRESS
+  "**Experimental** The deployment is created and not yet received by the device."
+  PENDING
+  "**Experimental** The deployment is scheduled to start at a future date and time."
+  SCHEDULED
+}
+
+"**Experimental** The OTA update status of a device."
+enum OtaDeviceStatus @experimental {
+  "**Experimental** The last update reported an error."
+  ERROR
+  "**Experimental** The device has not connected to the platform yet."
+  NOT_SEEN
+  "**Experimental** The installed software differs from the assigned software."
+  OUTDATED
+  "**Experimental** The installed software matches the assigned software."
+  UP_TO_DATE
+  "**Experimental** An update is assigned and waits to be delivered."
+  UPDATE_PENDING
+  "**Experimental** An update is scheduled for a future date and time."
+  UPDATE_SCHEDULED
+}
+
+"**Experimental** The field to sort OTA fleets by. Fleets are always sorted in ascending order."
+enum OtaFleetSortField @experimental {
+  "**Experimental** Sorts by the creation date and time."
+  CREATED_AT
+  "**Experimental** Sorts by the fleet name."
+  NAME
+}
+
+"**Experimental** The method used to aggregate the values a device reported within one time bucket."
+enum OtaMetricAggregationMethod @experimental {
+  "**Experimental** The average of the values reported in the bucket."
+  AVERAGE
+  "**Experimental** The number of values reported in the bucket."
+  COUNT
+  "**Experimental** The last value reported in the bucket."
+  LAST
+  "**Experimental** The highest value reported in the bucket."
+  MAX
+  "**Experimental** The lowest value reported in the bucket."
+  MIN
+  "**Experimental** The values are not aggregated; each data point is a reported value."
+  RAW
+}

@@ -1,4 +1,4 @@
-# Altium 365 API — Design schema slice (~32307 tokens)
+# Altium 365 API — Design schema slice (~32319 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -3741,8 +3741,11 @@ enum DesProjectRepositoryType {
 
 "Type of project."
 enum DesProjectType {
+  EAGLE_PROJECT
   HARNESS_DESIGN
+  KICAD_PROJECT
   NONE
+  ORCAD_PROJECT
   PCB_PROJECT
   SYSTEM_DESIGN
 }

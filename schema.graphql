@@ -2717,7 +2717,9 @@ type DesPart {
   "The tags assigned to the part. Empty when the part has no vault item yet."
   tags: [DesPartTag!]!
   "The usage information for the part."
-  usages: DesPartUsages
+  usages: DesPartUsages @deprecated(reason: "Loads all usages of the part at once. Use `usedBy` and the `desPartBomOrProjectUsages` and `desPartComponentUsages` queries, which read them page by page.")
+  "The most relevant entities the part is used in. `null` when they are not available."
+  usedBy: DesPartUsedBy
   "The *Z2Data* part details."
   z2DataPart: DesPartProviderPart
 }
@@ -2812,6 +2814,42 @@ type DesPartBomAlternativePartsEntry {
   elementId: String!
 }
 
+"Represents a usage of a part in a BOM, a consolidated BOM, a release of them, a project or an assembly variant."
+type DesPartBomOrProjectUsage {
+  "The identifiers of the elements the part is an alternative for."
+  alternativeForElementIds: [String!]!
+  "The alternative parts of each element of the entity that is the part."
+  alternativePartsForElementIds: [DesPartBomAlternativePartsEntry!]!
+  "The designators of the part in the entity."
+  designators: [String!]!
+  "The identifiers of the elements of the entity that are the part."
+  elementIds: [String!]!
+  "The identifier of the BOM, consolidated BOM, release of them, project or assembly variant the part is used in."
+  entityId: ID!
+  "The identifiers of the component revisions the elements are linked to."
+  linkedComponentIds: [ID!]!
+  "The identifier of the variant the part is used in. `null` when the usage is not of a variant."
+  variantId: String
+}
+
+"A connection to a list of items."
+type DesPartBomOrProjectUsagesConnection {
+  "A list of edges."
+  edges: [DesPartBomOrProjectUsagesEdge!]
+  "A flattened list of the nodes."
+  nodes: [DesPartBomOrProjectUsage!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+}
+
+"An edge in a connection."
+type DesPartBomOrProjectUsagesEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: DesPartBomOrProjectUsage!
+}
+
 "Represents a BOM usage."
 type DesPartBomUsage {
   "A collection of element identifiers that this part is an alternative for."
@@ -2898,12 +2936,38 @@ type DesPartCompanyOffer {
   updated: DateTime
 }
 
+"Represents a usage of a part in a component revision."
+type DesPartComponentRevisionUsage {
+  "The identifier of the component revision the part is used in."
+  componentRevisionId: ID!
+  "The identifiers of the part choices of the component revision that are the part."
+  partChoiceIds: [String!]!
+}
+
 "Represents a component usage."
 type DesPartComponentUsage {
   "The identifier of the component."
   id: ID!
   "A collection of part choice identifiers."
   partChoiceIds: [String!]!
+}
+
+"A connection to a list of items."
+type DesPartComponentUsagesConnection {
+  "A list of edges."
+  edges: [DesPartComponentUsagesEdge!]
+  "A flattened list of the nodes."
+  nodes: [DesPartComponentRevisionUsage!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+}
+
+"An edge in a connection."
+type DesPartComponentUsagesEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: DesPartComponentRevisionUsage!
 }
 
 "Represents the payload returned after creating a part tag."
@@ -3546,6 +3610,22 @@ type DesPartTag {
   tagId: String!
 }
 
+"Represents the most relevant usages of a part in BOMs, consolidated BOMs, their releases, projects and assembly variants. Use the `desPartBomOrProjectUsages` query to get all of them."
+type DesPartTopBomOrProjectUsages {
+  "Whether the part has more usages than these. Use the `desPartBomOrProjectUsages` query to get all of them."
+  hasMore: Boolean!
+  "The usages, the most relevant first."
+  usages: [DesPartBomOrProjectUsage!]!
+}
+
+"Represents the most relevant usages of a part in component revisions. Use the `desPartComponentUsages` query to get all of them."
+type DesPartTopComponentUsages {
+  "Whether the part has more usages than these. Use the `desPartComponentUsages` query to get all of them."
+  hasMore: Boolean!
+  "The usages, the most relevant first."
+  usages: [DesPartComponentRevisionUsage!]!
+}
+
 "Represents the result of one record of the upload components operation."
 type DesPartUploadComponentOperationResult {
   "The result of the component processing: *Created*, *AlreadyExists*, *Failed* or *Skipped*."
@@ -3692,6 +3772,14 @@ type DesPartUsages {
   wipBomUsages: [DesPartBomUsage!]
   "The WIP consolidated BOM usages."
   wipConsolidatedBomUsages: [DesPartBomUsage!]
+}
+
+"Represents the entities a part is used in, the most relevant first: work in progress or of an applicable lifecycle state before the others, deleted ones last, the most recently modified first."
+type DesPartUsedBy {
+  "The most relevant usages of the part in BOMs, consolidated BOMs, their releases, projects and assembly variants. Use the `desPartBomOrProjectUsages` query to get all of them."
+  bomOrProjectUsages: DesPartTopBomOrProjectUsages!
+  "The most relevant usages of the part in component revisions. Use the `desPartComponentUsages` query to get all of them."
+  componentUsages: DesPartTopComponentUsages!
 }
 
 "Payload error."
@@ -8393,6 +8481,12 @@ type KgRelationQueries @experimental {
   all: [KgRelation!]!
 }
 
+"**Experimental**"
+type KgUpdateNodeLastModifiedPayload @experimental {
+  "**Experimental** Whether the entity was found and its modification time was sent to Vault."
+  isUpdated: Boolean!
+}
+
 "**Experimental** The entry point for queries related to the latest design data generation."
 type LatestGenerationQueries @experimental {
   "**Experimental** Retrieves the design data generation."
@@ -8746,6 +8840,65 @@ type Mutation {
   kgAddNode(input: KgAddNodeInput!): KgAddNodePayload! @experimental
   "**Experimental** Deletes a Vault entity registered in the knowledge graph."
   kgDeleteNode(input: KgDeleteNodeInput!): KgDeleteNodePayload! @experimental
+  "**Experimental** Updates the modification time of a Vault entity registered in the knowledge graph."
+  kgUpdateNodeLastModified(input: KgUpdateNodeLastModifiedInput!): KgUpdateNodeLastModifiedPayload! @experimental
+  "Cancels an OTA deployment that has not yet been received by the device."
+  otaDeploymentCancel(
+    "Input for cancelling an OTA deployment."
+    input: OtaDeploymentCancelInput!
+  ): OtaDeploymentCancelPayload!
+  "Creates an OTA deployment for a single device, immediately or at a scheduled date and time."
+  otaDeploymentCreateForDevice(
+    "Input for creating an OTA deployment for a single device."
+    input: OtaDeploymentCreateForDeviceInput!
+  ): OtaDeploymentCreateForDevicePayload!
+  "Creates an OTA deployment for all devices of a fleet."
+  otaDeploymentCreateForFleet(
+    "Input for creating an OTA deployment for a fleet."
+    input: OtaDeploymentCreateForFleetInput!
+  ): OtaDeploymentCreateForFleetPayload!
+  "Deletes an OTA device."
+  otaDeviceDelete(
+    "Input for deleting an OTA device."
+    input: OtaDeviceDeleteInput!
+  ): OtaDeviceDeletePayload!
+  "Adds devices to an OTA fleet."
+  otaFleetAddDevices(
+    "Input for adding devices to an OTA fleet."
+    input: OtaFleetAddDevicesInput!
+  ): OtaFleetAddDevicesPayload!
+  "Creates a new OTA fleet in the current workspace."
+  otaFleetCreate(
+    "Input for creating a new OTA fleet."
+    input: OtaFleetCreateInput!
+  ): OtaFleetCreatePayload!
+  "Deletes an OTA fleet without deleting its devices."
+  otaFleetDelete(
+    "Input for deleting an OTA fleet."
+    input: OtaFleetDeleteInput!
+  ): OtaFleetDeletePayload!
+  "Removes devices from an OTA fleet."
+  otaFleetRemoveDevices(
+    "Input for removing devices from an OTA fleet."
+    input: OtaFleetRemoveDevicesInput!
+  ): OtaFleetRemoveDevicesPayload!
+  "Updates the name of an OTA fleet."
+  otaFleetUpdate(
+    "Input for updating an OTA fleet."
+    input: OtaFleetUpdateInput!
+  ): OtaFleetUpdatePayload!
+  "Registers a new OTA package from a binary uploaded to the Nexar file service."
+  otaPackageCreate(
+    "Input for registering a new OTA package."
+    input: OtaPackageCreateInput!
+  ): OtaPackageCreatePayload!
+  "Deletes an OTA package."
+  otaPackageDelete(
+    "Input for deleting an OTA package."
+    input: OtaPackageDeleteInput!
+  ): OtaPackageDeletePayload!
+  "Creates a short-lived token that a device uses to register itself with the current workspace."
+  otaProvisioningTokenCreate: OtaProvisioningTokenCreatePayload!
   "Adds an entry and fails if the key already exists. Requires the `platform:storage.write` scope."
   platformKeyValueStoreAdd(input: PlatformKeyValueStoreAddInput!): PlatformKeyValueStoreAddPayload!
   "Deletes an entry, succeeding without changes if it does not exist; *isDeleted* tells whether it existed. Requires the `platform:storage.write` scope."
@@ -8764,8 +8917,8 @@ type Mutation {
   platformWorkspaceRefreshTokenDeleteSecret(input: PlatformWorkspaceRefreshTokenDeleteSecretInput!): PlatformWorkspaceRefreshTokenDeleteSecretPayload!
   "Creates a new `PlatformWorkspaceToken`."
   platformWorkspaceTokenCreate(input: PlatformWorkspaceTokenCreateInput!): PlatformWorkspaceTokenCreatePayload!
-  "**Experimental** Add an easymode config for the specified project."
-  rsaMotorStudioCreateEasyModeConfig(input: RsaMotorStudioCreateEasyModeConfigInput!): RsaMotorStudioCreateEasyModeConfigPayload! @experimental
+  "**Experimental** Add a monitor and control config for the specified project."
+  rsaMotorStudioCreateMonitorAndControlConfig(input: RsaMotorStudioCreateMonitorAndControlConfigInput!): RsaMotorStudioCreateMonitorAndControlConfigPayload! @experimental
   "**Experimental** Add new motor studio project."
   rsaMotorStudioCreateProject(input: RsaMotorStudioCreateProjectInput!): RsaMotorStudioCreateProjectPayload! @experimental
   "**Experimental** Create a scope capture for the specified project and scope configuration."
@@ -8780,8 +8933,8 @@ type Mutation {
   rsaMotorStudioCreateVariableSet(input: RsaMotorStudioCreateVariableSetInput!): RsaMotorStudioCreateVariableSetPayload! @experimental
   "**Experimental** Create a new revision for an existing variable set."
   rsaMotorStudioCreateVariableSetRevision(input: RsaMotorStudioCreateVariableSetRevisionInput!): RsaMotorStudioCreateVariableSetRevisionPayload! @experimental
-  "**Experimental** Delete an easymode config for the specified project."
-  rsaMotorStudioDeleteEasyModeConfig(input: RsaMotorStudioDeleteEasyModeConfigInput!): RsaMotorStudioDeleteEasyModeConfigPayload! @experimental
+  "**Experimental** Delete a monitor and control config for the specified project."
+  rsaMotorStudioDeleteMonitorAndControlConfig(input: RsaMotorStudioDeleteMonitorAndControlConfigInput!): RsaMotorStudioDeleteMonitorAndControlConfigPayload! @experimental
   "**Experimental** Delete specified motor studio project."
   rsaMotorStudioDeleteProject(input: RsaMotorStudioDeleteProjectInput!): RsaMotorStudioDeleteProjectPayload! @experimental
   "**Experimental** Delete a scope capture for the specified project."
@@ -8796,8 +8949,8 @@ type Mutation {
   rsaMotorStudioLinkTuningToProject(input: RsaMotorStudioLinkTuningToProjectInput!): RsaMotorStudioLinkTuningToProjectPayload! @experimental
   "**Experimental**"
   rsaMotorStudioUnlinkTuningFromProject(input: RsaMotorStudioUnlinkTuningFromProjectInput!): RsaMotorStudioUnlinkTuningFromProjectPayload! @experimental
-  "**Experimental** Update an easymode config for the specified project (provided sliders will become the entire list)."
-  rsaMotorStudioUpdateEasyModeConfig(input: RsaMotorStudioUpdateEasyModeConfigInput!): RsaMotorStudioUpdateEasyModeConfigPayload! @experimental
+  "**Experimental** Update a monitor and control config for the specified project (provided variables, gauges and charts become the entire lists)."
+  rsaMotorStudioUpdateMonitorAndControlConfig(input: RsaMotorStudioUpdateMonitorAndControlConfigInput!): RsaMotorStudioUpdateMonitorAndControlConfigPayload! @experimental
   "**Experimental** Update a motor studio project."
   rsaMotorStudioUpdateProject(input: RsaMotorStudioUpdateProjectInput!): RsaMotorStudioUpdateProjectPayload! @experimental
   "**Experimental** Update a scope configuration for the specified project (provided views/channels become the entire list)."
@@ -8920,8 +9073,6 @@ type Mutation {
   supEvalKitSetMainRefDesign(input: SupEvalKitSetMainRefDesignInput!): SupEvalKitSetMainRefDesignPayload!
   "Replace all parameters on an evaluation kit. Deletes all existing parameters and values, then inserts the new ones."
   supEvalKitSetParameters(input: SupEvalKitSetParametersInput!): SupEvalKitSetParametersPayload!
-  "Modify a software project compatible evaluation kit."
-  supEvalKitSoftwareProjectCompatibleEvalKit(input: SupEvalKitSoftwareProjectCompatibleEvalKitInput!): SupEvalKitSoftwareProjectCompatibleEvalKitPayload! @deprecated(reason: "supEvalKitSoftwareProjectCompatibleEvalKit is deprecated and no longer accepted.")
   "Sort preview images of an evaluation kit."
   supEvalKitSortPreviewImages(input: SupEvalKitSortPreviewImagesInput!): SupEvalKitSortPreviewImagesPayload!
   "Unset a specific main reference design for an evaluation kit."
@@ -8930,7 +9081,7 @@ type Mutation {
   supEvalKitUpdateEvalKit(input: SupEvalKitUpdateEvalKitInput!): SupEvalKitUpdateEvalKitPayload!
   "Update the status of an evaluation kit."
   supEvalKitUpdateEvalKitStatus(input: SupEvalKitUpdateEvalKitStatusInput!): SupEvalKitUpdateEvalKitStatusPayload!
-  "Insert or update project sources of a software project compatible evaluation kit. A project source is identified by type, device family, toolchain, toolchain version and framework (CMAKE and RASC_CMAKE count as the same type); a match is updated, otherwise a new project source is added. SDM generation is started for every project source."
+  "Insert or update project sources of a software project compatible evaluation kit. A project source is identified by type, device family, toolchain, toolchain version and framework (CMAKE and RASC_CMAKE count as the same type); a match is updated, otherwise a new project source is added. SDM generation is started for every project source. With replace existing, the upload is always added as a new project source, and every current project source is removed once its SDM generation finishes."
   supEvalKitUpsertCompatibleEvalKitProjectSources(input: SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput!): SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload!
   "Create a new software project."
   supSoftwareProjectCreateSoftwareProject(input: SupSoftwareProjectCreateSoftwareProjectInput!): SupSoftwareProjectCreateSoftwareProjectPayload!
@@ -9016,6 +9167,575 @@ type Mutation {
   sysSdmCreateSystemModelVersion(input: SysSdmCreateSystemModelVersionInput!): SysSdmCreateSystemModelVersionPayload!
   "Builds the System Data Model from the solution's first ESD document using the latest stored version as the baseline. If it differs from the latest version (ignoring version number, schema version and metadata), stores it as a new version and returns that version; otherwise returns the latest version."
   sysSdmSyncSystemModelFromSolution(input: SysSdmSyncSystemModelFromSolutionInput!): SysSdmSyncSystemModelFromSolutionPayload!
+}
+
+"An error that occurs when an OTA resource with the same unique key already exists."
+type OtaAlreadyExistsError implements Error {
+  "The name of the input field holding the conflicting value."
+  field: String!
+  "The human-readable error message."
+  message: String!
+}
+
+"An OTA update request that assigns packages to the ECUs of a single device or of all devices in a fleet. Each target device reports its outcome as a separate deployment result."
+type OtaDeployment {
+  "The packages assigned per hardware identifier, at least one. These correspond to the targets in Uptane terminology."
+  assignments: [OtaDeploymentAssignment!]!
+  "The date and time the deployment was requested, in UTC, when reported by the provider."
+  createdAt: DateTime
+  "The unique identifier of the deployment."
+  id: ID!
+  "Returns a page of the results of the deployment, one per target device."
+  results(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+  ): OtaDeploymentResultConnection
+  "The date and time the deployment is scheduled to start, in UTC."
+  scheduledFor: DateTime
+  "The single device targeted by the deployment. Exactly one of `targetDevice` and `targetFleet` is set."
+  targetDevice: OtaDevice
+  "The fleet targeted by the deployment; all devices of the fleet are addressed. Exactly one of `targetDevice` and `targetFleet` is set."
+  targetFleet: OtaFleet
+}
+
+"A package assigned to the ECUs with a given hardware identifier."
+type OtaDeploymentAssignment {
+  "The hardware identifier of the target ECUs. When absent, the hardware identifiers of the package apply."
+  hardwareId: String
+  "The package to install on the target ECUs."
+  package: OtaPackage!
+}
+
+"The result of cancelling an OTA deployment."
+type OtaDeploymentCancelPayload {
+  "The cancelled deployment."
+  deployment: OtaDeployment
+  "Errors that occurred during the operation."
+  errors: [OtaDeploymentCancelError!]
+}
+
+"A connection to a list of OTA deployments."
+type OtaDeploymentConnection {
+  "A list of edges."
+  edges: [OtaDeploymentEdge!]
+  "A flattened list of the nodes."
+  nodes: [OtaDeployment!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "The total number of deployments matching the criteria."
+  totalCount: Int!
+}
+
+"The result of creating an OTA deployment for a single device."
+type OtaDeploymentCreateForDevicePayload {
+  "The created deployment."
+  deployment: OtaDeployment
+  "Errors that occurred during the operation."
+  errors: [OtaDeploymentCreateForDeviceError!]
+}
+
+"The result of creating an OTA deployment for a fleet."
+type OtaDeploymentCreateForFleetPayload {
+  "The created deployment."
+  deployment: OtaDeployment
+  "Errors that occurred during the operation."
+  errors: [OtaDeploymentCreateForFleetError!]
+}
+
+"An edge in a connection of OTA deployments."
+type OtaDeploymentEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: OtaDeployment!
+}
+
+"An error that occurs when a deployment has already been received by the device and cannot be cancelled."
+type OtaDeploymentNotCancellableError implements Error {
+  "The human-readable error message."
+  message: String!
+  "**Experimental** The current status of the deployment."
+  status: OtaDeploymentStatus! @experimental
+}
+
+"Queries for OTA deployments."
+type OtaDeploymentQueries {
+  "Returns the OTA deployment with the given identifier."
+  byId(
+    "The identifier of the deployment."
+    id: ID!
+  ): OtaDeployment
+  "Returns the OTA deployments with the given identifiers, in the same order."
+  byIds(
+    "The identifiers of the deployments."
+    ids: [ID!]!
+  ): [OtaDeployment]!
+  "Returns a page of OTA deployments that target the given device, in the order reported by the provider. Fleet deployments that reach the device are included."
+  listByDevice(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "The identifier of the device."
+    deviceId: ID!
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+  ): OtaDeploymentConnection
+}
+
+"The outcome of an OTA deployment on one target device. It is updated from the reports of the device as the update progresses."
+type OtaDeploymentResult {
+  "The date and time the deployment finished on the device, in UTC."
+  completedAt: DateTime
+  "The deployment whose outcome the result records."
+  deployment: OtaDeployment!
+  "The target device the result applies to."
+  device: OtaDevice!
+  "The unique identifier of the deployment result."
+  id: ID!
+  "Indicates whether the deployment on the device succeeded, once reported. False when any ECU of the device failed to install its package."
+  isSuccessful: Boolean
+  "The result code reported by the device."
+  resultCode: String
+  "The human-readable result reported by the device."
+  resultDescription: String
+  "**Experimental** The status of the deployment on the device."
+  status: OtaDeploymentStatus @experimental
+}
+
+"A connection to a list of OTA deployment results."
+type OtaDeploymentResultConnection {
+  "A list of edges."
+  edges: [OtaDeploymentResultEdge!]
+  "A flattened list of the nodes."
+  nodes: [OtaDeploymentResult!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "The total number of target devices."
+  totalCount: Int!
+}
+
+"An edge in a connection of OTA deployment results."
+type OtaDeploymentResultEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: OtaDeploymentResult!
+}
+
+"Queries for OTA deployment results."
+type OtaDeploymentResultQueries {
+  "Returns the OTA deployment result with the given identifier."
+  byId(
+    "The identifier of the deployment result."
+    id: ID!
+  ): OtaDeploymentResult
+  "Returns the OTA deployment results with the given identifiers, in the same order."
+  byIds(
+    "The identifiers of the deployment results."
+    ids: [ID!]!
+  ): [OtaDeploymentResult]!
+}
+
+"A physical unit registered for OTA updates, consisting of one primary ECU and optional secondary ECUs."
+type OtaDevice {
+  "The date and time the device first connected, in UTC. Absent while the device has never connected."
+  activatedAt: DateTime
+  "The date and time the device was registered, in UTC."
+  createdAt: DateTime
+  "The device-side identifier provided at provisioning."
+  deviceId: String
+  "The hardware type of the whole device, such as the board type, as reported by the provider. It is not matched against package hardware identifiers."
+  hardwareId: String
+  "The unique identifier of the device."
+  id: ID!
+  "The date and time the device last connected, in UTC. Absent while the device has never connected."
+  lastSeenAt: DateTime
+  "The date and time the device was last updated, in UTC. Absent while the device has never been updated."
+  lastUpdatedAt: DateTime
+  "The name of the device."
+  name: String
+  "The registered packages installed on the device, when known."
+  packages: [OtaPackage!]
+  "**Experimental** The current OTA update status of the device, set by the provider."
+  status: OtaDeviceStatus @experimental
+}
+
+"A connection to a list of OTA devices."
+type OtaDeviceConnection {
+  "A list of edges."
+  edges: [OtaDeviceEdge!]
+  "A flattened list of the nodes."
+  nodes: [OtaDevice!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "The total number of devices matching the criteria."
+  totalCount: Int!
+}
+
+"The result of deleting an OTA device."
+type OtaDeviceDeletePayload {
+  "The identifier of the deleted device."
+  deletedDeviceId: ID
+  "Errors that occurred during the operation."
+  errors: [OtaDeviceDeleteError!]
+}
+
+"An edge in a connection of OTA devices."
+type OtaDeviceEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: OtaDevice!
+}
+
+"**Experimental** The metric series reported by one OTA device."
+type OtaDeviceMetrics @experimental {
+  "**Experimental** The device associated with the metrics."
+  device: OtaDevice!
+  "**Experimental** The metric series reported by the device."
+  series: [OtaMetricSeries!]
+}
+
+"Queries for OTA devices."
+type OtaDeviceQueries {
+  "Returns the OTA device with the given identifier."
+  byId(
+    "The identifier of the device."
+    id: ID!
+  ): OtaDevice
+  "Returns the OTA devices with the given identifiers, in the same order."
+  byIds(
+    "The identifiers of the devices."
+    ids: [ID!]!
+  ): [OtaDevice]!
+  "Returns a page of OTA devices in the current workspace, filtered and sorted as requested."
+  list(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "The filter criteria."
+    args: OtaDeviceListInput
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "The sort order."
+    order: [OtaDeviceSortInput!]
+  ): OtaDeviceConnection
+}
+
+"A named group of OTA devices managed and updated together."
+type OtaFleet {
+  "The date and time the fleet was created, in UTC."
+  createdAt: DateTime
+  "Returns a page of the devices in the fleet. Use this field to list the devices of a fleet. A device can be a member of several fleets."
+  devices(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+  ): OtaDeviceConnection
+  "The unique identifier of the fleet."
+  id: ID!
+  "The name of the fleet."
+  name: String!
+}
+
+"The result of adding devices to an OTA fleet."
+type OtaFleetAddDevicesPayload {
+  "Errors that occurred during the operation."
+  errors: [OtaFleetAddDevicesError!]
+  "The updated fleet."
+  fleet: OtaFleet
+}
+
+"A connection to a list of OTA fleets."
+type OtaFleetConnection {
+  "A list of edges."
+  edges: [OtaFleetEdge!]
+  "A flattened list of the nodes."
+  nodes: [OtaFleet!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "The total number of fleets matching the criteria."
+  totalCount: Int!
+}
+
+"The result of creating an OTA fleet."
+type OtaFleetCreatePayload {
+  "Errors that occurred during the operation."
+  errors: [OtaFleetCreateError!]
+  "The created fleet."
+  fleet: OtaFleet
+}
+
+"The result of deleting an OTA fleet."
+type OtaFleetDeletePayload {
+  "The identifier of the deleted fleet."
+  deletedFleetId: ID
+  "Errors that occurred during the operation."
+  errors: [OtaFleetDeleteError!]
+}
+
+"An edge in a connection of OTA fleets."
+type OtaFleetEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: OtaFleet!
+}
+
+"Queries for OTA fleets."
+type OtaFleetQueries {
+  "Returns the OTA fleet with the given identifier."
+  byId(
+    "The identifier of the fleet."
+    id: ID!
+  ): OtaFleet
+  "Returns the OTA fleets with the given identifiers, in the same order."
+  byIds(
+    "The identifiers of the fleets."
+    ids: [ID!]!
+  ): [OtaFleet]!
+  "**Experimental** Returns a page of OTA fleets in the current workspace, filtered and sorted as requested."
+  list(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "The filter criteria."
+    args: OtaFleetListInput
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "The field to sort by, always in ascending order."
+    orderBy: OtaFleetSortField
+  ): OtaFleetConnection @experimental
+}
+
+"The result of removing devices from an OTA fleet."
+type OtaFleetRemoveDevicesPayload {
+  "Errors that occurred during the operation."
+  errors: [OtaFleetRemoveDevicesError!]
+  "The updated fleet."
+  fleet: OtaFleet
+}
+
+"The result of updating an OTA fleet."
+type OtaFleetUpdatePayload {
+  "Errors that occurred during the operation."
+  errors: [OtaFleetUpdateError!]
+  "The updated fleet."
+  fleet: OtaFleet
+}
+
+"An error that occurs when a package is not compatible with the target hardware."
+type OtaIncompatibleHardwareError implements Error {
+  "The hardware identifier the package does not support."
+  hardwareId: String!
+  "The human-readable error message."
+  message: String!
+  "The identifier of the incompatible package."
+  packageId: ID!
+}
+
+"**Experimental** The value of a metric at a point in time."
+type OtaMetricDataPoint @experimental {
+  "**Experimental** The date and time of the data point, in UTC."
+  timestamp: DateTime!
+  "**Experimental** The metric value. Absent when no value is available."
+  value: Float
+}
+
+"**Experimental** The time series of one metric reported by an OTA device, with the values in each time bucket aggregated by one method."
+type OtaMetricSeries @experimental {
+  "**Experimental** The length of each aggregation bucket as reported by the provider."
+  aggregationBucket: String
+  "**Experimental** The method used to aggregate values within each time bucket."
+  aggregationMethod: OtaMetricAggregationMethod
+  "**Experimental** The data points of the metric series, in chronological order."
+  dataPoints: [OtaMetricDataPoint!]
+  "**Experimental** The metric name, for example *mem_free*."
+  name: String!
+}
+
+"**Experimental** Queries for the metrics reported by OTA devices."
+type OtaMetricsQueries @experimental {
+  "**Experimental** Returns the metric series reported by the given device within the requested time range, or null when the device does not exist or is not accessible."
+  byDevice(
+    "The time range and the metrics to return."
+    args: OtaDeviceMetricsInput!
+    "The identifier of the device."
+    deviceId: ID!
+  ): OtaDeviceMetrics
+}
+
+"An error that occurs when a referenced OTA resource does not exist."
+type OtaNotFoundError implements Error {
+  "The human-readable error message."
+  message: String!
+  "The identifier of the resource that was not found."
+  resourceId: ID!
+}
+
+"One version of a software package registered for OTA deployment. Packages sharing a name are versions of the same package."
+type OtaPackage {
+  "The date and time the package was registered, in UTC."
+  createdAt: DateTime
+  "The optional description of the package version."
+  description: String
+  "The hardware identifiers of the ECU types compatible with the package, matched against the hardware identifiers reported by the ECUs of the target devices."
+  hardwareIds: [String!]
+  "The checksums of the package binary."
+  hashes: [OtaPackageHash!]
+  "The unique identifier of the package."
+  id: ID!
+  "The name of the package. Packages sharing a name are versions of the same package."
+  name: String!
+  "The size of the package binary in bytes."
+  size: Long
+  "The version identifier assigned to the package."
+  version: String!
+}
+
+"A connection to a list of OTA packages."
+type OtaPackageConnection {
+  "A list of edges."
+  edges: [OtaPackageEdge!]
+  "A flattened list of the nodes."
+  nodes: [OtaPackage!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "The total number of packages matching the criteria."
+  totalCount: Int!
+}
+
+"The result of registering an OTA package."
+type OtaPackageCreatePayload {
+  "Errors that occurred during the operation."
+  errors: [OtaPackageCreateError!]
+  "The registered package."
+  package: OtaPackage
+}
+
+"The result of deleting an OTA package."
+type OtaPackageDeletePayload {
+  "The identifier of the deleted package."
+  deletedPackageId: ID
+  "Errors that occurred during the operation."
+  errors: [OtaPackageDeleteError!]
+}
+
+"An edge in a connection of OTA packages."
+type OtaPackageEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: OtaPackage!
+}
+
+"A checksum of an OTA package binary, used for Uptane target metadata."
+type OtaPackageHash {
+  "The lowercase hash algorithm identifier, for example *sha256* or *sha512*."
+  algorithm: String!
+  "The hash value encoded as hexadecimal characters. Its length matches the digest length of the algorithm (64 characters for *sha256*, 128 for *sha512*)."
+  value: String!
+}
+
+"Queries for OTA packages."
+type OtaPackageQueries {
+  "Returns the OTA package with the given identifier."
+  byId(
+    "The identifier of the package."
+    id: ID!
+  ): OtaPackage
+  "Returns the OTA packages with the given identifiers, in the same order."
+  byIds(
+    "The identifiers of the packages."
+    ids: [ID!]!
+  ): [OtaPackage]!
+  "Returns a page of OTA packages in the current workspace, filtered and sorted as requested."
+  list(
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "The filter criteria."
+    args: OtaPackageListInput
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "The sort order."
+    order: [OtaPackageSortInput!]
+  ): OtaPackageConnection
+}
+
+"A short-lived token and the endpoints a device uses to register itself."
+type OtaProvisioningToken {
+  "The device gateway URL the registered device connects to."
+  gatewayUrl: String!
+  "The URL the device calls with the token to register itself."
+  provisioningUrl: String!
+  "The short-lived provisioning token."
+  token: String!
+}
+
+"The result of creating an OTA provisioning token."
+type OtaProvisioningTokenCreatePayload {
+  "The created provisioning token."
+  provisioningToken: OtaProvisioningToken
+}
+
+"OTA queries grouped by entity."
+type OtaQueries {
+  "Queries for OTA deployments."
+  deployment: OtaDeploymentQueries!
+  "Queries for OTA deployment results."
+  deploymentResult: OtaDeploymentResultQueries!
+  "Queries for OTA devices."
+  device: OtaDeviceQueries!
+  "Queries for OTA fleets."
+  fleet: OtaFleetQueries!
+  "**Experimental** Queries for the metrics reported by OTA devices."
+  metrics: OtaMetricsQueries! @experimental
+  "Queries for OTA packages."
+  package: OtaPackageQueries!
+}
+
+"An error that occurs when an OTA input fails validation."
+type OtaValidationError implements Error {
+  "The name of the input field that failed validation."
+  field: String!
+  "The human-readable error message."
+  message: String!
+}
+
+"No longer returned; kept for schema compatibility."
+type OtaVersionDowngradeError implements Error {
+  "The hardware identifier of the affected ECUs."
+  hardwareId: String!
+  "The version currently installed."
+  installedVersion: String!
+  "The human-readable error message."
+  message: String!
+  "The version requested by the deployment."
+  requestedVersion: String!
 }
 
 "Information about pagination in a connection."
@@ -9445,6 +10165,15 @@ type Query {
   desManufacturePackages: [DesManufacturePackage!]! @deprecated(reason: "Not implemented. Will soon be removed.")
   "Gets part attributes by provider."
   desPartAttributesByProvider: DesPartAttributes!
+  "Gets the usages of a part in BOMs, consolidated BOMs, their releases, projects and assembly variants, page by page, in the order of `DesPart.usedBy`."
+  desPartBomOrProjectUsages(
+    "The cursor to return the usages after, such as `PageInfo.endCursor` of the previous page."
+    after: String
+    "The maximum number of usages to return, at most 100."
+    first: Int
+    "The identifier of the part."
+    partId: ID!
+  ): DesPartBomOrProjectUsagesConnection @listSize(assumedSize: 100, slicingArguments: ["first"], slicingArgumentDefaultValue: 10, sizedFields: ["edges", "nodes"], requireOneSlicingArgument: false)
   "Gets a part by its identifier."
   desPartById(
     "The unique identifier of the part."
@@ -9461,6 +10190,15 @@ type Query {
   ): [DesPart]!
   "Gets part categories by provider."
   desPartCategoriesByProvider: DesPartCategoriesByProviders!
+  "Gets the usages of a part in component revisions, page by page, in the order of `DesPart.usedBy`."
+  desPartComponentUsages(
+    "The cursor to return the usages after, such as `PageInfo.endCursor` of the previous page."
+    after: String
+    "The maximum number of usages to return, at most 100."
+    first: Int
+    "The identifier of the part."
+    partId: ID!
+  ): DesPartComponentUsagesConnection @listSize(assumedSize: 100, slicingArguments: ["first"], slicingArgumentDefaultValue: 10, sizedFields: ["edges", "nodes"], requireOneSlicingArgument: false)
   "Gets global parts by their identifiers."
   desPartGlobalPartByIds(
     "The unique identifiers of the global parts."
@@ -9982,13 +10720,15 @@ type Query {
     "ID of the object."
     id: ID!
   ): Node
+  "OTA queries for devices, fleets, packages, deployments, deployment results, and device metrics."
+  ota: OtaQueries!
   "Context for `PlatformQueries`."
   platform: PlatformQueries!
   requirements: RequirementsQueries!
-  "**Experimental** Get an easymode config by id."
-  rsaMotorStudioEasyModeConfigById(configId: String!, projectId: ID!): RsaMotorStudioEasyModeConfig @experimental
-  "**Experimental** List existing easymode configs for a project."
-  rsaMotorStudioEasyModeConfigs(projectId: ID!): [RsaMotorStudioEasyModeConfig!]! @experimental
+  "**Experimental** Get a monitor and control config by id."
+  rsaMotorStudioMonitorAndControlConfigById(configId: String!, projectId: ID!): RsaMotorStudioMonitorAndControlConfig @experimental
+  "**Experimental** List existing monitor and control configs for a project."
+  rsaMotorStudioMonitorAndControlConfigs(projectId: ID!): [RsaMotorStudioMonitorAndControlConfig!]! @experimental
   "**Experimental** Retrieves a motor studio project."
   rsaMotorStudioProjectById(id: ID!): RsaMotorStudioProject! @experimental
   "**Experimental** Retrieves collection of motor studio projects."
@@ -10333,9 +11073,49 @@ type RequirementsQueries {
 }
 
 "**Experimental**"
-type RsaMotorStudioCreateEasyModeConfigPayload @experimental {
+type RsaMotorStudioChart @experimental {
   "**Experimental**"
-  config: RsaMotorStudioEasyModeConfig!
+  chartId: String!
+  "**Experimental**"
+  isAutoScale: Boolean!
+  "**Experimental**"
+  maxValue: Float
+  "**Experimental**"
+  minValue: Float
+  "**Experimental**"
+  variableNames: [String!]!
+}
+
+"**Experimental**"
+type RsaMotorStudioControlVariable @experimental {
+  "**Experimental**"
+  defaultValue: Float
+  "**Experimental**"
+  description: String
+  "**Experimental**"
+  displayName: String!
+  "**Experimental**"
+  isReadOnly: Boolean!
+  "**Experimental**"
+  max: Float!
+  "**Experimental**"
+  min: Float!
+  "**Experimental**"
+  snap: Boolean!
+  "**Experimental**"
+  step: Float
+  "**Experimental**"
+  unit: String
+  "**Experimental**"
+  variableId: String!
+  "**Experimental**"
+  variableName: String!
+}
+
+"**Experimental**"
+type RsaMotorStudioCreateMonitorAndControlConfigPayload @experimental {
+  "**Experimental**"
+  config: RsaMotorStudioMonitorAndControlConfig!
 }
 
 "**Experimental**"
@@ -10381,7 +11161,7 @@ type RsaMotorStudioCreateVariableSetRevisionPayload @experimental {
 }
 
 "**Experimental**"
-type RsaMotorStudioDeleteEasyModeConfigPayload @experimental {
+type RsaMotorStudioDeleteMonitorAndControlConfigPayload @experimental {
   "**Experimental**"
   isDeleted: Boolean!
 }
@@ -10417,9 +11197,33 @@ type RsaMotorStudioDeleteVariableSetPayload @experimental {
 }
 
 "**Experimental**"
-type RsaMotorStudioEasyModeConfig @experimental {
+type RsaMotorStudioGauge @experimental {
+  "**Experimental**"
+  gaugeId: String!
+  "**Experimental**"
+  isAutoScale: Boolean!
+  "**Experimental**"
+  limit: Float
+  "**Experimental**"
+  unit: String
+  "**Experimental**"
+  variableName: String!
+}
+
+"**Experimental**"
+type RsaMotorStudioLinkTuningToProjectPayload @experimental {
+  "**Experimental**"
+  isSuccess: Boolean!
+}
+
+"**Experimental**"
+type RsaMotorStudioMonitorAndControlConfig @experimental {
+  "**Experimental**"
+  charts: [RsaMotorStudioChart!]!
   "**Experimental**"
   configId: String!
+  "**Experimental**"
+  gauges: [RsaMotorStudioGauge!]!
   "**Experimental**"
   modifiedAt: DateTime
   "**Experimental**"
@@ -10431,13 +11235,9 @@ type RsaMotorStudioEasyModeConfig @experimental {
   "**Experimental**"
   projectId: ID!
   "**Experimental**"
-  sliders: [RsaMotorStudioSlider!]!
-}
-
-"**Experimental**"
-type RsaMotorStudioLinkTuningToProjectPayload @experimental {
+  tuningParameterKeys: [String!]!
   "**Experimental**"
-  isSuccess: Boolean!
+  variables: [RsaMotorStudioControlVariable!]!
 }
 
 "**Experimental**"
@@ -10450,8 +11250,6 @@ type RsaMotorStudioProject @experimental {
   createdById: ID! @experimental @deprecated(reason: "Fields play a technical role for schema stitching purposes.")
   "**Experimental**"
   description: String @experimental
-  "**Experimental** Collection of easymode configurations associated with the motor studio project."
-  easyModeConfigs: [RsaMotorStudioEasyModeConfig!]! @experimental
   "**Experimental**"
   folderId: String! @experimental
   "**Experimental**"
@@ -10462,6 +11260,8 @@ type RsaMotorStudioProject @experimental {
   modifiedBy: DesWorkspaceUser @experimental
   "**Experimental**"
   modifiedById: ID @experimental @deprecated(reason: "Fields play a technical role for schema stitching purposes.")
+  "**Experimental** Collection of monitor and control configurations associated with the motor studio project."
+  monitorAndControlConfigs: [RsaMotorStudioMonitorAndControlConfig!]! @experimental
   "**Experimental**"
   name: String! @experimental
   "**Experimental** Parent solutions linked to this motor studio project."
@@ -10491,6 +11291,8 @@ type RsaMotorStudioScopeCapture @experimental {
   "**Experimental**"
   createdById: ID!
   "**Experimental**"
+  name: String
+  "**Experimental**"
   projectId: ID!
   "**Experimental**"
   scopeConfigId: String!
@@ -10501,13 +11303,7 @@ type RsaMotorStudioScopeChannelConfig @experimental {
   "**Experimental**"
   channelId: String!
   "**Experimental**"
-  color: String!
-  "**Experimental**"
   index: Int!
-  "**Experimental**"
-  offset: Float
-  "**Experimental**"
-  scale: Float
   "**Experimental**"
   variableName: String
 }
@@ -10559,29 +11355,21 @@ type RsaMotorStudioScopeConfig @experimental {
 "**Experimental**"
 type RsaMotorStudioScopeView @experimental {
   "**Experimental**"
-  channelIndexes: [Int!]!
+  channels: [RsaMotorStudioScopeViewChannel!]!
   "**Experimental**"
   viewId: String!
 }
 
 "**Experimental**"
-type RsaMotorStudioSlider @experimental {
+type RsaMotorStudioScopeViewChannel @experimental {
   "**Experimental**"
-  defaultValue: String
+  channelIndex: Int!
   "**Experimental**"
-  description: String
+  color: String!
   "**Experimental**"
-  displayName: String!
+  offset: Float
   "**Experimental**"
-  max: Float!
-  "**Experimental**"
-  min: Float!
-  "**Experimental**"
-  sliderId: String!
-  "**Experimental**"
-  unit: String
-  "**Experimental**"
-  variableName: String!
+  scale: Float
 }
 
 "**Experimental**"
@@ -10685,9 +11473,9 @@ type RsaMotorStudioUnlinkTuningFromProjectPayload @experimental {
 }
 
 "**Experimental**"
-type RsaMotorStudioUpdateEasyModeConfigPayload @experimental {
+type RsaMotorStudioUpdateMonitorAndControlConfigPayload @experimental {
   "**Experimental**"
-  config: RsaMotorStudioEasyModeConfig!
+  config: RsaMotorStudioMonitorAndControlConfig!
 }
 
 "**Experimental**"
@@ -11750,11 +12538,6 @@ type SupEvalKitSetParametersPayload {
   success: Boolean
 }
 
-"Payload associated with updating a software project compatible evaluation kits."
-type SupEvalKitSoftwareProjectCompatibleEvalKitPayload {
-  errors: [SupEvalKitSoftwareProjectCompatibleEvalKitError!]
-}
-
 type SupEvalKitSoftwareProjectToolchain {
   name: String!
   supportedVersions: [String!]!
@@ -11825,6 +12608,8 @@ type SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload {
 
 "The result of one inserted or updated project source."
 type SupEvalKitUpsertedCompatibleEvalKitProjectSource {
+  "True when a task was already pending or running for this project source. False when a new task was created for this request."
+  deduplicated: Boolean!
   "The identifier of the inserted or updated project source."
   projectSourceId: String!
   "The reference sent with the project source, or an empty string when none was sent."
@@ -13367,6 +14152,39 @@ union GloUpdateAppNameError = GloAppNotFoundError | GloAppDeletedError | GloAppN
 
 union GlobalTrackedEventReportError = GlobalTrackedEventNameInvalidError | GlobalTrackedEventContextObjectIdInvalidError
 
+"Errors that may occur when cancelling an OTA deployment."
+union OtaDeploymentCancelError = OtaNotFoundError | OtaDeploymentNotCancellableError
+
+"Errors that may occur when creating an OTA deployment for a single device."
+union OtaDeploymentCreateForDeviceError = OtaNotFoundError | OtaValidationError | OtaVersionDowngradeError | OtaIncompatibleHardwareError
+
+"Errors that may occur when creating an OTA deployment for a fleet."
+union OtaDeploymentCreateForFleetError = OtaNotFoundError | OtaValidationError | OtaIncompatibleHardwareError
+
+"Errors that may occur when deleting an OTA device."
+union OtaDeviceDeleteError = OtaNotFoundError
+
+"Errors that may occur when adding devices to an OTA fleet."
+union OtaFleetAddDevicesError = OtaNotFoundError | OtaValidationError
+
+"Errors that may occur when creating an OTA fleet."
+union OtaFleetCreateError = OtaValidationError | OtaAlreadyExistsError
+
+"Errors that may occur when deleting an OTA fleet."
+union OtaFleetDeleteError = OtaNotFoundError
+
+"Errors that may occur when removing devices from an OTA fleet."
+union OtaFleetRemoveDevicesError = OtaNotFoundError | OtaValidationError
+
+"Errors that may occur when updating an OTA fleet."
+union OtaFleetUpdateError = OtaNotFoundError | OtaValidationError | OtaAlreadyExistsError
+
+"Errors that may occur when registering an OTA package."
+union OtaPackageCreateError = OtaNotFoundError | OtaValidationError | OtaAlreadyExistsError
+
+"Errors that may occur when deleting an OTA package."
+union OtaPackageDeleteError = OtaNotFoundError
+
 union PlatformKeyValueStoreAddError = PlatformKeyValueStoreKeyInvalidError | PlatformKeyValueStoreValueTooLargeError | PlatformKeyValueStoreEntryExistsError | PlatformKeyValueStoreQuotaExceededError
 
 union PlatformKeyValueStoreDeleteError = PlatformKeyValueStoreKeyInvalidError
@@ -13406,8 +14224,6 @@ union SupEvalKitPatchParametersError = SupEvalKitOperationFailedError | SupEvalK
 union SupEvalKitSetMainRefDesignError = SupEvalKitOperationFailedError | SupEvalKitNotFoundError
 
 union SupEvalKitSetParametersError = SupEvalKitOperationFailedError | SupEvalKitNotFoundError
-
-union SupEvalKitSoftwareProjectCompatibleEvalKitError = SupEvalKitOperationFailedError
 
 union SupEvalKitSortPreviewImagesError = SupEvalKitOperationFailedError | SupEvalKitNotFoundError
 
@@ -14959,6 +15775,8 @@ input DesPartGlobalSearchFilterInput {
   keyword: String
   "A collection of manufacturer names to search by."
   manufacturerName: [String!]
+  "Restricts results to the parts in the current workspace's Octopart library (`IN_LIBRARY`) or to the parts outside it (`NOT_IN_LIBRARY`)."
+  workspaceLibrary: DesPartWorkspaceLibraryFilter
 }
 
 "Represents the input for sorting parts."
@@ -15089,6 +15907,8 @@ input DesPartSearchSuggestionFilterInput {
   categories: [String!]
   "The list of manufacturers to filter by."
   manufacturers: [String!]
+  "Restricts suggestions to the parts in the current workspace's Octopart library (`IN_LIBRARY`) or to the parts outside it (`NOT_IN_LIBRARY`)."
+  workspaceLibrary: DesPartWorkspaceLibraryFilter
 }
 
 "Represents the filter for searching by usages."
@@ -17157,11 +17977,169 @@ input KgNodeParameterInput @experimental {
   value: String!
 }
 
+"**Experimental**"
+input KgUpdateNodeLastModifiedInput @experimental {
+  "**Experimental** The grid identifier of the entity to update."
+  id: ID!
+  "**Experimental** The modification time to record. Defaults to the current time. An earlier value than the one already stored is ignored; a future value is capped at the current time."
+  lastModifiedDate: DateTime
+}
+
 input ListFilterInputTypeOfDesDesignItemParameterFilterInput {
   all: DesDesignItemParameterFilterInput
   any: Boolean
   none: DesDesignItemParameterFilterInput
   some: DesDesignItemParameterFilterInput
+}
+
+"A package to assign to the ECUs with a given hardware identifier."
+input OtaDeploymentAssignmentInput {
+  "The hardware identifier of the target ECUs. When omitted, it is resolved from the hardware identifiers of the package, which must then list at least one."
+  hardwareId: String
+  "The identifier of the package to install."
+  packageId: ID!
+}
+
+"Input for cancelling an OTA deployment."
+input OtaDeploymentCancelInput {
+  "The identifier of the deployment to cancel."
+  id: ID!
+}
+
+"Input for creating an OTA deployment for a single device."
+input OtaDeploymentCreateForDeviceInput {
+  "The packages to assign per hardware identifier, at least one."
+  assignments: [OtaDeploymentAssignmentInput!]!
+  "The identifier of the target device."
+  deviceId: ID!
+  "The date and time to start the deployment, in UTC, or null to start immediately. A date and time in the past is rejected with a validation error."
+  scheduledFor: DateTime
+}
+
+"Input for creating an OTA deployment for all devices of a single fleet."
+input OtaDeploymentCreateForFleetInput {
+  "The packages to assign per hardware identifier, at least one."
+  assignments: [OtaDeploymentAssignmentInput!]!
+  "The identifier of the target fleet."
+  fleetId: ID!
+}
+
+"Input for deleting an OTA device."
+input OtaDeviceDeleteInput {
+  "The identifier of the device to delete."
+  id: ID!
+}
+
+"Filter criteria for listing OTA devices."
+input OtaDeviceListInput {
+  "Returns devices whose name contains the given text."
+  nameContains: String
+}
+
+"**Experimental** The time range and the metrics to return for an OTA device."
+input OtaDeviceMetricsInput @experimental {
+  "**Experimental** The start of the time range, in UTC."
+  from: DateTime!
+  "**Experimental** The names of the metrics to return. When omitted, all metrics reported by the device are returned."
+  names: [String!]
+  "**Experimental** The number of time buckets the time range is divided into, from 1 to 2000. When omitted, the provider default of 200 is used."
+  resolution: Int
+  "**Experimental** The end of the time range, in UTC. Must be later than `from`."
+  to: DateTime!
+}
+
+"Sort order for OTA devices."
+input OtaDeviceSortInput {
+  "Sorts by the first connection date and time."
+  activatedAt: SortEnumType
+  "Sorts by the registration date and time."
+  createdAt: SortEnumType
+  "Sorts by the device-side identifier."
+  deviceId: SortEnumType
+  "Sorts by the last seen date and time."
+  lastSeenAt: SortEnumType
+  "Sorts by the device name."
+  name: SortEnumType
+}
+
+"Input for adding devices to an OTA fleet."
+input OtaFleetAddDevicesInput {
+  "The identifiers of the devices to add, at least one."
+  deviceIds: [ID!]!
+  "The identifier of the fleet."
+  fleetId: ID!
+}
+
+"Input for creating a new OTA fleet."
+input OtaFleetCreateInput {
+  "The name of the fleet."
+  name: String!
+}
+
+"Input for deleting an OTA fleet."
+input OtaFleetDeleteInput {
+  "The identifier of the fleet to delete."
+  id: ID!
+}
+
+"Filter criteria for listing OTA fleets."
+input OtaFleetListInput {
+  "Returns fleets whose name contains the given text."
+  nameContains: String
+}
+
+"Input for removing devices from an OTA fleet."
+input OtaFleetRemoveDevicesInput {
+  "The identifiers of the devices to remove, at least one."
+  deviceIds: [ID!]!
+  "The identifier of the fleet."
+  fleetId: ID!
+}
+
+"Input for updating an OTA fleet."
+input OtaFleetUpdateInput {
+  "The identifier of the fleet to update."
+  id: ID!
+  "The new name of the fleet."
+  name: String!
+}
+
+"Input for registering a new OTA package."
+input OtaPackageCreateInput {
+  "The optional description of the package version."
+  description: String
+  "The Nexar file service identifier of the uploaded package binary."
+  fileId: String!
+  "The hardware identifiers of the ECUs compatible with the package. Exactly one is currently supported."
+  hardwareIds: [String!]!
+  "The name of the package, up to 127 ASCII letters, digits, underscores, periods, or hyphens."
+  name: String!
+  "The version of the package, up to 64 characters: letters and digits, separated by periods (.) or underscores (_)."
+  version: String!
+}
+
+"Input for deleting an OTA package."
+input OtaPackageDeleteInput {
+  "The identifier of the package to delete."
+  id: ID!
+}
+
+"Filter criteria for listing OTA packages."
+input OtaPackageListInput {
+  "Returns packages compatible with any of the given hardware identifiers."
+  hardwareIds: [String!]
+  "Returns the versions of the package with exactly the given name."
+  name: String
+  "Returns packages whose name contains the given text."
+  nameContains: String
+}
+
+"Sort order for OTA packages."
+input OtaPackageSortInput {
+  "Sorts by the registration date and time."
+  createdAt: SortEnumType
+  "Sorts by the package name."
+  name: SortEnumType
 }
 
 input PlatformKeyValueStoreAddInput {
@@ -17263,14 +18241,60 @@ input RequirementFilterInput {
   requirementIds: [String!]
 }
 
-"**Experimental** Represents input value for motor studio project easymode config creation."
-input RsaMotorStudioCreateEasyModeConfigInput @experimental {
+"**Experimental**"
+input RsaMotorStudioChartInput @experimental {
+  "**Experimental**"
+  chartId: String
+  "**Experimental**"
+  isAutoScale: Boolean!
+  "**Experimental**"
+  maxValue: Float
+  "**Experimental**"
+  minValue: Float
+  "**Experimental**"
+  variableNames: [String!]!
+}
+
+"**Experimental**"
+input RsaMotorStudioControlVariableInput @experimental {
+  "**Experimental**"
+  defaultValue: Float
+  "**Experimental**"
+  description: String
+  "**Experimental**"
+  displayName: String!
+  "**Experimental**"
+  isReadOnly: Boolean!
+  "**Experimental**"
+  max: Float!
+  "**Experimental**"
+  min: Float!
+  "**Experimental**"
+  snap: Boolean!
+  "**Experimental**"
+  step: Float
+  "**Experimental**"
+  unit: String
+  "**Experimental**"
+  variableId: String
+  "**Experimental**"
+  variableName: String!
+}
+
+"**Experimental** Represents input value for motor studio project monitor and control config creation."
+input RsaMotorStudioCreateMonitorAndControlConfigInput @experimental {
+  "**Experimental**"
+  charts: [RsaMotorStudioChartInput!]!
+  "**Experimental**"
+  gauges: [RsaMotorStudioGaugeInput!]!
   "**Experimental**"
   path: String!
   "**Experimental**"
   projectId: ID!
   "**Experimental**"
-  sliders: [RsaMotorStudioCreateSliderInput!]!
+  tuningParameterKeys: [String!]!
+  "**Experimental**"
+  variables: [RsaMotorStudioControlVariableInput!]!
 }
 
 "**Experimental** Represents input value for motor studio project creation."
@@ -17290,6 +18314,8 @@ input RsaMotorStudioCreateScopeCaptureInput @experimental {
   "**Experimental**"
   capturedData: String!
   "**Experimental**"
+  name: String
+  "**Experimental**"
   projectId: ID!
   "**Experimental**"
   scopeConfigId: String!
@@ -17298,13 +18324,7 @@ input RsaMotorStudioCreateScopeCaptureInput @experimental {
 "**Experimental**"
 input RsaMotorStudioCreateScopeChannelInput @experimental {
   "**Experimental**"
-  color: String!
-  "**Experimental**"
   index: Int!
-  "**Experimental**"
-  offset: Float
-  "**Experimental**"
-  scale: Float
   "**Experimental**"
   variableName: String
 }
@@ -17342,25 +18362,7 @@ input RsaMotorStudioCreateScopeConfigInput @experimental {
 "**Experimental**"
 input RsaMotorStudioCreateScopeViewInput @experimental {
   "**Experimental**"
-  channelIndexes: [Int!]!
-}
-
-"**Experimental**"
-input RsaMotorStudioCreateSliderInput @experimental {
-  "**Experimental**"
-  defaultValue: String
-  "**Experimental**"
-  description: String
-  "**Experimental**"
-  displayName: String!
-  "**Experimental**"
-  max: Float!
-  "**Experimental**"
-  min: Float!
-  "**Experimental**"
-  unit: String
-  "**Experimental**"
-  variableName: String!
+  channels: [RsaMotorStudioScopeViewChannelInput!]!
 }
 
 "**Experimental**"
@@ -17410,7 +18412,7 @@ input RsaMotorStudioCreateVariableSetRevisionInput @experimental {
 }
 
 "**Experimental**"
-input RsaMotorStudioDeleteEasyModeConfigInput @experimental {
+input RsaMotorStudioDeleteMonitorAndControlConfigInput @experimental {
   "**Experimental**"
   configId: String!
   "**Experimental**"
@@ -17454,6 +18456,20 @@ input RsaMotorStudioDeleteVariableSetInput @experimental {
 }
 
 "**Experimental**"
+input RsaMotorStudioGaugeInput @experimental {
+  "**Experimental**"
+  gaugeId: String
+  "**Experimental**"
+  isAutoScale: Boolean!
+  "**Experimental**"
+  limit: Float
+  "**Experimental**"
+  unit: String
+  "**Experimental**"
+  variableName: String!
+}
+
+"**Experimental**"
 input RsaMotorStudioLinkTuningToProjectInput @experimental {
   "**Experimental**"
   projectId: ID!
@@ -17474,15 +18490,21 @@ input RsaMotorStudioScopeChannelInput @experimental {
   "**Experimental**"
   channelId: String
   "**Experimental**"
-  color: String!
-  "**Experimental**"
   index: Int!
+  "**Experimental**"
+  variableName: String
+}
+
+"**Experimental**"
+input RsaMotorStudioScopeViewChannelInput @experimental {
+  "**Experimental**"
+  channelIndex: Int!
+  "**Experimental**"
+  color: String!
   "**Experimental**"
   offset: Float
   "**Experimental**"
   scale: Float
-  "**Experimental**"
-  variableName: String
 }
 
 "**Experimental**"
@@ -17520,15 +18542,21 @@ input RsaMotorStudioUnlinkTuningFromProjectInput @experimental {
 }
 
 "**Experimental**"
-input RsaMotorStudioUpdateEasyModeConfigInput @experimental {
+input RsaMotorStudioUpdateMonitorAndControlConfigInput @experimental {
+  "**Experimental**"
+  charts: [RsaMotorStudioChartInput!]!
   "**Experimental**"
   configId: String!
   "**Experimental**"
+  gauges: [RsaMotorStudioGaugeInput!]!
+  "**Experimental**"
   path: String
-  "**Experimental** ID of the project to which the easymode config will be added."
+  "**Experimental** ID of the project that owns the monitor and control config."
   projectId: ID!
   "**Experimental**"
-  sliders: [RsaMotorStudioUpdateSliderInput!]!
+  tuningParameterKeys: [String!]!
+  "**Experimental**"
+  variables: [RsaMotorStudioControlVariableInput!]!
 }
 
 "**Experimental** Represents input value for motor studio project creation."
@@ -17578,29 +18606,9 @@ input RsaMotorStudioUpdateScopeConfigInput @experimental {
 "**Experimental**"
 input RsaMotorStudioUpdateScopeViewInput @experimental {
   "**Experimental**"
-  channelIndexes: [Int!]!
+  channels: [RsaMotorStudioScopeViewChannelInput!]!
   "**Experimental**"
   viewId: String
-}
-
-"**Experimental**"
-input RsaMotorStudioUpdateSliderInput @experimental {
-  "**Experimental**"
-  defaultValue: String
-  "**Experimental**"
-  description: String
-  "**Experimental**"
-  displayName: String!
-  "**Experimental**"
-  max: Float!
-  "**Experimental**"
-  min: Float!
-  "**Experimental**"
-  sliderId: String
-  "**Experimental**"
-  unit: String
-  "**Experimental**"
-  variableName: String!
 }
 
 "**Experimental**"
@@ -18092,13 +19100,6 @@ input SupEvalKitCreateEvalKitInput {
   title: String!
 }
 
-input SupEvalKitCreateSoftwareProjectCompatibleEvalKitInput {
-  "The evaluation kit identifier."
-  evalKitId: ID!
-  "The project sources associated with the evaluation kit source."
-  projectSources: [SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput!]!
-}
-
 "Input for deleting devices from an evaluation kit."
 input SupEvalKitDeleteDevicesInput {
   "The list of devices to remove."
@@ -18190,11 +19191,6 @@ input SupEvalKitPatchParametersInput {
   removeParameters: [SupEvalKitParameterInfoInput!]
 }
 
-input SupEvalKitRemoveSoftwareProjectCompatibleEvalKitInput {
-  "The compatible evaluation kit identifier."
-  compatibleEvalKitId: String!
-}
-
 "Represents the filter for searching evaluation kits."
 input SupEvalKitSearchFilterInput {
   "Searches by description."
@@ -18231,39 +19227,6 @@ input SupEvalKitSetParametersInput {
   evaluationKitId: ID!
   "The complete new set of parameters. Deletes all existing parameters and values, then inserts these."
   parameters: [SupEvalKitParameterInput!]
-}
-
-"Input for software project update."
-input SupEvalKitSoftwareProjectCompatibleEvalKitInput {
-  "Add a new software project evaluation kit project sources."
-  addCompatibleEvalKits: [SupEvalKitCreateSoftwareProjectCompatibleEvalKitInput!]
-  "The software project identifier."
-  id: ID!
-  "Remove current existing evaluation kit project sources."
-  removeCompatibleEvalKits: [SupEvalKitRemoveSoftwareProjectCompatibleEvalKitInput!]
-  "Update current existing evaluation kit project sources."
-  updateCompatibleEvalKits: [SupEvalKitUpdateSoftwareProjectCompatibleEvalKitInput!]
-}
-
-input SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput {
-  "The artifact version associated with the evaluation kit source."
-  artifactVersion: String
-  "The URL of the config XML associated with the evaluation kit source."
-  configXmlUrl: String!
-  "The device family of the project source."
-  family: SupSoftwareProjectEvalKitProjectSourceDeviceFamily
-  "The driver framework of the project source."
-  framework: SupSoftwareProjectEvalKitProjectSourceFramework
-  "The upload file of the source associated with the evaluation kit source."
-  sourceFile: SupEvalKitFileInput
-  "The URL of the source associated with the evaluation kit source."
-  sourceUrl: String
-  "The toolchain identifier. A toolchain may be selected without a version."
-  toolchainId: String
-  "The supported version string from the toolchain catalog. Must belong to the selected toolchain."
-  toolchainVersion: String
-  "The project source type."
-  type: SupSoftwareProjectEvalKitProjectSourceType!
 }
 
 "Represents the filter for searching project source toolchains."
@@ -18346,15 +19309,6 @@ input SupEvalKitUpdateEvalKitStatusInput {
   status: SupEvalKitStatus!
 }
 
-input SupEvalKitUpdateSoftwareProjectCompatibleEvalKitInput {
-  "The compatible evaluation kit identifier."
-  compatibleEvalKitId: String!
-  "The evaluation kit identifier."
-  evalKitId: ID!
-  "Replace the current software project evaluation kit project sources with these ones."
-  newProjectSources: [SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput!]
-}
-
 "A project source to insert or update."
 input SupEvalKitUpsertCompatibleEvalKitProjectSourceInput {
   "The artifact version, e.g. fsp_6.4.0. It is not used to find an existing project source: a different version updates it."
@@ -18379,8 +19333,12 @@ input SupEvalKitUpsertCompatibleEvalKitProjectSourceInput {
 input SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput {
   "The unique identifier of the evaluation kit."
   evalKitId: ID!
-  "The project sources to insert or update. Results are returned in the same order."
+  "When false (default) and an artifact generation task is already pending or running for a project source, no new task is created for it and that task is returned with deduplicated=true. When true, a new task is created for every project source and runs alongside the existing one."
+  force: Boolean! = false
+  "The project source to insert or update. Exactly one project source is required."
   projectSources: [SupEvalKitUpsertCompatibleEvalKitProjectSourceInput!]!
+  "Replace the existing project sources if enabled, default to false. When true, the uploaded project source is always added as a new project source, whatever its type, device family or toolchain, and a new artifact generation task is created. Every current project source of the software project and evaluation kit is removed once that task finishes. Force has no effect when this is true."
+  replaceExisting: Boolean! = false
   "The unique identifier of the software project."
   softwareProjectId: ID!
 }
@@ -19717,6 +20675,11 @@ enum DesPartPartChoiceUpdateMode {
   UPDATE
 }
 
+enum DesPartWorkspaceLibraryFilter {
+  IN_LIBRARY
+  NOT_IN_LIBRARY
+}
+
 "Scope for permission checks (user, group, organisation, etc.)."
 enum DesPermissionScope {
   ANYONE
@@ -19775,8 +20738,11 @@ enum DesProjectRepositoryType {
 
 "Type of project."
 enum DesProjectType {
+  EAGLE_PROJECT
   HARNESS_DESIGN
+  KICAD_PROJECT
   NONE
+  ORCAD_PROJECT
   PCB_PROJECT
   SYSTEM_DESIGN
 }
@@ -19987,6 +20953,60 @@ enum KgRelationSemantic @experimental {
   PART_OF
   "**Experimental**"
   UNKNOWN @deprecated(reason: "Primarily here for backward compatibility with Vault. Don't use in the new code.")
+}
+
+"**Experimental** The status of an OTA deployment on one target device. Whether a completed deployment succeeded is reported by the deployment result."
+enum OtaDeploymentStatus @experimental {
+  "**Experimental** The deployment was cancelled before it was received by the device."
+  CANCELLED
+  "**Experimental** The deployment finished. A deployment where only some ECUs succeeded is also completed and reported as unsuccessful."
+  COMPLETED
+  "**Experimental** The device has received the update instructions and is installing."
+  IN_PROGRESS
+  "**Experimental** The deployment is created and not yet received by the device."
+  PENDING
+  "**Experimental** The deployment is scheduled to start at a future date and time."
+  SCHEDULED
+}
+
+"**Experimental** The OTA update status of a device."
+enum OtaDeviceStatus @experimental {
+  "**Experimental** The last update reported an error."
+  ERROR
+  "**Experimental** The device has not connected to the platform yet."
+  NOT_SEEN
+  "**Experimental** The installed software differs from the assigned software."
+  OUTDATED
+  "**Experimental** The installed software matches the assigned software."
+  UP_TO_DATE
+  "**Experimental** An update is assigned and waits to be delivered."
+  UPDATE_PENDING
+  "**Experimental** An update is scheduled for a future date and time."
+  UPDATE_SCHEDULED
+}
+
+"**Experimental** The field to sort OTA fleets by. Fleets are always sorted in ascending order."
+enum OtaFleetSortField @experimental {
+  "**Experimental** Sorts by the creation date and time."
+  CREATED_AT
+  "**Experimental** Sorts by the fleet name."
+  NAME
+}
+
+"**Experimental** The method used to aggregate the values a device reported within one time bucket."
+enum OtaMetricAggregationMethod @experimental {
+  "**Experimental** The average of the values reported in the bucket."
+  AVERAGE
+  "**Experimental** The number of values reported in the bucket."
+  COUNT
+  "**Experimental** The last value reported in the bucket."
+  LAST
+  "**Experimental** The highest value reported in the bucket."
+  MAX
+  "**Experimental** The lowest value reported in the bucket."
+  MIN
+  "**Experimental** The values are not aggregated; each data point is a reported value."
+  RAW
 }
 
 "**Experimental**"

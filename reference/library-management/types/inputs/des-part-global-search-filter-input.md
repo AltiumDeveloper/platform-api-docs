@@ -24,6 +24,7 @@ input DesPartGlobalSearchFilterInput {
   inStockOnly: Boolean
   keyword: String
   manufacturerName: [String!]
+  workspaceLibrary: DesPartWorkspaceLibraryFilter
 }
 ```
 
@@ -56,3 +57,7 @@ The keyword to search for.
 #### `manufacturerName` · [`[String!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) list scalar
 
 A collection of manufacturer names to search by.
+
+#### `workspaceLibrary` · [`DesPartWorkspaceLibraryFilter`](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/enums/des-part-workspace-library-filter.md) enum
+
+Restricts results to the parts in the current workspace's Octopart library (`IN_LIBRARY`) or to the parts outside it (`NOT_IN_LIBRARY`).

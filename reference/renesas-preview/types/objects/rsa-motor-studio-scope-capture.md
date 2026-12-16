@@ -31,6 +31,7 @@ type RsaMotorStudioScopeCapture {
   captureId: String!
   createdBy: DesWorkspaceUser!
   createdById: ID!
+  name: String
   projectId: ID!
   scopeConfigId: String!
 }
@@ -49,6 +50,8 @@ type RsaMotorStudioScopeCapture {
 #### `createdBy` · [`DesWorkspaceUser!`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-workspace-user.md) non-null object Platform
 
 #### `createdById` · [`ID!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) non-null scalar
+
+#### `name` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
 #### `projectId` · [`ID!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) non-null scalar
 

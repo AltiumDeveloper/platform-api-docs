@@ -1,0 +1,59 @@
+# Software — Altium 365 API
+> Embedded software projects, device configurations and their revisions, AI models and simulations.
+
+Concepts: [software](https://altiumdeveloper.github.io/cdm/subsets/software/). Schema slice: [schema.graphql](https://altiumdeveloper.github.io/platform-api-docs/reference/software/schema.graphql) (~4037 tokens). Overview: [overview](https://altiumdeveloper.github.io/platform-api-docs/reference/software/overview.md).
+
+## Entities
+- [SftDevCfgDeviceConfiguration](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-dev-cfg-device-configuration.md): Device Configuration — The configuration of a device (e.g. an MCU placed as a hardware component in an ESD document), covering its ports, package information, peripherals and pin assignments. GRID `grid:workspace:{workspace-id}:software:device-configuration/{id}`. Via: sftDevCfgDeviceConfigurationById, sftDevCfgDeviceConfigurationsByIds, sftDevCfgDeviceConfigurations, SftDevCfgDeviceConfigurationRevision.deviceConfiguration, SftSoftwareProject.deviceConfiguration
+- [SftDevCfgDeviceConfigurationRevision](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-dev-cfg-device-configuration-revision.md): Device Configuration Revision. GRID `grid:workspace:{workspace-id}:software:device-configuration-revision/{id}`. Via: sftDevCfgDeviceConfigurationRevisionById, sftDevCfgDeviceConfigurationRevisionsByIds, sftDevCfgDeviceConfigurationRevisionsByDeviceConfigurationId, SftDevCfgDeviceConfiguration.latestRevision, SftDevCfgDeviceConfiguration.revisions
+- [SftSoftwareProject](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-software-project.md): Software Project — The software part of a Renesas 365 solution, developed in the built-in Web IDE (based on the Theia framework) or in e² studio; it can also be created with an external repository type. GRID `grid:workspace:{workspace-id}:software:software-project/{id}`. Via: sftSoftwareProjectById, sftSoftwareProjectsByIds, sftSoftwareProjects, SftDevCfgDeviceConfiguration.softwareProject, SolSolution.softwareProjects
+
+## Entry points
+- [sftAIModelById](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-aimodel-by-id.md): Gets AI model by identifier.
+- [sftAIModelsByIds](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-aimodels-by-ids.md): Gets AI models by identifiers.
+- [sftDevCfgDeviceConfigurationById](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-dev-cfg-device-configuration-by-id.md): Gets device configuration by ID.
+- [sftDevCfgDeviceConfigurationRevisionById](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-dev-cfg-device-configuration-revision-by-id.md): Gets device configuration revision by ID.
+- [sftDevCfgDeviceConfigurationRevisionsByIds](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-dev-cfg-device-configuration-revisions-by-ids.md): Gets device configuration revisions by IDs.
+- [sftDevCfgDeviceConfigurationsByIds](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-dev-cfg-device-configurations-by-ids.md): Gets device configurations by IDs.
+- [sftSimSimulationById](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-sim-simulation-by-id.md): Gets simulation by identifier.
+- [sftSimSimulationsByIds](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-sim-simulations-by-ids.md): Gets simulations by identifiers.
+- [sftSoftwareProjectById](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-software-project-by-id.md): Gets software project by ID.
+- [sftSoftwareProjectsByIds](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-software-projects-by-ids.md): Gets software projects by IDs.
+- [sftDevCfgDeviceConfigurationRevisionsByDeviceConfigurationId](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-dev-cfg-device-configuration-revisions-by-device-configuration-id.md) (list): Gets revisions of given device configuration.
+- [sftDevCfgDeviceConfigurations](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-dev-cfg-device-configurations.md) (list): Gets all available device configurations.
+- [sftSoftwareProjects](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-software-projects.md) (list): Gets all available software projects.
+
+## Queries
+- [sftAIModels](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-aimodels.md): Gets all available AI models.
+- [sftSimSimulations](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/queries/sft-sim-simulations.md): Gets all available simulations.
+
+## Mutations
+- [sftAIModelCreate](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-aimodel-create.md): Creates new AI model.
+- [sftAIModelCreateCustomProperties](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-aimodel-create-custom-properties.md): Creates the AI model custom properties.
+- [sftAIModelDelete](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-aimodel-delete.md): Deletes the AI Model.
+- [sftAIModelDeleteCustomProperties](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-aimodel-delete-custom-properties.md): Delete the AI model custom properties.
+- [sftAIModelUpdate](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-aimodel-update.md): Updates the AI model.
+- [sftAIModelUpdateCustomProperties](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-aimodel-update-custom-properties.md): Updates the AI model custom properties.
+- [sftDevCfgCreateDeviceConfiguration](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-dev-cfg-create-device-configuration.md): Creates new device configuration.
+- [sftDevCfgDeleteDeviceConfiguration](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-dev-cfg-delete-device-configuration.md): Deletes device configuration by ID.
+- [sftDevCfgLinkDeviceConfigurationRevisionToHardwareProject](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-dev-cfg-link-device-configuration-revision-to-hardware-project.md): Creates a link between device configuration revision and hardware project.
+- [sftDevCfgLinkDeviceConfigurationToSoftwareProject](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-dev-cfg-link-device-configuration-to-software-project.md): Creates a link between device configuration and software project.
+- [sftDevCfgUnlinkDeviceConfigurationFromSoftwareProject](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-dev-cfg-unlink-device-configuration-from-software-project.md): Removes a link between device configuration and software project.
+- [sftDevCfgUnlinkDeviceConfigurationRevisionFromHardwareProject](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-dev-cfg-unlink-device-configuration-revision-from-hardware-project.md): Removes an existing link between device configuration revision and hardware project.
+- [sftSimSimulationCreate](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-sim-simulation-create.md): Creates new simulation.
+- [sftSimSimulationCreateCustomProperties](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-sim-simulation-create-custom-properties.md): Creates the simulation custom properties.
+- [sftSimSimulationDelete](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-sim-simulation-delete.md): Deletes simulation by identifier.
+- [sftSimSimulationDeleteCustomProperties](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-sim-simulation-delete-custom-properties.md): Delete the simulation custom properties.
+- [sftSimSimulationUpdate](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-sim-simulation-update.md): Updates the simulation.
+- [sftSimSimulationUpdateCustomProperties](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-sim-simulation-update-custom-properties.md): Updates the simulation custom properties.
+- [sftSoftwareCreateProject](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-software-create-project.md): Creates new Sofware Project.
+- [sftSoftwareCreateProjectCustomProperties](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-software-create-project-custom-properties.md): Creates the Software Project custom properties.
+- [sftSoftwareDeleteProject](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-software-delete-project.md): Deletes Software Project by ID.
+- [sftSoftwareDeleteProjectCustomProperties](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-software-delete-project-custom-properties.md): Delete the Software Project custom properties.
+- [sftSoftwareUpdateProject](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-software-update-project.md): Updates the Software Project.
+- [sftSoftwareUpdateProjectConfiguration](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-software-update-project-configuration.md): Updates the Software Project configuration.
+- [sftSoftwareUpdateProjectCustomProperties](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-software-update-project-custom-properties.md): Updates the Software Project custom properties.
+- [sftSoftwareUpdateProjectFirmware](https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-software-update-project-firmware.md): Updates the Software Project firmware.
+
+## Optional
+- [All types in Software](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types.txt): one line per type (~2754 tokens)

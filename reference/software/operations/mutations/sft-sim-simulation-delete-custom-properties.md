@@ -1,0 +1,26 @@
+---
+title: "sftSimSimulationDeleteCustomProperties"
+url: "https://altiumdeveloper.github.io/platform-api-docs/reference/software/operations/mutations/sft-sim-simulation-delete-custom-properties"
+bounded_context: "Software"
+kind: "mutations"
+experimental: false
+deprecated: false
+---
+
+# sftSimSimulationDeleteCustomProperties
+
+Delete the simulation custom properties.
+
+### Type
+
+#### [`SftSimSimulationDeletePropertiesPayload`](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-sim-simulation-delete-properties-payload.md) object
+
+```graphql
+sftSimSimulationDeleteCustomProperties(
+  input: SftSimSimulationDeletePropertiesInput!
+): SftSimSimulationDeletePropertiesPayload!
+```
+
+### Arguments
+
+#### `input` · [`SftSimSimulationDeletePropertiesInput!`](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/inputs/sft-sim-simulation-delete-properties-input.md) non-null input

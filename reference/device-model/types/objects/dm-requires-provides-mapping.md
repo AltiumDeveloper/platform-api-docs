@@ -1,0 +1,39 @@
+---
+title: "DmRequiresProvidesMapping"
+url: "https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-requires-provides-mapping"
+bounded_context: "Device Model"
+kind: "objects"
+experimental: true
+deprecated: false
+---
+
+# DmRequiresProvidesMapping
+
+**EXPERIMENTAL**
+
+### Experimental
+
+> **Caution:** Not production-ready. It may change or be removed without notice. See [Lifecycle](https://altiumdeveloper.github.io/platform-api-docs/guides/lifecycle.md).
+
+Mapping of a single required interface to the interface that provides it.
+
+### Member Of
+
+[`DmRequiresProvidesResolution`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-requires-provides-resolution.md) object
+
+```graphql
+type DmRequiresProvidesMapping {
+  provides: DmFspProvides
+  requires: DmFspRequires!
+}
+```
+
+### Fields
+
+#### `provides` · [`DmFspProvides`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-fsp-provides.md) object
+
+The provided interface that satisfies the requirement, if resolved.
+
+#### `requires` · [`DmFspRequires!`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-fsp-requires.md) non-null object
+
+The specific requirement entry.

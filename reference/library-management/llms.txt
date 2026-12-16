@@ -1,7 +1,7 @@
 # Library Management — Altium 365 API
 > Managed components, component templates, parts, symbols, footprints, datasheets, reuse blocks and library search.
 
-Concepts: [library](https://altiumdeveloper.github.io/cdm/subsets/library/). Schema slice: [schema.graphql](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/schema.graphql) (~26277 tokens). Overview: [overview](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/overview.md).
+Concepts: [library](https://altiumdeveloper.github.io/cdm/subsets/library/). Schema slice: [schema.graphql](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/schema.graphql) (~27657 tokens). Overview: [overview](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/overview.md).
 
 ## Entities
 - [DesComponent](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types/objects/des-component.md): Component Revision — Revision of a Component. GRID `grid:workspace:{workspace-id}:library:component-revision/{id}`. Via: desComponentById, desSearchComponentsByIpns, DesLibrary.components, DesSymbolUsedBy.components, DesBomItem.component, …
@@ -37,7 +37,9 @@ Concepts: [library](https://altiumdeveloper.github.io/cdm/subsets/library/). Sch
 ## Queries
 - [desLibrary](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/operations/queries/des-library.md): Gets the library by workspace URL.
 - [desPartAttributesByProvider](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/operations/queries/des-part-attributes-by-provider.md): Gets part attributes by provider.
+- [desPartBomOrProjectUsages](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/operations/queries/des-part-bom-or-project-usages.md): Gets the usages of a part in BOMs, consolidated BOMs, their releases, projects and assembly variants, page by page, in the order of `DesPart.usedBy`.
 - [desPartCategoriesByProvider](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/operations/queries/des-part-categories-by-provider.md): Gets part categories by provider.
+- [desPartComponentUsages](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/operations/queries/des-part-component-usages.md): Gets the usages of a part in component revisions, page by page, in the order of `DesPart.usedBy`.
 - [desPartGlobalSearch](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/operations/queries/des-part-global-search.md): Searches part by attributes globally.
 - [desPartManufacturersByProvider](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/operations/queries/des-part-manufacturers-by-provider.md): Gets manufacturers list by provider.
 - [desPartSearchByManufacturerPartIds](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/operations/queries/des-part-search-by-manufacturer-part-ids.md): Searches parts by their manufacturer name and part number.
@@ -90,4 +92,4 @@ Concepts: [library](https://altiumdeveloper.github.io/cdm/subsets/library/). Sch
 - [desUpgradeComponentsToLatestSymbol](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/operations/mutations/des-upgrade-components-to-latest-symbol.md): Upgrades components to use the latest symbol revision.
 
 ## Optional
-- [All types in Library Management](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types.txt): one line per type (~10808 tokens)
+- [All types in Library Management](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types.txt): one line per type (~11185 tokens)

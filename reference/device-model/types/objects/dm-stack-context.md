@@ -1,0 +1,39 @@
+---
+title: "DmStackContext"
+url: "https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-stack-context"
+bounded_context: "Device Model"
+kind: "objects"
+experimental: true
+deprecated: false
+---
+
+# DmStackContext
+
+**EXPERIMENTAL**
+
+### Experimental
+
+> **Caution:** Not production-ready. It may change or be removed without notice. See [Lifecycle](https://altiumdeveloper.github.io/platform-api-docs/guides/lifecycle.md).
+
+An FSP configuration context grouping stack elements for a context ID.
+
+### Member Of
+
+[`DmStackModel`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-stack-model.md) object
+
+```graphql
+type DmStackContext {
+  contextId: String!
+  stackElements: [DmStackElement!]!
+}
+```
+
+### Fields
+
+#### `contextId` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
+
+Identifier of the context.
+
+#### `stackElements` · [`[DmStackElement!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types/objects/dm-stack-element.md) non-null object
+
+Stack elements within this context.

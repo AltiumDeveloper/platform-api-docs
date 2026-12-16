@@ -22,7 +22,7 @@ deprecated: false
 
 ### Member Of
 
-[`RsaMotorStudioProject`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/rsa-motor-studio-project.md) object · [`SftSoftwareProject`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/sft-software-project.md) object · [`SolCreateSolutionPayload`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/sol-create-solution-payload.md) object · [`SolSolutionsByPagePayload`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/sol-solutions-by-page-payload.md) object · [`SolUpdateSolutionPayload`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/sol-update-solution-payload.md) object
+[`RsaMotorStudioProject`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/rsa-motor-studio-project.md) object · [`SftSoftwareProject`](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-software-project.md) object · [`SolCreateSolutionPayload`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/sol-create-solution-payload.md) object · [`SolSolutionsByPagePayload`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/sol-solutions-by-page-payload.md) object · [`SolUpdateSolutionPayload`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/sol-update-solution-payload.md) object
 
 ```graphql
 type SolSolution {
@@ -59,7 +59,7 @@ type SolSolution {
 
 ### Fields
 
-#### `aiModels` · [`[SftAIModel!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/sft-aimodel.md) non-null object Renesas (preview)
+#### `aiModels` · [`[SftAIModel!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-aimodel.md) non-null object Software
 
 AI models associated with the solution.
 
@@ -123,11 +123,11 @@ Relative URL for the preview image. Ensure you use the appropriate workspace dom
 
 Workspace users with whom the solution has been shared.
 
-#### `simulations` · [`[SftSimSimulation!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/sft-sim-simulation.md) non-null object Renesas (preview)
+#### `simulations` · [`[SftSimSimulation!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-sim-simulation.md) non-null object Software
 
 Simulations associated with the solution.
 
-#### `softwareProjects` · [`[SftSoftwareProject!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/types/objects/sft-software-project.md) non-null object Renesas (preview)
+#### `softwareProjects` · [`[SftSoftwareProject!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types/objects/sft-software-project.md) non-null object Software
 
 Software projects associated with the solution.
 

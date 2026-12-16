@@ -23,6 +23,7 @@ deprecated: false
 input RsaMotorStudioCreateScopeCaptureInput {
   capturedAt: DateTime!
   capturedData: String!
+  name: String
   projectId: ID!
   scopeConfigId: String!
 }
@@ -33,6 +34,8 @@ input RsaMotorStudioCreateScopeCaptureInput {
 #### `capturedAt` · [`DateTime!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/date-time.md) non-null scalar
 
 #### `capturedData` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
+
+#### `name` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
 #### `projectId` · [`ID!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) non-null scalar
 

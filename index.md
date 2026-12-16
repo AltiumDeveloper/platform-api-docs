@@ -50,7 +50,13 @@ The API is grouped by **bounded context** — a business area with its own entit
 
 [__**Requirements** Requirements projects and data](https://altiumdeveloper.github.io/platform-api-docs/reference/requirements/overview.md)
 
-[__**Renesas (preview)** Renesas-specific device models, software projects and tools](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/overview.md)
+[__**Device Model** Embedded device models: address maps, registers, peripherals, pins and ports](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/overview.md)
+
+[__**Software** Embedded software projects, device configurations, AI models, simulations](https://altiumdeveloper.github.io/platform-api-docs/reference/software/overview.md)
+
+[__**Over-the-Air Updates** Devices, fleets, update packages, deployments, device metrics](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/overview.md)
+
+[__**Renesas (preview)** Renesas-specific motor control tools (Motor Studio)](https://altiumdeveloper.github.io/platform-api-docs/reference/renesas-preview/overview.md)
 
 [__**Common** Shared scalars, paging, filtering and directives](https://altiumdeveloper.github.io/platform-api-docs/reference/common/overview.md)
 
