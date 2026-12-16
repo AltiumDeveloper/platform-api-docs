@@ -192,10 +192,10 @@ contexts:
     title: Renesas (preview)
     description: Renesas-specific device models, software projects and tools. Parked; not yet organised into bounded contexts.
     cdm: [deviceModel, software, ota]
-    query: ['^dm', '^sft', '^rsa']
-    mutation: ['^dm', '^sft', '^rsa']
+    query: ['^dm', '^sft', '^rsa', '^ota']
+    mutation: ['^dm', '^sft', '^rsa', '^ota']
     # Motor Studio types that were published without the 'Rsa' prefix.
-    type: ['^Dm', '^Sft', '^Rsa', '^Motor', '^Tuning', '^TriggerEdge$', '^TriggerMode$', '^ParamSource$']
+    type: ['^Dm', '^Sft', '^Rsa', '^Ota', '^Motor', '^Tuning', '^TriggerEdge$', '^TriggerMode$', '^ParamSource$']
 common:
   title: Common
   description: Shared scalars, paging, errors, filtering and sorting types, and directives used across all bounded contexts.
