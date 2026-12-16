@@ -188,14 +188,34 @@ contexts:
     query: ['^requirements']
     mutation: ['^requirements']
     type: ['^Requirement']
+  - id: device-model
+    title: Device Model
+    description: Embedded device models (digital twins) with their address maps, registers, peripherals, pins and ports.
+    cdm: [deviceModel]
+    query: ['^dm']
+    mutation: ['^dm']
+    type: ['^Dm']
+  - id: software
+    title: Software
+    description: Embedded software projects, device configurations and their revisions, AI models and simulations.
+    cdm: [software]
+    query: ['^sft']
+    mutation: ['^sft']
+    type: ['^Sft']
+  - id: over-the-air-updates
+    title: Over-the-Air Updates
+    description: Devices, fleets, update packages, deployments and their results, and device metrics for over-the-air firmware updates.
+    cdm: [ota]
+    query: ['^ota']
+    mutation: ['^ota']
+    type: ['^Ota']
   - id: renesas-preview
     title: Renesas (preview)
-    description: Renesas-specific device models, software projects and tools. Parked; not yet organised into bounded contexts.
-    cdm: [deviceModel, software, ota]
-    query: ['^dm', '^sft', '^rsa']
-    mutation: ['^dm', '^sft', '^rsa']
+    description: Renesas-specific motor control tools (Motor Studio). Parked; not yet organised into bounded contexts.
+    query: ['^rsa']
+    mutation: ['^rsa']
     # Motor Studio types that were published without the 'Rsa' prefix.
-    type: ['^Dm', '^Sft', '^Rsa', '^Motor', '^Tuning', '^TriggerEdge$', '^TriggerMode$', '^ParamSource$']
+    type: ['^Rsa', '^Motor', '^Tuning', '^TriggerEdge$', '^TriggerMode$', '^ParamSource$']
 common:
   title: Common
   description: Shared scalars, paging, errors, filtering and sorting types, and directives used across all bounded contexts.

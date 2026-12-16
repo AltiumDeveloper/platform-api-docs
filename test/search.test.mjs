@@ -222,6 +222,28 @@ test('deprecated items sink and can be filtered out; group and context filters a
   assert.ok(top(loaded, 'name', { context: 1 }).every((r) => r.record.c === 1));
 });
 
+// Two enum values named IN_PROGRESS: one stable, one experimental whose description has words starting with "in".
+const inProgress = () => loadIndex({
+  version: 1,
+  contexts: [{ id: 'a' }, { id: 'b' }],
+  records: [
+    { i: 0, n: 'IN_PROGRESS', k: 'enumValue', p: 'OtaDeploymentStatus', c: 1, f: FLAG_EXPERIMENTAL, d: 'The device is installing the update instructions.' },
+    { i: 1, n: 'IN_PROGRESS', k: 'enumValue', p: 'DesTaskStatus', c: 0 },
+  ],
+});
+
+test('the leading two-letter word of a name is not a prefix of its own (`in` of IN_PROGRESS)', () => {
+  const loaded = inProgress();
+  const [a, b] = top(loaded, 'IN_PROGRESS');
+  assert.equal(a.score, b.score);
+  assert.equal(a.record.p, 'DesTaskStatus');
+  assert.equal(collapseMembers(top(loaded, 'in_progress'))[0].record.p, 'DesTaskStatus');
+});
+
+test('a two-letter query on its own is still a prefix', () => {
+  assert.ok(top(inProgress(), 'in').some((result) => result.record.p === 'OtaDeploymentStatus'));
+});
+
 test('collapseMembers folds members sharing a name into the best one', () => {
   const { loaded } = fixture();
   const results = collapseMembers(top(loaded, 'name', { group: 'fields' }));
