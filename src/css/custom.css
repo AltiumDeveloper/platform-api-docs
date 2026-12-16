@@ -312,7 +312,8 @@ h5:hover .hash-link {
 .cl-change { color: var(--ifm-color-warning-dark); font-weight: 700; }
 
 /* ---------- Bounded-context icons ----------
- * Colours are the CDM subset colours (`annotations.style` fill in the CDM schema); `common` has none in the CDM.
+ * Colours are the CDM subset colours (`annotations.style` fill in the CDM schema). `common` has none in the CDM, and
+ * `renesas-preview` has its own because the CDM Device Model colour is the same as Collaboration's.
  * Every context in config/context-map.yaml needs a `.bc-<slug>` rule (checked by test/context-icons.test.mjs). */
 .bc-platform {
   --bc-bg: #cccccc;
@@ -358,8 +359,16 @@ h5:hover .hash-link {
   --bc-bg: #f6b26b;
   --bc-img: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%230b0d11%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M4%206l2%202%203-3M4%2014l2%202%203-3M13%207h7M13%2015h7%22/%3E%3C/svg%3E");
 }
-.bc-renesas-preview {
+.bc-software {
   --bc-bg: #3c78d8;
+  --bc-img: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%223%22%20y=%224%22%20width=%2218%22%20height=%2216%22%20rx=%222%22/%3E%3Cpath%20d=%22M7%209l3%203-3%203M13%2015h4%22/%3E%3C/svg%3E");
+}
+.bc-over-the-air-updates {
+  --bc-bg: #d29292;
+  --bc-img: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%230b0d11%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M7%2017a4%204%200%2001-.6-7.95A6%206%200%200118%209.5a3.5%203.5%200%2001-.5%207%22/%3E%3Cpath%20d=%22M12%2012v9M9%2018l3%203%203-3%22/%3E%3C/svg%3E");
+}
+.bc-renesas-preview {
+  --bc-bg: #8e7cc3;
   --bc-img: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M13%203L5%2014h6l-1%207%208-11h-6z%22/%3E%3C/svg%3E");
 }
 .bc-common {

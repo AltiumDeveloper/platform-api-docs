@@ -5,7 +5,7 @@
 # bounded-context namespaces and the sub-area prefixes after them). Ranking ignores them, so "component" finds
 # DesComponent and "script" GloScrScript first. camelCase entries are word sequences; the longest match is dropped.
 prefixes: [
-  des, sup, glo, bom, sol, sys, kg, dm, sft, rsa, platform, design, requirements,
+  des, sup, glo, bom, sol, sys, kg, dm, sft, rsa, ota, platform, design, requirements,
   gloScr, gloCus, gloEvt, desWorkspaceIns, sysEsd, sysSdm,
 ]
 
