@@ -1,0 +1,49 @@
+---
+title: "DesignCombinedErcExecution"
+url: "https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-combined-erc-execution"
+bounded_context: "Design"
+kind: "objects"
+experimental: true
+deprecated: false
+---
+
+# DesignCombinedErcExecution
+
+**EXPERIMENTAL**
+
+### Experimental
+
+> **Caution:** Not production-ready. It may change or be removed without notice. See [Lifecycle](https://altiumdeveloper.github.io/platform-api-docs/guides/lifecycle.md).
+
+Represents the combined custom and default ERC results for a design revision.
+
+### Returned By
+
+[`design.ruleCheckExecution.byDesignIdCombinedErc`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/design/rule-check-execution/by-design-id-combined-erc.md) query · [`design.ruleCheckExecution.byReleaseIdCombinedErc`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/design/rule-check-execution/by-release-id-combined-erc.md) query
+
+```graphql
+type DesignCombinedErcExecution {
+  designId: ID!
+  results: [DesignCombinedErcCheckResult!]!
+  revisionId: String!
+  status: String!
+}
+```
+
+### Fields
+
+#### `designId` · [`ID!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) non-null scalar
+
+The identifier of the design associated with the ERC results.
+
+#### `results` · [`[DesignCombinedErcCheckResult!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-combined-erc-check-result.md) non-null object
+
+The combined ERC check results.
+
+#### `revisionId` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
+
+The revision identifier associated with the ERC results.
+
+#### `status` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
+
+The current execution status of the combined ERC results. Known values: PENDING, RUNNING, COMPLETED, FAILED, SKIPPED. New values may be added; clients must tolerate unknown values.

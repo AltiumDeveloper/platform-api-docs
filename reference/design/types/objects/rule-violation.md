@@ -19,28 +19,26 @@ Represents a violation detected during a rule check execution.
 
 ### Member Of
 
-[`DesignDataCombinedErcCheckResult`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-combined-erc-check-result.md) object · [`RuleCheckAggregateExecution`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-aggregate-execution.md) object · [`RuleCheckExecution`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution.md) object
+[`DesignCombinedErcCheckResult`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-combined-erc-check-result.md) object · [`RuleCheckAggregateExecution`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-aggregate-execution.md) object · [`RuleCheckExecution`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution.md) object
 
 ```graphql
 type RuleViolation {
-  boundingRectangle: RuleViolationRectangle
   documentId: String
   errorReportLevel: String!
   errorText: String!
-  location: RuleViolationLocation
   relatedObjects: [RuleViolationRelatedObject!]!
   ruleCheck: RuleCheckExecutionPart!
+  ruleDescription: String @deprecated
   ruleFailureCode: String
+  ruleName: String! @deprecated
+  ruleNameWithVariant: String! @deprecated
+  ruleType: String! @deprecated
   variantId: String
   variantName: String
 }
 ```
 
 ### Fields
-
-#### `boundingRectangle` · [`RuleViolationRectangle`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-rectangle.md) object
-
-The bounding rectangle of the violation in the design.
 
 #### `documentId` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
@@ -53,10 +51,6 @@ The error level of this violation. Known values: SKIPPED, WARNING, ERROR, FATAL.
 #### `errorText` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 The error text describing the violation.
-
-#### `location` · [`RuleViolationLocation`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-location.md) object
-
-The location of the violation in the design.
 
 #### `relatedObjects` · [`[RuleViolationRelatedObject!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-related-object.md) non-null object
 
@@ -77,3 +71,21 @@ The variant identifier for the violation.
 #### `variantName` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
 The variant name for the violation.
+
+#### Deprecated
+
+#### `ruleDescription` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) **DEPRECATED** scalar
+
+> **Deprecated:** Use ruleCheck.description instead.
+
+#### `ruleName` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) **DEPRECATED** non-null scalar
+
+> **Deprecated:** Use ruleCheck.name instead.
+
+#### `ruleNameWithVariant` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) **DEPRECATED** non-null scalar
+
+> **Deprecated:** Compose the rule name with variant instead.
+
+#### `ruleType` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) **DEPRECATED** non-null scalar
+
+> **Deprecated:** Use ruleCheck.type instead.

@@ -1,0 +1,59 @@
+---
+title: "DesignCombinedErcCheckResult"
+url: "https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-combined-erc-check-result"
+bounded_context: "Design"
+kind: "objects"
+experimental: true
+deprecated: false
+---
+
+# DesignCombinedErcCheckResult
+
+**EXPERIMENTAL**
+
+### Experimental
+
+> **Caution:** Not production-ready. It may change or be removed without notice. See [Lifecycle](https://altiumdeveloper.github.io/platform-api-docs/guides/lifecycle.md).
+
+Represents the result of a single ERC check.
+
+### Member Of
+
+[`DesignCombinedErcExecution`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-combined-erc-execution.md) object
+
+```graphql
+type DesignCombinedErcCheckResult {
+  customRuleCheck: RuleCheckExecutionPart
+  name: String!
+  origin: String!
+  outcome: String
+  ruleCheckType: String!
+  violations: [RuleViolation!]!
+}
+```
+
+### Fields
+
+#### `customRuleCheck` · [`RuleCheckExecutionPart`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution-part.md) object
+
+The custom rule check, when the result originates from a custom check.
+
+#### `name` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
+
+The name of the ERC check.
+
+#### `origin` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
+
+The source of the ERC check result. Known values: CUSTOM, DEFAULT. New values may be added; clients must tolerate unknown values.
+
+#### `outcome` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
+
+The outcome of the ERC check. Known values: PASSED, SKIPPED, WARNING, ERROR, FATAL. New values may be added; clients must tolerate unknown values.
+
+#### `ruleCheckType` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
+
+The type of the ERC check.
+
+#### `violations` · [`[RuleViolation!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation.md) non-null object
+
+The violations reported by the ERC check.

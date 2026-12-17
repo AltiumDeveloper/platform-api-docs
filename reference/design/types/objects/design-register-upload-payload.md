@@ -28,3 +28,5 @@ type DesignRegisterUploadPayload {
 ### Fields
 
 #### `designUploadResult` · [`UploadRegistrationResult`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/upload-registration-result.md) object
+
+The registration result containing the identifier of the uploaded design.

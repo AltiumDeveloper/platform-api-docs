@@ -19,7 +19,7 @@ Represents the aggregated result of one or more rule check executions for a desi
 
 ### Returned By
 
-[`design.ruleCheckExecution.byDesignIdAggregated`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/design/rule-check-execution/by-design-id-aggregated.md) query · [`design.ruleCheckExecution.byReleaseIdAggregated`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/design/rule-check-execution/by-release-id-aggregated.md) query
+[`design.preview.ruleCheckAggregateResultsByDesignId`](https://altiumdeveloper.github.io/platform-api-docs/reference/deprecated/design/operations/queries/design/preview/rule-check-aggregate-results-by-design-id.md) query · [`design.preview.ruleCheckAggregateResultsByReleaseId`](https://altiumdeveloper.github.io/platform-api-docs/reference/deprecated/design/operations/queries/design/preview/rule-check-aggregate-results-by-release-id.md) query · [`design.ruleCheckExecution.byDesignIdAggregated`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/design/rule-check-execution/by-design-id-aggregated.md) query · [`design.ruleCheckExecution.byReleaseIdAggregated`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/operations/queries/design/rule-check-execution/by-release-id-aggregated.md) query
 
 ```graphql
 type RuleCheckAggregateExecution {
@@ -27,6 +27,7 @@ type RuleCheckAggregateExecution {
   executions: [RuleCheckExecution!]!
   parts: [RuleCheckExecutionPart!]!
   revisionId: String!
+  ruleChecks: [RuleCheckExecutionPart!] @deprecated
   status: String!
   violations: [RuleViolation!]!
 }
@@ -57,3 +58,9 @@ The current aggregated status of the rule check executions. Known values: PENDIN
 #### `violations` · [`[RuleViolation!]!`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation.md) non-null object
 
 The aggregated list of violations found across all executions.
+
+#### Deprecated
+
+#### `ruleChecks` · [`[RuleCheckExecutionPart!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution-part.md) **DEPRECATED** list object
+
+> **Deprecated:** Use `parts` instead.

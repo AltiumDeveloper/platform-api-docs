@@ -1,4 +1,4 @@
-# Altium 365 API — Design schema slice (~32319 tokens)
+# Altium 365 API — Design schema slice (~30329 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -1740,8 +1740,16 @@ type DesWorkInProgress {
   variants(where: DesWipVariantFilterInput): [DesWipVariant!]!
 }
 
+"**Experimental** A value inferred from schematic data, together with the confidence in that inference."
+type DesignBooleanHeuristic @experimental {
+  "**Experimental** Confidence in the inferred value, or UNKNOWN when unavailable. Known values: UNKNOWN, LOW, MEDIUM, HIGH. New values may be added; clients must tolerate unknown values."
+  confidence: String!
+  "**Experimental** The inferred value, or null when it could not be determined."
+  value: Boolean
+}
+
 "**Experimental** Represents the result of a single ERC check."
-type DesignDataCombinedErcCheckResult @experimental {
+type DesignCombinedErcCheckResult @experimental {
   "**Experimental** The custom rule check, when the result originates from a custom check."
   customRuleCheck: RuleCheckExecutionPart
   "**Experimental** The name of the ERC check."
@@ -1757,73 +1765,73 @@ type DesignDataCombinedErcCheckResult @experimental {
 }
 
 "**Experimental** Represents the combined custom and default ERC results for a design revision."
-type DesignDataCombinedErcExecution @experimental {
+type DesignCombinedErcExecution @experimental {
   "**Experimental** The identifier of the design associated with the ERC results."
   designId: ID!
   "**Experimental** The combined ERC check results."
-  results: [DesignDataCombinedErcCheckResult!]!
+  results: [DesignCombinedErcCheckResult!]!
   "**Experimental** The revision identifier associated with the ERC results."
   revisionId: String!
   "**Experimental** The current execution status of the combined ERC results. Known values: PENDING, RUNNING, COMPLETED, FAILED, SKIPPED. New values may be added; clients must tolerate unknown values."
   status: String!
 }
 
+"**Experimental** Represents a component in the design."
+type DesignComponent @experimental {
+  "**Experimental** The component classification resolved by the semantic model at generation time."
+  category: DesignStringHeuristic!
+  "**Experimental** The comment associated with the component."
+  comment: String
+  "**Experimental** The description of the component."
+  description: String
+  "**Experimental** The designator of the component."
+  designator: String
+  "**Experimental** The unique identifier of the component within the design."
+  designComponentId: String!
+  "**Experimental** The schematic document that contains this component."
+  document: DesignSchematicDocument!
+  "**Experimental** The footprint of the component."
+  footprint: String
+  "**Experimental** The broader group derived from the component category, such as Audio for Microphone."
+  group: DesignStringHeuristic!
+  "**Experimental** The hierarchy path of the component."
+  hierarchyPath: String
+  "**Experimental** Whether the component is inferred to be passive, with the same confidence as its category."
+  isPassive: DesignBooleanHeuristic!
+  "**Experimental** The identifier of the library component item."
+  libraryComponentId: ID
+  "**Experimental** The identifier of the library component revision."
+  libraryComponentRevisionId: ID
+  "**Experimental** The manufacturer part number resolved from parameters or the part catalog."
+  mpn: String
+  "**Experimental** Component and part parameters merged case-insensitively, using the first non-empty value with component parameters first."
+  parameters: [DesignComponentParameter!]!
+  "**Experimental** The pins from all parts of the component."
+  pins: [DesignSchematicPin!]!
+  "**Experimental** The pin definitions produced by the semantic library."
+  pinsDefinitions: [String!]
+  "**Experimental** The first user-assigned component type tag retrieved from the vault."
+  type: String
+  "**Experimental** The component value resolved from its parameters."
+  value: String
+}
+
 "**Experimental** Represents a parameter associated with a component."
-type DesignDataComponentParameter_Preview @experimental {
+type DesignComponentParameter @experimental {
   "**Experimental** The name of the parameter."
-  name: String
+  name: String!
   "**Experimental** The value of the parameter."
   value: String
 }
 
-"**Experimental** Represents a component in the design."
-type DesignDataComponent_Preview @experimental {
-  "**Experimental** The bounding rectangle of the component."
-  boundingRectangle: DesignDataRectangle_Preview
-  "**Experimental** The comment associated with the component."
-  comment: String
-  "**Experimental** The type of the component."
-  componentType: String
-  "**Experimental** The description of the component."
-  description: String
-  "**Experimental** The unique identifier of the component within the design."
-  designComponentId: String
-  "**Experimental** The identifier of the document containing the component."
-  documentId: String
-  "**Experimental** The footprint of the component."
-  footprint: String
-  "**Experimental** The hierarchy path of the component."
-  hierarchyPath: String
-  "**Experimental** The identifier of the library component."
-  libraryComponentId: ID
-  "**Experimental** The location of the component."
-  location: DesignDataLocation_Preview
-  "**Experimental** The logical designator of the component."
-  logicalDesignator: String
-  "**Experimental** The parameters associated with the component."
-  parameters: [DesignDataComponentParameter_Preview!]!
-  "**Experimental** The parts that make up this component."
-  parts: [DesignDataPart_Preview!]!
-  "**Experimental** The physical designator of the component."
-  physicalDesignator: String
-  "**Experimental** The tag types of the component."
-  tagTypes: [String!] @deprecated(reason: "Use componentType instead.")
-  "**Experimental** The unique identifier of the component."
-  uniqueId: String @deprecated(reason: "Use designComponentId instead.")
-  "**Experimental** The variant identifier of the component."
-  variantId: String
-  "**Experimental** The variant name of the component."
-  variantName: String
-}
-
 "**Experimental** Represents the configuration settings for a design."
-type DesignDataConfiguration_Preview @experimental {
+type DesignConfiguration @experimental {
   "**Experimental** The custom check configurations defined for the design."
-  customChecks: [DesignDataCustomCheckConfigurationItem_Preview!]!
+  customChecks: [DesignCustomCheckConfigurationItem!]!
 }
 
 "**Experimental** Represents a custom check configuration item in the design."
-type DesignDataCustomCheckConfigurationItem_Preview @experimental {
+type DesignCustomCheckConfigurationItem @experimental {
   "**Experimental** The identifier of the custom check."
   customCheckId: String!
   "**Experimental** The error level at which violations of this check are reported. Known values: NO_REPORT, WARNING, ERROR, FATAL. New values may be added; clients must tolerate unknown values."
@@ -1832,202 +1840,23 @@ type DesignDataCustomCheckConfigurationItem_Preview @experimental {
   name: String!
 }
 
-"**Experimental** Represents a differential pair and its associated positive and negative nets."
-type DesignDataDifferentialPair_Preview @experimental {
-  "**Experimental** The name of the negative net in the differential pair."
-  negativeNet: String
-  "**Experimental** The name of the positive net in the differential pair."
-  positiveNet: String
-}
-
-"**Experimental** Represents a design data generation process and its result."
-type DesignDataGeneration @experimental {
-  "**Experimental** Design data generated from the design."
-  designData_Preview: DesignData_Preview
-  "**Experimental** The identifier of the design for which the design data is or was generated."
-  designId: ID
-  "**Experimental** Error message if the generation failed."
-  message: String
-  "**Experimental** Revision of the source design, locally unique."
-  revisionId: String
-  "**Experimental** Status of the design data generation. Known values: PENDING, IN_PROGRESS, COMPLETED, FAILED, SKIPPED. New values may be added; clients must tolerate unknown values."
-  status: String!
-  "**Experimental** The identifier of the upload, when generation is for a custom uploaded design."
-  uploadId: String
-}
-
-"**Experimental**"
-type DesignDataGeneration_Preview @experimental {
-  "**Experimental**"
-  designData: DesignData_Preview
-  "**Experimental**"
-  designId: ID
-  "**Experimental**"
-  message: String
-  "**Experimental**"
-  revisionId: String
-  "**Experimental**"
-  status: String!
-  "**Experimental**"
-  uploadId: String
-}
-
-"**Experimental** Represents a line segment in the design."
-type DesignDataLine_Preview @experimental {
-  "**Experimental** The bounding rectangle of the line."
-  boundingRectangle: DesignDataRectangle_Preview
-  "**Experimental** The identifier of the document containing this line."
-  documentId: String
-  "**Experimental** The location of the line."
-  location: DesignDataLocation_Preview
-  "**Experimental** The unique identifier of the line."
-  uniqueId: String
-}
-
-"**Experimental** Represents a 2D coordinate location."
-type DesignDataLocation_Preview @experimental {
-  "**Experimental** The X coordinate."
-  x: Int!
-  "**Experimental** The Y coordinate."
-  y: Int!
-}
-
-"**Experimental** Represents an item belonging to a net."
-type DesignDataNetItem_Preview @experimental {
-  "**Experimental** The bounding rectangle of the net item."
-  boundingRectangle: DesignDataRectangle_Preview
-  "**Experimental** The identifier of the document containing this net item."
-  documentId: String
-  "**Experimental** The kind of the object."
-  kind: String
-  "**Experimental** The location of the net item."
-  location: DesignDataLocation_Preview
-  "**Experimental** The port name associated with this net item."
-  portName: String
-  "**Experimental** The unique identifier of the net item."
-  uniqueId: String
-  "**Experimental** The variant identifier of the net item."
-  variantId: String
-  "**Experimental** The variant name of the net item."
-  variantName: String
-}
-
-"**Experimental** Represents a parameter associated with a net."
-type DesignDataNetParameter_Preview @experimental {
-  "**Experimental** The name of the parameter."
-  name: String
-  "**Experimental** The value of the parameter."
-  value: String
-}
-
-"**Experimental** Represents a net (electrical connection) in the design."
-type DesignDataNet_Preview @experimental {
-  "**Experimental** The bounding rectangle of the net."
-  boundingRectangle: DesignDataRectangle_Preview
-  "**Experimental** The calculated net name."
-  calculatedNetName: String
-  "**Experimental** The color value associated with the net."
-  color: Int!
-  "**Experimental** Indicates whether the net is part of a differential pair."
-  diffPair: DesignDataDifferentialPair_Preview
-  "**Experimental** The lines that form the net."
-  lines: [DesignDataLine_Preview!]!
-  "**Experimental** The location of the net."
-  location: DesignDataLocation_Preview
-  "**Experimental** The name of the net."
-  name: String
-  "**Experimental** The class of the net."
-  netClasses: [String!]!
-  "**Experimental** The net items belonging to the net."
-  netItems: [DesignDataNetItem_Preview!]!
-  "**Experimental** The parameters associated with the net."
-  parameters: [DesignDataNetParameter_Preview!]!
-  "**Experimental** The pins connected to the net."
-  pins: [DesignDataPin_Preview!]!
-  "**Experimental** The rules associated with the net."
-  rules: [DesignDataRule_Preview!]!
-}
-
-"**Experimental** Represents a parameter associated with a part."
-type DesignDataPartParameter_Preview @experimental {
-  "**Experimental** The name of the parameter."
-  name: String
-  "**Experimental** The value of the parameter."
-  value: String
-}
-
-"**Experimental** Represents a part within a component."
-type DesignDataPart_Preview @experimental {
-  "**Experimental** The bounding rectangle of the part."
-  boundingRectangle: DesignDataRectangle_Preview
-  "**Experimental** The unique identifier of the part within the design."
-  designPartId: String
-  "**Experimental** The identifier of the document containing this part."
-  documentId: String
-  "**Experimental** The item GUID of the part."
-  itemGuid: String
-  "**Experimental** The location of the part."
-  location: DesignDataLocation_Preview
-  "**Experimental** The logical designator of the part."
-  logicalDesignator: String
-  "**Experimental** The parameters associated with this part."
-  parameters: [DesignDataPartParameter_Preview!]!
-  "**Experimental** The physical designator of the part."
-  physicalDesignator: String
-  "**Experimental** The pins belonging to this part."
-  pins: [DesignDataPin_Preview!]!
-  "**Experimental** The revision GUID of the part."
-  revisionGuid: String
-  "**Experimental** The unique identifier of the part."
-  uniqueId: String @deprecated(reason: "Use designPartId instead.")
-  "**Experimental** The variant identifier of the part."
-  variantId: String
-  "**Experimental** The variant name of the part."
-  variantName: String
-  "**Experimental** The kind of variation applied to this part."
-  variationKind: String
-  "**Experimental** The vault GUID of the part."
-  vaultGuid: String
-}
-
-"**Experimental** Represents a parameter associated with a pin."
-type DesignDataPinParameter_Preview @experimental {
-  "**Experimental** The name of the parameter."
-  name: String
-  "**Experimental** The value of the parameter."
-  value: String
-}
-
-"**Experimental** Represents a pin on a component or part."
-type DesignDataPin_Preview @experimental {
-  "**Experimental** The bounding rectangle of the pin."
-  boundingRectangle: DesignDataRectangle_Preview
-  "**Experimental** The description of the pin."
-  description: String
-  "**Experimental** The identifier of the document containing the pin."
-  documentId: String
-  "**Experimental** The electrical type of the pin."
-  electricalType: String
-  "**Experimental** The full name of the pin."
-  fullName: String
-  "**Experimental** The electrical type of the pin."
-  functions: [String!]!
-  "**Experimental** The location of the pin."
-  location: DesignDataLocation_Preview
-  "**Experimental** The name of the pin."
-  name: String
-  "**Experimental** The number of the pin."
-  number: String
-  "**Experimental** The parameters associated with this pin."
-  parameters: [DesignDataPinParameter_Preview!]!
-  "**Experimental** The propagation delay of the pin."
-  propagationDelay: Float
-  "**Experimental** The unique identifier of the pin."
-  uniqueId: String
-  "**Experimental** The variant identifier of the pin."
-  variantId: String
-  "**Experimental** The variant name of the pin."
-  variantName: String
+"**Experimental** Represents the design data extracted from a design project."
+type DesignData @experimental {
+  "**Experimental** The configuration settings for the design."
+  configuration: DesignConfiguration
+  "**Experimental** The schematic components and nets for the selected variant. If both selectors are omitted, null, or blank, returns the base design."
+  schematicModel(
+    "The identifier of the variant to select."
+    variantId: String
+    "The name of the variant to select."
+    variantName: String
+  ): DesignSchematicModel
+  "**Experimental** The schematic documents contained in the design."
+  schematics: [DesignSchematicDocument!]
+  "**Experimental** The project variants defined in the design."
+  variants: [DesignVariant!]
+  "**Experimental** The schema version of the stored design data."
+  version: String
 }
 
 "**Experimental** The entry point for queries related to the latest available design data."
@@ -2038,19 +1867,19 @@ type DesignDataQueries @experimental {
     designId: ID!
     "The identifier of the project commit."
     revisionId: String
-  ): DesignData_Preview
+  ): DesignData
   "**Experimental** Retrieves the latest available design data for the release."
   byReleaseId(
     "The identifier of the design."
     designId: ID!
     "The identifier of the project release."
     releaseId: ID!
-  ): DesignData_Preview
+  ): DesignData
   "**Experimental** Retrieves the latest available design data for the upload."
   byUploadId(
     "The identifier of the upload."
     uploadId: String!
-  ): DesignData_Preview
+  ): DesignData
   "**Experimental** Retrieves the information whether the design data is still processed."
   isGeneratingByDesignId(
     "The identifier of the design."
@@ -2072,100 +1901,40 @@ type DesignDataQueries @experimental {
   ): Boolean!
 }
 
-"**Experimental** Represents an axis-aligned rectangle."
-type DesignDataRectangle_Preview @experimental {
-  "**Experimental** The bottom edge coordinate."
-  bottom: Int!
-  "**Experimental** The left edge coordinate."
-  left: Int!
-  "**Experimental** The right edge coordinate."
-  right: Int!
-  "**Experimental** The top edge coordinate."
-  top: Int!
+"**Experimental** Represents a differential pair and its associated positive and negative nets."
+type DesignDifferentialPair @experimental {
+  "**Experimental** The negative net of the pair in this schematic model."
+  negativeNet: DesignSchematicNet
+  "**Experimental** The positive net of the pair in this schematic model."
+  positiveNet: DesignSchematicNet
+}
+
+"**Experimental** Represents a rule associated with a net."
+type DesignNetRule @experimental {
+  "**Experimental** The collection of attributes associated with the rule."
+  attributes: [DesignNetRuleAttribute!]!
+  "**Experimental** The name of the net rule."
+  name: String!
 }
 
 "**Experimental** Represents an attribute associated with a rule."
-type DesignDataRuleAttribute_Preview @experimental {
+type DesignNetRuleAttribute @experimental {
   "**Experimental** The name of the attribute."
   name: String!
   "**Experimental** The value of the attribute."
   value: String
 }
 
-"**Experimental** Represents a rule associated with a net."
-type DesignDataRule_Preview @experimental {
-  "**Experimental** The collection of attributes associated with the rule."
-  attributes: [DesignDataRuleAttribute_Preview!]!
-  "**Experimental** The name of the net rule."
-  name: String
-}
-
-"**Experimental** Represents a schematic document in the design."
-type DesignDataSchematicDocument_Preview @experimental {
-  "**Experimental** The identifier of the schematic document."
-  documentId: String
-  "**Experimental** The file name of the schematic document."
-  fileName: String
-  "**Experimental** The identifiers of the logical parent documents, or an empty collection for a root document."
-  parentDocumentIds: [String!]!
-}
-
-"**Experimental** Represents a project variant in the design."
-type DesignDataVariant_Preview @experimental {
-  "**Experimental** The name of the variant."
+"**Experimental** Represents a parameter associated with a pin."
+type DesignPinParameter @experimental {
+  "**Experimental** The name of the parameter."
   name: String!
-  "**Experimental** The unique identifier of the variant."
-  variantGuid: String
-  "**Experimental** The variations defined within this variant."
-  variations: [DesignDataVariation_Preview!]!
-}
-
-"**Experimental** Represents a variation applied to a component within a project variant."
-type DesignDataVariation_Preview @experimental {
-  "**Experimental** The alternate part identifier, if the variation kind is Alternate."
-  alternatePart: String
-  "**Experimental** The designator of the component this variation applies to."
-  componentDesignator: String
-  "**Experimental** The hierarchy path of the component this variation applies to."
-  componentHierarchyPath: String
-  "**Experimental** The unique identifier of the component."
-  componentUniqueId: String
-  "**Experimental** The kind of variation. Known values: NONE, NOT_FITTED, ALTERNATE. New values may be added; clients must tolerate unknown values."
-  kind: String!
-}
-
-"**Experimental** Represents the design data extracted from a design project."
-type DesignData_Preview @experimental {
-  "**Experimental** The components contained in the design."
-  components: [DesignDataComponent_Preview!]!
-  "**Experimental** The configuration settings for the design."
-  configuration: DesignDataConfiguration_Preview!
-  "**Experimental** The nets defined in the design."
-  nets: [DesignDataNet_Preview!]!
-  "**Experimental** The identifier of the source project."
-  projectGuid: String
-  "**Experimental** The schematic documents contained in the design."
-  schematics: [DesignDataSchematicDocument_Preview!]!
-  "**Experimental** The project variants defined in the design."
-  variants: [DesignDataVariant_Preview!]!
-  "**Experimental** The version of the design data."
-  version: String
+  "**Experimental** The value of the parameter."
+  value: String
 }
 
 "**Experimental** Entry point for the experimental design preview queries, which may change or be removed without deprecation."
 type DesignPreviewQueries @experimental {
-  "**Experimental** Retrieves the design data generation."
-  latestGeneration(
-    "The identifier of the design."
-    designGrid: ID!
-    "The identifier of the project commit."
-    revisionId: String
-  ): DesignDataGeneration_Preview @deprecated(reason: "Use design.latestGeneration.byDesignId instead.")
-  "**Experimental** Retrieves the design data generation for the upload."
-  latestGenerationByUploadId(
-    "The identifier of the upload."
-    uploadId: String!
-  ): DesignDataGeneration_Preview @deprecated(reason: "Use design.latestGeneration.byUploadId instead.")
   "**Experimental** Retrieves the aggregated rule check results for a design."
   ruleCheckAggregateResultsByDesignId(
     "The identifier of the design."
@@ -2173,7 +1942,7 @@ type DesignPreviewQueries @experimental {
     "The identifier of the project commit."
     revisionId: String
     where: RuleCheckExecutionFilterInput
-  ): RuleCheckAggregateExecution_Preview @deprecated(reason: "Use design.ruleCheckExecution.byDesignIdAggregated instead.")
+  ): RuleCheckAggregateExecution @deprecated(reason: "Use design.ruleCheckExecution.byDesignIdAggregated instead.")
   "**Experimental** Retrieves the aggregated rule check results for a design."
   ruleCheckAggregateResultsByReleaseId(
     "The identifier of the design."
@@ -2181,7 +1950,7 @@ type DesignPreviewQueries @experimental {
     "The identifier of the project release."
     releaseId: ID!
     where: RuleCheckExecutionFilterInput
-  ): RuleCheckAggregateExecution_Preview @deprecated(reason: "Use design.ruleCheckExecution.byReleaseIdAggregated instead.")
+  ): RuleCheckAggregateExecution @deprecated(reason: "Use design.ruleCheckExecution.byReleaseIdAggregated instead.")
   "**Experimental** Retrieves a rule check by its identifier."
   ruleCheckById(
     "The identifier of the rule check."
@@ -2193,12 +1962,12 @@ type DesignPreviewQueries @experimental {
   ruleCheckExecution(
     "The identifier of the rule check execution."
     id: ID!
-  ): RuleCheckExecution_Preview @deprecated(reason: "Use design.ruleCheckExecution.byId instead.")
+  ): RuleCheckExecution @deprecated(reason: "Use design.ruleCheckExecution.byId instead.")
   "**Experimental** Retrieves multiple rule check executions by their identifiers."
   ruleCheckExecutions(
     "The identifiers of the rule check executions."
     ids: [ID!]!
-  ): [RuleCheckExecution_Preview] @deprecated(reason: "Use design.ruleCheckExecution.byIds instead.")
+  ): [RuleCheckExecution] @deprecated(reason: "Use design.ruleCheckExecution.byIds instead.")
   "**Experimental** Retrieves all rule check executions for a design's revision. Supports filtering on reason and source via the standard 'where' argument."
   ruleCheckExecutionsByDesignId(
     "The identifier of the design."
@@ -2206,7 +1975,7 @@ type DesignPreviewQueries @experimental {
     "The identifier of the project commit."
     revisionId: String!
     where: RuleCheckExecutionFilterInput
-  ): [RuleCheckExecution_Preview!] @deprecated(reason: "Use design.ruleCheckExecution.byDesignId instead.")
+  ): [RuleCheckExecution!] @deprecated(reason: "Use design.ruleCheckExecution.byDesignId instead.")
   "**Experimental** Retrieves all rule check executions for a design's revision. Supports filtering on reason and source via the standard 'where' argument."
   ruleCheckExecutionsByReleaseId(
     "The identifier of the design."
@@ -2214,14 +1983,14 @@ type DesignPreviewQueries @experimental {
     "The identifier of the release."
     releaseId: ID!
     where: RuleCheckExecutionFilterInput
-  ): [RuleCheckExecution_Preview!] @deprecated(reason: "Use design.ruleCheckExecution.byReleaseId instead.")
+  ): [RuleCheckExecution!] @deprecated(reason: "Use design.ruleCheckExecution.byReleaseId instead.")
   "**Experimental** Retrieves the latest rule check execution for a WIP design."
   ruleCheckLatestExecution(
     "The identifier of the design."
     designId: ID!
     "The identifier of the project commit."
     revisionId: String
-  ): RuleCheckExecution_Preview @deprecated(reason: "Use design.ruleCheckExecution.byDesignIdAggregated instead.")
+  ): RuleCheckExecution @deprecated(reason: "Use design.ruleCheckExecution.byDesignIdAggregated instead.")
   "**Experimental** Retrieves all rule checks contained in the workspace."
   ruleChecksByAuth: [RuleCheck!]! @deprecated(reason: "Use design.ruleCheck.byAuth instead.")
   "**Experimental** Retrieves rule checks by their identifiers."
@@ -2235,8 +2004,6 @@ type DesignPreviewQueries @experimental {
 type DesignQueries {
   "**Experimental** Queries for latest available design data."
   designData: DesignDataQueries! @experimental
-  "**Experimental** Queries for the latest design data generation."
-  latestGeneration: LatestGenerationQueries! @experimental
   "**Experimental** Experimental queries for design, which are subject to change or removal without deprecation."
   preview: DesignPreviewQueries! @experimental
   "**Experimental** Queries for design rule checks."
@@ -2249,24 +2016,20 @@ type DesignQueries {
 
 "**Experimental**"
 type DesignRegisterUploadPayload @experimental {
-  "**Experimental**"
+  "**Experimental** The registration result containing the identifier of the uploaded design."
   designUploadResult: UploadRegistrationResult
 }
 
 "**Experimental**"
 type DesignRuleCheckExecuteOnUploadPayload @experimental {
-  "**Experimental**"
+  "**Experimental** The rule check execution started by this mutation."
   ruleCheckExecution: RuleCheckExecution!
-  "**Experimental**"
-  ruleCheckExecution_Preview: RuleCheckExecution! @deprecated(reason: "Use 'ruleCheckExecution' instead.")
 }
 
 "**Experimental**"
 type DesignRuleCheckExecutePayload @experimental {
-  "**Experimental**"
+  "**Experimental** The rule check execution started by this mutation."
   ruleCheckExecution: RuleCheckExecution!
-  "**Experimental**"
-  ruleCheckExecution_Preview: RuleCheckExecution! @deprecated(reason: "Use 'ruleCheckExecution' instead.")
 }
 
 "A request to write a script from a natural language description, with its outcome."
@@ -2335,20 +2098,116 @@ type DesignRuleCheckScriptGenerationQueries {
   ): DesignRuleCheckScriptGeneration
 }
 
-"**Experimental** The entry point for queries related to the latest design data generation."
-type LatestGenerationQueries @experimental {
-  "**Experimental** Retrieves the design data generation."
-  byDesignId(
-    "The identifier of the design."
-    designId: ID!
-    "The identifier of the project commit."
-    revisionId: String
-  ): DesignDataGeneration! @deprecated(reason: "Use DesignData.byDesignId and DesignData.isGeneratingByDesignId instead.")
-  "**Experimental** Retrieves the design data generation for the upload."
-  byUploadId(
-    "The identifier of the upload."
-    uploadId: String!
-  ): DesignDataGeneration! @deprecated(reason: "Use DesignData.byUploadId and DesignData.isGeneratingByUploadId instead.")
+"**Experimental** Represents a schematic document in the design."
+type DesignSchematicDocument @experimental {
+  "**Experimental** The identifier of the schematic document."
+  documentId: String!
+  "**Experimental** The file name of the schematic document."
+  fileName: String!
+  "**Experimental** The logical parent documents found in this design, in source order."
+  parentDocuments: [DesignSchematicDocument!]!
+}
+
+"**Experimental**"
+type DesignSchematicModel @experimental {
+  "**Experimental** The components included in this schematic model."
+  components: [DesignComponent!]!
+  "**Experimental** The electrical nets connecting pins in this schematic model."
+  nets: [DesignSchematicNet!]!
+}
+
+"**Experimental** Represents a net (electrical connection) in the design."
+type DesignSchematicNet @experimental {
+  "**Experimental** Indicates whether the net is part of a differential pair."
+  diffPair: DesignDifferentialPair
+  "**Experimental** The differential-pair classes resolved by the semantic library."
+  diffPairClasses: [String!]
+  "**Experimental** Whether the net is inferred to be a power net."
+  isPower: DesignBooleanHeuristic!
+  "**Experimental** The name of the net."
+  name: String
+  "**Experimental** The class of the net."
+  netClasses: [String!]
+  "**Experimental** The generation-local identifier of this base-design net."
+  netId: String!
+  "**Experimental** The parameters associated with the net."
+  parameters: [DesignSchematicNetParameter!]!
+  "**Experimental** The pins connected to the net."
+  pins: [DesignSchematicPin!]!
+  "**Experimental** The rules associated with the net."
+  rules: [DesignNetRule!]!
+  "**Experimental** The scope of the net: local to a sheet, at a sheet interface, or global. Null when unavailable."
+  scope: String
+}
+
+"**Experimental** Represents a parameter associated with a net."
+type DesignSchematicNetParameter @experimental {
+  "**Experimental** The name of the parameter."
+  name: String!
+  "**Experimental** The value of the parameter."
+  value: String
+}
+
+"**Experimental** Represents a pin on a component or part."
+type DesignSchematicPin @experimental {
+  "**Experimental** The component that owns this pin in this schematic model, or null when unresolved."
+  component: DesignComponent
+  "**Experimental** The description of the pin."
+  description: String
+  "**Experimental** The owning component's physical designator, falling back to its logical designator."
+  designator: String
+  "**Experimental** The semantic direction derived from the pin's electrical type."
+  direction: String
+  "**Experimental** The schematic document that contains this pin."
+  document: DesignSchematicDocument!
+  "**Experimental** The electrical type of the pin."
+  electricalType: String
+  "**Experimental** The full name of the pin."
+  fullName: String
+  "**Experimental** The electrical type of the pin."
+  functions: [String!]
+  "**Experimental** Whether the pin is explicitly unconnected, or null when the source does not provide this information."
+  isNoConnect: Boolean
+  "**Experimental** The name of the pin."
+  name: String
+  "**Experimental** The connected net in this schematic model, or null when unresolved."
+  net: DesignSchematicNet
+  "**Experimental** The number of the pin."
+  number: String
+  "**Experimental** The parameters associated with this pin."
+  parameters: [DesignPinParameter!]!
+  "**Experimental** The unique identifier of the pin."
+  pinId: String!
+  "**Experimental** The propagation delay of the pin."
+  propagationDelay: Float
+}
+
+"**Experimental** A value inferred from schematic data, together with the confidence in that inference."
+type DesignStringHeuristic @experimental {
+  "**Experimental** Confidence in the inferred value, or UNKNOWN when unavailable. Known values: UNKNOWN, LOW, MEDIUM, HIGH. New values may be added; clients must tolerate unknown values."
+  confidence: String!
+  "**Experimental** The inferred value, or null when it could not be determined."
+  value: String
+}
+
+"**Experimental** Represents a project variant in the design."
+type DesignVariant @experimental {
+  "**Experimental** The unique identifier of the variant."
+  variantId: String!
+  "**Experimental** The name of the variant."
+  variantName: String!
+  "**Experimental** The variations defined within this variant."
+  variations: [DesignVariation!]!
+}
+
+"**Experimental** Represents a variation applied to a component within a project variant."
+type DesignVariation @experimental {
+  "**Experimental** The component fitted at this placement in the variant, or null when not fitted."
+  component: DesignComponent
+  "**Experimental** The kind of variation. Known values: NONE, NOT_FITTED, ALTERNATE. New values may be added; clients must tolerate unknown values."
+  kind: String!
+  "**Experimental** The component at this placement in the base design, before applying variations."
+  noVariantComponent: DesignComponent!
 }
 
 "**Experimental** Represents a rule check definition."
@@ -2377,28 +2236,12 @@ type RuleCheckAggregateExecution @experimental {
   parts: [RuleCheckExecutionPart!]!
   "**Experimental** The design revision identifier associated with the aggregated executions."
   revisionId: String!
+  "**Experimental**"
+  ruleChecks: [RuleCheckExecutionPart!] @deprecated(reason: "Use `parts` instead.")
   "**Experimental** The current aggregated status of the rule check executions. Known values: PENDING, RUNNING, COMPLETED, FAILED, SKIPPED. New values may be added; clients must tolerate unknown values."
   status: String!
   "**Experimental** The aggregated list of violations found across all executions."
   violations: [RuleViolation!]!
-}
-
-"**Experimental**"
-type RuleCheckAggregateExecution_Preview @experimental {
-  "**Experimental**"
-  designId: ID!
-  "**Experimental**"
-  executions: [RuleCheckExecution_Preview!]!
-  "**Experimental**"
-  parts: [RuleCheckExecutionPart!]!
-  "**Experimental**"
-  revisionId: String!
-  "**Experimental** The aggregated list of rule checks executed across all executions, with their definition at the time of execution."
-  ruleChecks: [RuleCheckExecutionPart!] @deprecated(reason: "Use `parts` instead.")
-  "**Experimental**"
-  status: String!
-  "**Experimental**"
-  violations: [RuleViolation_Preview!]!
 }
 
 "**Experimental** Represents current rule check configuration."
@@ -2423,6 +2266,8 @@ type RuleCheckExecution @experimental {
   reason: String!
   "**Experimental** The design revision identifier associated with the execution."
   revisionId: String!
+  "**Experimental**"
+  ruleChecks: [RuleCheckExecutionPart!] @deprecated(reason: "Use `parts` instead.")
   "**Experimental** Source of the rule check execution, identifying whether it was triggered by a user or by the system. Known values: SYSTEM, USER. New values may be added; clients must tolerate unknown values."
   source: String!
   "**Experimental** The time when the execution started."
@@ -2481,7 +2326,7 @@ type RuleCheckExecutionQueries @experimental {
     designId: ID!
     "The identifier of the project commit."
     revisionId: String
-  ): DesignDataCombinedErcExecution!
+  ): DesignCombinedErcExecution!
   "**Experimental** Retrieves a rule check execution by its identifier."
   byId(
     "The identifier of the rule check execution."
@@ -2514,37 +2359,7 @@ type RuleCheckExecutionQueries @experimental {
     designId: ID!
     "The identifier of the release."
     releaseId: ID!
-  ): DesignDataCombinedErcExecution!
-}
-
-"**Experimental**"
-type RuleCheckExecution_Preview @experimental {
-  "**Experimental**"
-  designId: ID
-  "**Experimental**"
-  finishedAt: DateTime
-  "**Experimental**"
-  id: ID!
-  "**Experimental**"
-  parts: [RuleCheckExecutionPart!]!
-  "**Experimental**"
-  reason: String!
-  "**Experimental**"
-  revisionId: String!
-  "**Experimental** The list of rule checks executed as part of this execution, with their definition at the time of execution."
-  ruleChecks: [RuleCheckExecutionPart!] @deprecated(reason: "Use `parts` instead.")
-  "**Experimental**"
-  source: String!
-  "**Experimental**"
-  startedAt: DateTime!
-  "**Experimental**"
-  startedByUserId: String!
-  "**Experimental**"
-  status: String!
-  "**Experimental**"
-  uploadId: String
-  "**Experimental**"
-  violations: [RuleViolation_Preview!]!
+  ): DesignCombinedErcExecution!
 }
 
 "**Experimental** The entry point for queries related to design rule checks."
@@ -2567,58 +2382,38 @@ type RuleCheckQueries @experimental {
 
 "**Experimental** Represents a violation detected during a rule check execution."
 type RuleViolation @experimental {
-  "**Experimental** The bounding rectangle of the violation in the design."
-  boundingRectangle: RuleViolationRectangle
   "**Experimental** The identifier of the document where the violation occurred."
   documentId: String
   "**Experimental** The error level of this violation. Known values: SKIPPED, WARNING, ERROR, FATAL. New values may be added; clients must tolerate unknown values."
   errorReportLevel: String!
   "**Experimental** The error text describing the violation."
   errorText: String!
-  "**Experimental** The location of the violation in the design."
-  location: RuleViolationLocation
   "**Experimental** The design objects related to this violation."
   relatedObjects: [RuleViolationRelatedObject!]!
   "**Experimental** The information about the rule check at the time the violation was reported."
   ruleCheck: RuleCheckExecutionPart!
+  "**Experimental**"
+  ruleDescription: String @deprecated(reason: "Use ruleCheck.description instead.")
   "**Experimental** The failure code if the rule check itself failed, rather than detecting a violation. Known values: INTERNAL_SERVER_ERROR, UNHANDLED_EXCEPTION_FROM_USER_SCRIPT, INVALID_RETURN_VALUE_FROM_USER_SCRIPT. New values may be added; clients must tolerate unknown values."
   ruleFailureCode: String
+  "**Experimental**"
+  ruleName: String! @deprecated(reason: "Use ruleCheck.name instead.")
+  "**Experimental**"
+  ruleNameWithVariant: String! @deprecated(reason: "Compose the rule name with variant instead.")
+  "**Experimental**"
+  ruleType: String! @deprecated(reason: "Use ruleCheck.type instead.")
   "**Experimental** The variant identifier for the violation."
   variantId: String
   "**Experimental** The variant name for the violation."
   variantName: String
 }
 
-"**Experimental** Represents a 2D coordinate location associated with a rule violation."
-type RuleViolationLocation @experimental {
-  "**Experimental** The X coordinate."
-  x: Int!
-  "**Experimental** The Y coordinate."
-  y: Int!
-}
-
-"**Experimental** Represents an axis-aligned bounding rectangle associated with a rule violation."
-type RuleViolationRectangle @experimental {
-  "**Experimental** The bottom edge coordinate."
-  bottom: Int!
-  "**Experimental** The left edge coordinate."
-  left: Int!
-  "**Experimental** The right edge coordinate."
-  right: Int!
-  "**Experimental** The top edge coordinate."
-  top: Int!
-}
-
 "**Experimental** Represents a design object related to a rule violation."
 type RuleViolationRelatedObject @experimental {
-  "**Experimental** The bounding rectangle of the related object."
-  boundingRectangle: RuleViolationRectangle
   "**Experimental** The designator of the related object."
   designator: String!
   "**Experimental** The identifier of the document containing the related object."
   documentId: String!
-  "**Experimental** The location of the related object."
-  location: RuleViolationLocation
   "**Experimental** The name of the related object."
   name: String!
   "**Experimental** The type of the related object. Known values: DOCUMENT, PIN, NET, COMPONENT, PART, LINE, NET_ITEM, VARIANT. New values may be added; clients must tolerate unknown values."
@@ -2628,38 +2423,6 @@ type RuleViolationRelatedObject @experimental {
   "**Experimental** The variant identifier of the related object."
   variantId: String
   "**Experimental** The variant name of the related object."
-  variantName: String
-}
-
-"**Experimental**"
-type RuleViolation_Preview @experimental {
-  "**Experimental**"
-  boundingRectangle: RuleViolationRectangle
-  "**Experimental**"
-  documentId: String
-  "**Experimental**"
-  errorReportLevel: String!
-  "**Experimental**"
-  errorText: String!
-  "**Experimental**"
-  location: RuleViolationLocation
-  "**Experimental**"
-  relatedObjects: [RuleViolationRelatedObject!]!
-  "**Experimental**"
-  ruleCheck: RuleCheckExecutionPart!
-  "**Experimental** The description of the rule that was violated."
-  ruleDescription: String @deprecated(reason: "Use ruleCheck.description instead.")
-  "**Experimental**"
-  ruleFailureCode: String
-  "**Experimental** The name of the rule that was violated."
-  ruleName: String! @deprecated(reason: "Use ruleCheck.name instead.")
-  "**Experimental** The name of the rule that was violated with variant if applicable."
-  ruleNameWithVariant: String! @deprecated(reason: "Compose the rule name with variant instead.")
-  "**Experimental** The type of the rule that was violated."
-  ruleType: String! @deprecated(reason: "Use ruleCheck.type instead.")
-  "**Experimental**"
-  variantId: String
-  "**Experimental**"
   variantName: String
 }
 

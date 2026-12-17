@@ -21,14 +21,16 @@ Retrieves a rule check execution by its identifier.
 
 ### Type
 
-#### [`RuleCheckExecution_Preview`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution-preview.md) object **EXPERIMENTAL**
+#### [`RuleCheckExecution`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution.md) object **EXPERIMENTAL**
+
+Represents the execution of rule checks against a design.
 
 ```graphql
 design {
   preview {
     ruleCheckExecution(
       id: ID!
-    ): RuleCheckExecution_Preview @deprecated
+    ): RuleCheckExecution @deprecated
   }
 }
 ```

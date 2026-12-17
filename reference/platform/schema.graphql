@@ -1,10 +1,11 @@
-# Altium 365 API — Platform schema slice (~34094 tokens)
+# Altium 365 API — Platform schema slice (~34678 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
 #   BooleanOperationFilterInput → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
 #   DateTime → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
 #   DateTimeOperationFilterInput → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
+#   Decimal → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
 #   DesColor → Design: https://altiumdeveloper.github.io/platform-api-docs/reference/design/schema.graphql
 #   DesColorInput → Design: https://altiumdeveloper.github.io/platform-api-docs/reference/design/schema.graphql
 #   DesDownloadableFile → Design: https://altiumdeveloper.github.io/platform-api-docs/reference/design/schema.graphql
@@ -357,6 +358,8 @@ type Mutation {
   kgDeleteNode(input: KgDeleteNodeInput!): KgDeleteNodePayload! @experimental
   "**Experimental** Updates the modification time of a Vault entity registered in the knowledge graph."
   kgUpdateNodeLastModified(input: KgUpdateNodeLastModifiedInput!): KgUpdateNodeLastModifiedPayload! @experimental
+  "Creates, updates or clears aspects of one entity. Only the system user of the workspace can call it: domain services call it under their system scope. If any aspect is invalid, nothing is written."
+  platformExplorerSetAspects(input: PlatformExplorerSetAspectsInput!): PlatformExplorerSetAspectsPayload!
   "Adds an entry and fails if the key already exists. Requires the `platform:storage.write` scope."
   platformKeyValueStoreAdd(input: PlatformKeyValueStoreAddInput!): PlatformKeyValueStoreAddPayload!
   "Deletes an entry, succeeding without changes if it does not exist; *isDeleted* tells whether it existed. Requires the `platform:storage.write` scope."
@@ -1897,6 +1900,11 @@ type KgUpdateNodeLastModifiedPayload @experimental {
   isUpdated: Boolean!
 }
 
+type PlatformExplorerSetAspectsPayload {
+  "GRID of the entity whose aspects were set."
+  entityId: ID!
+}
+
 type PlatformKeyValueStoreAddPayload {
   entry: PlatformKeyValueStoreEntry
   errors: [PlatformKeyValueStoreAddError!]
@@ -3375,6 +3383,43 @@ input KgUpdateNodeLastModifiedInput @experimental {
   id: ID!
   "**Experimental** The modification time to record. Defaults to the current time. An earlier value than the one already stored is ignored; a future value is capped at the current time."
   lastModifiedDate: DateTime
+}
+
+input PlatformExplorerAspectInput {
+  "When the value was calculated; not in the future. A value never replaces one calculated later, also after a clear, so a repeated or late call changes nothing."
+  computedAt: DateTime!
+  "Key of the aspect, '<namespace>.<name>': at most 64 characters, ASCII letters, digits, '_' and '-'. A key keeps the type of its first value; to change the type, use a new key."
+  key: String!
+  "Identifier (GUID) of the operation permission a user needs to see the value. When not set, everyone who can see the entity sees it."
+  requiredOperation: String
+  "The value, or null to clear it. To keep showing the last known value, leave the aspect out of the call instead."
+  value: PlatformExplorerAspectValueInput
+}
+
+"Exactly one of the fields; it also sets the type of the value. Numbers and amounts have at most 12 digits before the decimal point, and up to 6 decimals are kept."
+input PlatformExplorerAspectValueInput @oneOf {
+  "An amount of money, shown in its own currency and sorted by its amount in US dollars."
+  money: PlatformExplorerMoneyInput
+  "A number, sorted as a number."
+  number: Decimal
+  "A text of 1 to 1000 characters, sorted alphabetically."
+  text: String
+}
+
+input PlatformExplorerMoneyInput {
+  "The amount users see, in the given currency."
+  amount: Decimal!
+  "ISO 4217 code in upper case, e.g. EUR."
+  currency: String!
+  "The amount in US dollars, used for sorting. Without it the value sorts as having no value."
+  sortAmountUsd: Decimal
+}
+
+input PlatformExplorerSetAspectsInput {
+  "The aspects to set, at least one, each key once. Aspects that are not listed stay as they are."
+  aspects: [PlatformExplorerAspectInput!]!
+  "GRID of an entity of the current workspace, e.g. grid:workspace:<tenant id>:procurement:costed-bom/<BOM id>."
+  entityId: ID!
 }
 
 input PlatformKeyValueStoreAddInput {

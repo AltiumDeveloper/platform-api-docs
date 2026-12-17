@@ -23,11 +23,6 @@ API types in this bounded context that represent Common Data Model (CDM) entitie
 
 | API type | CDM entity |
 | - | - |
-| [`BomIssue`](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/types/objects/bom-issue.md) | [BOM Issue](https://w3id.org/altium/cdm/procurement/BomIssue) [`https://w3id.org/altium/cdm/procurement/BomIssue`](https://w3id.org/altium/cdm/procurement/BomIssue) |
-| [`BomItem`](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/types/objects/bom-item.md) | [BOM Item](https://w3id.org/altium/cdm/procurement/BomItem) [`https://w3id.org/altium/cdm/procurement/BomItem`](https://w3id.org/altium/cdm/procurement/BomItem) |
-| [`BomItemAlternate`](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/types/objects/bom-item-alternate.md) | [BOM Item Alternate](https://w3id.org/altium/cdm/procurement/BomItemAlternate) [`https://w3id.org/altium/cdm/procurement/BomItemAlternate`](https://w3id.org/altium/cdm/procurement/BomItemAlternate) |
-| [`BomItemElement`](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/types/interfaces/bom-item-element.md) | [BOM Item Element](https://w3id.org/altium/cdm/procurement/BomItemElement) [`https://w3id.org/altium/cdm/procurement/BomItemElement`](https://w3id.org/altium/cdm/procurement/BomItemElement) |
-| [`BomItemSubstitute`](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/types/objects/bom-item-substitute.md) | [BOM Item Substitute](https://w3id.org/altium/cdm/procurement/BomItemSubstitute) [`https://w3id.org/altium/cdm/procurement/BomItemSubstitute`](https://w3id.org/altium/cdm/procurement/BomItemSubstitute) |
 | [`BomRelease`](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/types/objects/bom-release.md) | [BOM Release](https://w3id.org/altium/cdm/procurement/BomRelease) [`https://w3id.org/altium/cdm/procurement/BomRelease`](https://w3id.org/altium/cdm/procurement/BomRelease) |
 | [`BomWip`](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/types/objects/bom-wip.md) | [BOM WIP](https://w3id.org/altium/cdm/procurement/BomWIP) [`https://w3id.org/altium/cdm/procurement/BomWIP`](https://w3id.org/altium/cdm/procurement/BomWIP) |
 

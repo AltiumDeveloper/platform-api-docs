@@ -19,7 +19,7 @@ Retrieves combined custom and default ERC results for a design.
 
 ### Type
 
-#### [`DesignDataCombinedErcExecution`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-combined-erc-execution.md) object **EXPERIMENTAL**
+#### [`DesignCombinedErcExecution`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-combined-erc-execution.md) object **EXPERIMENTAL**
 
 Represents the combined custom and default ERC results for a design revision.
 
@@ -29,7 +29,7 @@ design {
     byDesignIdCombinedErc(
       designId: ID!
       revisionId: String
-    ): DesignDataCombinedErcExecution!
+    ): DesignCombinedErcExecution!
   }
 }
 ```

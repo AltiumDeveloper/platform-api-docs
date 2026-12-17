@@ -19,14 +19,12 @@ Represents a design object related to a rule violation.
 
 ### Member Of
 
-[`RuleViolation_Preview`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-preview.md) object · [`RuleViolation`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation.md) object
+[`RuleViolation`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation.md) object
 
 ```graphql
 type RuleViolationRelatedObject {
-  boundingRectangle: RuleViolationRectangle
   designator: String!
   documentId: String!
-  location: RuleViolationLocation
   name: String!
   type: String!
   uniqueId: String!
@@ -37,10 +35,6 @@ type RuleViolationRelatedObject {
 
 ### Fields
 
-#### `boundingRectangle` · [`RuleViolationRectangle`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-rectangle.md) object
-
-The bounding rectangle of the related object.
-
 #### `designator` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 The designator of the related object.
@@ -48,10 +42,6 @@ The designator of the related object.
 #### `documentId` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 The identifier of the document containing the related object.
-
-#### `location` · [`RuleViolationLocation`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-location.md) object
-
-The location of the related object.
 
 #### `name` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 

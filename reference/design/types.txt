@@ -40,21 +40,18 @@
 - [DesDownloadableFolder](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-downloadable-folder.md): A folder of downloadable files.
 - [DesGerber](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-gerber.md): Gerber information.
 - [DesGerberX2](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-gerber-x2.md): Gerber X2 information.
-- [DesignDataCombinedErcCheckResult](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-combined-erc-check-result.md): Represents the result of a single ERC check. [EXPERIMENTAL]
-- [DesignDataCombinedErcExecution](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-combined-erc-execution.md): Represents the combined custom and default ERC results for a design revision. [EXPERIMENTAL]
-- [DesignDataComponentParameter_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-component-parameter-preview.md): Represents a parameter associated with a component. [EXPERIMENTAL]
-- [DesignDataConfiguration_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-configuration-preview.md): Represents the configuration settings for a design. [EXPERIMENTAL]
-- [DesignDataCustomCheckConfigurationItem_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-custom-check-configuration-item-preview.md): Represents a custom check configuration item in the design. [EXPERIMENTAL]
-- [DesignDataGeneration](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-generation.md): Represents a design data generation process and its result. [EXPERIMENTAL]
-- [DesignDataGeneration_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-generation-preview.md) [EXPERIMENTAL]
-- [DesignDataLocation_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-location-preview.md): Represents a 2D coordinate location. [EXPERIMENTAL]
-- [DesignDataNetParameter_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-net-parameter-preview.md): Represents a parameter associated with a net. [EXPERIMENTAL]
-- [DesignDataPartParameter_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-part-parameter-preview.md): Represents a parameter associated with a part. [EXPERIMENTAL]
-- [DesignDataPinParameter_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-pin-parameter-preview.md): Represents a parameter associated with a pin. [EXPERIMENTAL]
-- [DesignDataRectangle_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-rectangle-preview.md): Represents an axis-aligned rectangle. [EXPERIMENTAL]
-- [DesignDataRule_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-rule-preview.md): Represents a rule associated with a net. [EXPERIMENTAL]
-- [DesignDataRuleAttribute_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-rule-attribute-preview.md): Represents an attribute associated with a rule. [EXPERIMENTAL]
-- [DesignDataVariant_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-variant-preview.md): Represents a project variant in the design. [EXPERIMENTAL]
+- [DesignBooleanHeuristic](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-boolean-heuristic.md): A value inferred from schematic data, together with the confidence in that inference. [EXPERIMENTAL]
+- [DesignCombinedErcCheckResult](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-combined-erc-check-result.md): Represents the result of a single ERC check. [EXPERIMENTAL]
+- [DesignCombinedErcExecution](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-combined-erc-execution.md): Represents the combined custom and default ERC results for a design revision. [EXPERIMENTAL]
+- [DesignComponent](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-component.md): Represents a component in the design. [EXPERIMENTAL]
+- [DesignComponentParameter](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-component-parameter.md): Represents a parameter associated with a component. [EXPERIMENTAL]
+- [DesignConfiguration](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-configuration.md): Represents the configuration settings for a design. [EXPERIMENTAL]
+- [DesignCustomCheckConfigurationItem](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-custom-check-configuration-item.md): Represents a custom check configuration item in the design. [EXPERIMENTAL]
+- [DesignData](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data.md): Represents the design data extracted from a design project. [EXPERIMENTAL]
+- [DesignDifferentialPair](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-differential-pair.md): Represents a differential pair and its associated positive and negative nets. [EXPERIMENTAL]
+- [DesignNetRule](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-net-rule.md): Represents a rule associated with a net. [EXPERIMENTAL]
+- [DesignNetRuleAttribute](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-net-rule-attribute.md): Represents an attribute associated with a rule. [EXPERIMENTAL]
+- [DesignPinParameter](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-pin-parameter.md): Represents a parameter associated with a pin. [EXPERIMENTAL]
 - [DesignRegisterUploadPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-register-upload-payload.md) [EXPERIMENTAL]
 - [DesignRuleCheckExecuteOnUploadPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-execute-on-upload-payload.md) [EXPERIMENTAL]
 - [DesignRuleCheckExecutePayload](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-execute-payload.md) [EXPERIMENTAL]
@@ -64,6 +61,14 @@
 - [DesignRuleCheckScriptGenerationFeatureDisabledError](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-feature-disabled-error.md): The feature is not available for the workspace, for example because it is not licensed.
 - [DesignRuleCheckScriptGenerationInvalidPromptError](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-invalid-prompt-error.md): The prompt is missing or does not meet the requirements.
 - [DesignRuleCheckScriptGenerationInvalidScriptKindError](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-invalid-script-kind-error.md): The script kind is not one of the kinds the service writes scripts of.
+- [DesignSchematicDocument](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-schematic-document.md): Represents a schematic document in the design. [EXPERIMENTAL]
+- [DesignSchematicModel](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-schematic-model.md) [EXPERIMENTAL]
+- [DesignSchematicNet](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-schematic-net.md): Represents a net (electrical connection) in the design. [EXPERIMENTAL]
+- [DesignSchematicNetParameter](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-schematic-net-parameter.md): Represents a parameter associated with a net. [EXPERIMENTAL]
+- [DesignSchematicPin](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-schematic-pin.md): Represents a pin on a component or part. [EXPERIMENTAL]
+- [DesignStringHeuristic](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-string-heuristic.md): A value inferred from schematic data, together with the confidence in that inference. [EXPERIMENTAL]
+- [DesignVariant](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-variant.md): Represents a project variant in the design. [EXPERIMENTAL]
+- [DesignVariation](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-variation.md): Represents a variation applied to a component within a project variant. [EXPERIMENTAL]
 - [DesIpc2581](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-ipc-2581.md): IPC 2581 information.
 - [DesLayerProperty](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-layer-property.md): A property describing a layer.
 - [DesManufacturePackage](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-manufacture-package.md): Information about the manufacture package.
@@ -98,14 +103,9 @@
 - [DesWeight](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-weight.md): Weight in grams and ounces.
 - [DesWorkInProgress](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/des-work-in-progress.md): The most recent version of a design.
 - [RuleCheckAggregateExecution](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-aggregate-execution.md): Represents the aggregated result of one or more rule check executions for a design. [EXPERIMENTAL]
-- [RuleCheckAggregateExecution_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-aggregate-execution-preview.md) [EXPERIMENTAL]
 - [RuleCheckConfiguration](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-configuration.md): Represents current rule check configuration. [EXPERIMENTAL]
-- [RuleCheckExecution_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution-preview.md) [EXPERIMENTAL]
 - [RuleCheckExecutionPart](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution-part.md): Represents the definition of a single rule check (one part of the execution) at the time of execution and it's current status. [EXPERIMENTAL]
 - [RuleViolation](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation.md): Represents a violation detected during a rule check execution. [EXPERIMENTAL]
-- [RuleViolation_Preview](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-preview.md) [EXPERIMENTAL]
-- [RuleViolationLocation](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-location.md): Represents a 2D coordinate location associated with a rule violation. [EXPERIMENTAL]
-- [RuleViolationRectangle](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-rectangle.md): Represents an axis-aligned bounding rectangle associated with a rule violation. [EXPERIMENTAL]
 - [RuleViolationRelatedObject](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-violation-related-object.md): Represents a design object related to a rule violation. [EXPERIMENTAL]
 - [UploadRegistrationResult](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/upload-registration-result.md) [EXPERIMENTAL]
 - [DesignRuleCheckScriptGenerationMutationError](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/interfaces/design-rule-check-script-generation-mutation-error.md): An error that a mutation reports in its payload.

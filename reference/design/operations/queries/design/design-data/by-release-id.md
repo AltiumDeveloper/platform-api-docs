@@ -19,7 +19,7 @@ Retrieves the latest available design data for the release.
 
 ### Type
 
-#### [`DesignData_Preview`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data-preview.md) object **EXPERIMENTAL**
+#### [`DesignData`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-data.md) object **EXPERIMENTAL**
 
 Represents the design data extracted from a design project.
 
@@ -29,7 +29,7 @@ design {
     byReleaseId(
       designId: ID!
       releaseId: ID!
-    ): DesignData_Preview
+    ): DesignData
   }
 }
 ```

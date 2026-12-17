@@ -21,7 +21,9 @@ Retrieves the latest rule check execution for a WIP design.
 
 ### Type
 
-#### [`RuleCheckExecution_Preview`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution-preview.md) object **EXPERIMENTAL**
+#### [`RuleCheckExecution`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution.md) object **EXPERIMENTAL**
+
+Represents the execution of rule checks against a design.
 
 ```graphql
 design {
@@ -29,7 +31,7 @@ design {
     ruleCheckLatestExecution(
       designId: ID!
       revisionId: String
-    ): RuleCheckExecution_Preview @deprecated
+    ): RuleCheckExecution @deprecated
   }
 }
 ```

@@ -22,7 +22,6 @@ deprecated: false
 ```graphql
 type DesignRuleCheckExecuteOnUploadPayload {
   ruleCheckExecution: RuleCheckExecution!
-  ruleCheckExecution_Preview: RuleCheckExecution! @deprecated
 }
 ```
 
@@ -30,8 +29,4 @@ type DesignRuleCheckExecuteOnUploadPayload {
 
 #### `ruleCheckExecution` · [`RuleCheckExecution!`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution.md) non-null object
 
-#### Deprecated
-
-#### `ruleCheckExecution_Preview` · [`RuleCheckExecution!`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution.md) **DEPRECATED** non-null object
-
-> **Deprecated:** Use 'ruleCheckExecution' instead.
+The rule check execution started by this mutation.

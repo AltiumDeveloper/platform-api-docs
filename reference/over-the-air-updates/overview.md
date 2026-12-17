@@ -24,15 +24,10 @@ API types in this bounded context that represent Common Data Model (CDM) entitie
 | API type | CDM entity |
 | - | - |
 | [`OtaDeployment`](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-deployment.md) | [Deployment](https://w3id.org/altium/cdm/ota/Deployment) [`https://w3id.org/altium/cdm/ota/Deployment`](https://w3id.org/altium/cdm/ota/Deployment) |
-| [`OtaDeploymentAssignment`](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-deployment-assignment.md) | [Deployment Assignment](https://w3id.org/altium/cdm/ota/DeploymentAssignment) [`https://w3id.org/altium/cdm/ota/DeploymentAssignment`](https://w3id.org/altium/cdm/ota/DeploymentAssignment) |
 | [`OtaDeploymentResult`](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-deployment-result.md) | [Deployment Result](https://w3id.org/altium/cdm/ota/DeploymentResult) [`https://w3id.org/altium/cdm/ota/DeploymentResult`](https://w3id.org/altium/cdm/ota/DeploymentResult) |
 | [`OtaDevice`](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-device.md) | [Device](https://w3id.org/altium/cdm/ota/Device) [`https://w3id.org/altium/cdm/ota/Device`](https://w3id.org/altium/cdm/ota/Device) |
-| [`OtaDeviceMetrics`](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-device-metrics.md) | [Device Metrics](https://w3id.org/altium/cdm/ota/DeviceMetrics) [`https://w3id.org/altium/cdm/ota/DeviceMetrics`](https://w3id.org/altium/cdm/ota/DeviceMetrics) |
 | [`OtaFleet`](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-fleet.md) | [Fleet](https://w3id.org/altium/cdm/ota/Fleet) [`https://w3id.org/altium/cdm/ota/Fleet`](https://w3id.org/altium/cdm/ota/Fleet) |
-| [`OtaMetricDataPoint`](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-metric-data-point.md) | [Metric Data Point](https://w3id.org/altium/cdm/ota/MetricDataPoint) [`https://w3id.org/altium/cdm/ota/MetricDataPoint`](https://w3id.org/altium/cdm/ota/MetricDataPoint) |
-| [`OtaMetricSeries`](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-metric-series.md) | [Metric Series](https://w3id.org/altium/cdm/ota/MetricSeries) [`https://w3id.org/altium/cdm/ota/MetricSeries`](https://w3id.org/altium/cdm/ota/MetricSeries) |
 | [`OtaPackage`](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-package.md) | [Package](https://w3id.org/altium/cdm/ota/Package) [`https://w3id.org/altium/cdm/ota/Package`](https://w3id.org/altium/cdm/ota/Package) |
-| [`OtaPackageHash`](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types/objects/ota-package-hash.md) | [Package Hash](https://w3id.org/altium/cdm/ota/PackageHash) [`https://w3id.org/altium/cdm/ota/PackageHash`](https://w3id.org/altium/cdm/ota/PackageHash) |
 
 ## Entry points
 

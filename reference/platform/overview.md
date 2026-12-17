@@ -24,8 +24,6 @@ API types in this bounded context that represent Common Data Model (CDM) entitie
 | API type | CDM entity |
 | - | - |
 | [`DesLifeCycleDefinition`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-life-cycle-definition.md) | [Lifecycle Definition](https://w3id.org/altium/cdm/platform/LifecycleDefinition) [`https://w3id.org/altium/cdm/platform/LifecycleDefinition`](https://w3id.org/altium/cdm/platform/LifecycleDefinition) |
-| [`DesLifeCycleStage`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-life-cycle-stage.md) | [Lifecycle Stage](https://w3id.org/altium/cdm/platform/LifecycleStage) [`https://w3id.org/altium/cdm/platform/LifecycleStage`](https://w3id.org/altium/cdm/platform/LifecycleStage) |
-| [`DesLifeCycleState`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-life-cycle-state.md) | [Lifecycle State](https://w3id.org/altium/cdm/platform/LifecycleState) [`https://w3id.org/altium/cdm/platform/LifecycleState`](https://w3id.org/altium/cdm/platform/LifecycleState) |
 | [`DesRevisionNamingScheme`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-revision-naming-scheme.md) | [Revision Naming Scheme](https://w3id.org/altium/cdm/platform/NamingScheme) [`https://w3id.org/altium/cdm/platform/NamingScheme`](https://w3id.org/altium/cdm/platform/NamingScheme) |
 | [`DesWorkspace`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-workspace.md) | [Workspace](https://w3id.org/altium/cdm/platform/Workspace) [`https://w3id.org/altium/cdm/platform/Workspace`](https://w3id.org/altium/cdm/platform/Workspace) |
 | [`DesWorkspaceGroup`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-workspace-group.md) | [Workspace Group](https://w3id.org/altium/cdm/platform/WorkspaceGroup) [`https://w3id.org/altium/cdm/platform/WorkspaceGroup`](https://w3id.org/altium/cdm/platform/WorkspaceGroup) |
@@ -61,9 +59,9 @@ Look up entities by identifier:
 | Kind | Items | Experimental |
 | - | - | - |
 | Queries | 52 | 3 |
-| Mutations | 83 | 3 |
-| Objects | 208 | 8 |
-| Inputs | 111 | 4 |
+| Mutations | 84 | 3 |
+| Objects | 209 | 8 |
+| Inputs | 115 | 4 |
 | Enums | 22 | 2 |
 | Interfaces | 5 | 1 |
 | Unions | 31 | 0 |

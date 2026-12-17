@@ -23,7 +23,6 @@ API types in this bounded context that represent Common Data Model (CDM) entitie
 
 | API type | CDM entity |
 | - | - |
-| [`DesComment`](https://altiumdeveloper.github.io/platform-api-docs/reference/collaboration/types/objects/des-comment.md) | [Comment](https://w3id.org/altium/cdm/collaboration/Comment) [`https://w3id.org/altium/cdm/collaboration/Comment`](https://w3id.org/altium/cdm/collaboration/Comment) |
 | [`DesCommentThread`](https://altiumdeveloper.github.io/platform-api-docs/reference/collaboration/types/objects/des-comment-thread.md) | [Comment Thread](https://w3id.org/altium/cdm/collaboration/CommentThread) [`https://w3id.org/altium/cdm/collaboration/CommentThread`](https://w3id.org/altium/cdm/collaboration/CommentThread) |
 | [`DesTask`](https://altiumdeveloper.github.io/platform-api-docs/reference/collaboration/types/objects/des-task.md) | [Task](https://w3id.org/altium/cdm/collaboration/Task) [`https://w3id.org/altium/cdm/collaboration/Task`](https://w3id.org/altium/cdm/collaboration/Task) |
 

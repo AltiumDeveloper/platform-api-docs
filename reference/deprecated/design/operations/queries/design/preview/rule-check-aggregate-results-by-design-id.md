@@ -21,7 +21,9 @@ Retrieves the aggregated rule check results for a design.
 
 ### Type
 
-#### [`RuleCheckAggregateExecution_Preview`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-aggregate-execution-preview.md) object **EXPERIMENTAL**
+#### [`RuleCheckAggregateExecution`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-aggregate-execution.md) object **EXPERIMENTAL**
+
+Represents the aggregated result of one or more rule check executions for a design.
 
 ```graphql
 design {
@@ -30,7 +32,7 @@ design {
       designId: ID!
       revisionId: String
       where: RuleCheckExecutionFilterInput
-    ): RuleCheckAggregateExecution_Preview @deprecated
+    ): RuleCheckAggregateExecution @deprecated
   }
 }
 ```

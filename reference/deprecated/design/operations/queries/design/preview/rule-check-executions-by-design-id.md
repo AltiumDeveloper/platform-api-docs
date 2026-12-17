@@ -21,7 +21,9 @@ Retrieves all rule check executions for a design's revision. Supports filtering 
 
 ### Type
 
-#### [`RuleCheckExecution_Preview`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution-preview.md) object **EXPERIMENTAL**
+#### [`RuleCheckExecution`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/rule-check-execution.md) object **EXPERIMENTAL**
+
+Represents the execution of rule checks against a design.
 
 ```graphql
 design {
@@ -30,7 +32,7 @@ design {
       designId: ID!
       revisionId: String!
       where: RuleCheckExecutionFilterInput
-    ): [RuleCheckExecution_Preview!] @deprecated
+    ): [RuleCheckExecution!] @deprecated
   }
 }
 ```

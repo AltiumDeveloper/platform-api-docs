@@ -120,6 +120,7 @@
 - [KgRelation](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/kg-relation.md) [EXPERIMENTAL]
 - [KgRelationQueries](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/kg-relation-queries.md) [EXPERIMENTAL]
 - [KgUpdateNodeLastModifiedPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/kg-update-node-last-modified-payload.md) [EXPERIMENTAL]
+- [PlatformExplorerSetAspectsPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/platform-explorer-set-aspects-payload.md)
 - [PlatformKeyValueStoreAddPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/platform-key-value-store-add-payload.md)
 - [PlatformKeyValueStoreDeletePayload](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/platform-key-value-store-delete-payload.md)
 - [PlatformKeyValueStoreEntry](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/platform-key-value-store-entry.md): A value stored in the key-value store of an app installation, in the workspace of the access token.
@@ -296,6 +297,10 @@
 - [KgDeleteNodeInput](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/inputs/kg-delete-node-input.md) [EXPERIMENTAL]
 - [KgNodeParameterInput](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/inputs/kg-node-parameter-input.md) [EXPERIMENTAL]
 - [KgUpdateNodeLastModifiedInput](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/inputs/kg-update-node-last-modified-input.md) [EXPERIMENTAL]
+- [PlatformExplorerAspectInput](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/inputs/platform-explorer-aspect-input.md)
+- [PlatformExplorerAspectValueInput](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/inputs/platform-explorer-aspect-value-input.md): Exactly one of the fields; it also sets the type of the value.
+- [PlatformExplorerMoneyInput](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/inputs/platform-explorer-money-input.md)
+- [PlatformExplorerSetAspectsInput](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/inputs/platform-explorer-set-aspects-input.md)
 - [PlatformKeyValueStoreAddInput](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/inputs/platform-key-value-store-add-input.md)
 - [PlatformKeyValueStoreDeleteInput](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/inputs/platform-key-value-store-delete-input.md)
 - [PlatformKeyValueStoreUpdateInput](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/inputs/platform-key-value-store-update-input.md)
