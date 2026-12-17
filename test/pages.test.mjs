@@ -92,6 +92,17 @@ test('renderContextOverview lists counts, entry points and CDM entities', () => 
   assert.match(md, /\n\| \[`DesProject`\]\(\/reference\/design\/types\/objects\/des-project\) \| \[Hardware Project\]\(https:\/\/altiumdeveloper\.github\.io\/cdm\/classes\/des_Project\/\) \|\n/);
 });
 
+test('renderContextOverview lists CDM entities only, not value classes', () => {
+  const pages = buildPagesIndex(files, manifest);
+  const resource = { title: 'Project Parameter', url: 'https://altiumdeveloper.github.io/cdm/classes/des_ProjectParameter/', entity: false };
+  assert.doesNotMatch(renderContextOverview(manifest.contexts[0], pages, { DesProject: [resource] }), /## Entities/);
+  const entity = { title: 'Hardware Project', url: 'https://altiumdeveloper.github.io/cdm/classes/des_Project/', entity: true };
+  const md = renderContextOverview(manifest.contexts[0], pages, { DesProject: [entity, resource] });
+  assert.match(md, /## Entities/);
+  assert.match(md, /Hardware Project/);
+  assert.doesNotMatch(md, /Project Parameter/);
+});
+
 test('renderContextOverview orders description, CDM link, Entities, Entry points, Contents', () => {
   const pages = buildPagesIndex(files, manifest);
   const cdmIndex = { DesProject: [{ title: 'Hardware Project', url: 'https://altiumdeveloper.github.io/cdm/classes/des_Project/' }] };

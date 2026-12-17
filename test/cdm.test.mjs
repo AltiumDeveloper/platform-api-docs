@@ -27,6 +27,22 @@ test('buildCdmMeta records ref, sha, fetchedAt and source', () => {
 
 const read = (name) => readFileSync(new URL(`./fixtures/cdm/${name}`, import.meta.url), 'utf8');
 
+test('marks classes that descend from core_Entity as entities, value classes (core_Resource) not', () => {
+  const core = 'classes:\n  core_Entity: {abstract: true}\n  core_Artifact: {is_a: core_Entity}\n  core_Resource: {abstract: true}\n';
+  const model = [
+    'classes:',
+    '  dm_DeviceModel: {is_a: core_Artifact, annotations: {platformAPI: DmDeviceModel}}',
+    '  dm_Register: {is_a: core_Resource, annotations: {platformAPI: DmRegister}}',
+    '  dm_Orphan: {is_a: dm_Missing, annotations: {platformAPI: DmOrphan}}',
+    '  dm_Loop: {is_a: dm_Loop, annotations: {platformAPI: DmLoop}}',
+  ].join('\n');
+  const index = buildCdmIndex([model, core]);
+  assert.equal(index.DmDeviceModel[0].entity, true);
+  assert.equal(index.DmRegister[0].entity, false);
+  assert.equal(index.DmOrphan[0].entity, false);
+  assert.equal(index.DmLoop[0].entity, false);
+});
+
 test('indexes CDM classes by Platform API type name', () => {
   const index = buildCdmIndex([read('design.yaml'), read('platform.yaml')]);
   assert.deepEqual(Object.keys(index).sort(), ['DesGone', 'DesProject', 'DesWorkspace']);
@@ -38,6 +54,7 @@ test('indexes CDM classes by Platform API type name', () => {
       iri: 'https://w3id.org/altium/cdm/design/HarnessProject',
       url: `${CDM_SITE}/classes/des_HarnessProject/`,
       grid: null,
+      entity: false,
       description: 'A cable and wiring harness design.',
     },
     {
@@ -47,6 +64,7 @@ test('indexes CDM classes by Platform API type name', () => {
       iri: 'https://w3id.org/altium/cdm/design/Project',
       url: `${CDM_SITE}/classes/des_Project/`,
       grid: 'grid:workspace:{workspace-id}:design:project/{id}',
+      entity: false,
       description: '',
     },
   ]);

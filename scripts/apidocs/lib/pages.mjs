@@ -170,7 +170,10 @@ export function renderContextOverview(context, pages, cdmIndex, cdmSubsets = {})
   const entryPoints = mine
     .filter((page) => page.section === 'operations' && page.kind === 'queries' && ENTRY_POINT.test(page.name))
     .sort(byName);
-  const cdmTypes = mine.filter((page) => page.section === 'types' && cdmIndex[page.name]).sort(byName);
+  // Only CDM entities, not the value classes (`core_Resource`) under them; type pages still show both. An index
+  // entry without `entity` (built before the field existed) counts as an entity.
+  const entitiesOf = (name) => (cdmIndex[name] ?? []).filter((entry) => entry.entity !== false);
+  const cdmTypes = mine.filter((page) => page.section === 'types' && entitiesOf(page.name).length).sort(byName);
 
   const lines = [
     '---',
@@ -203,7 +206,7 @@ export function renderContextOverview(context, pages, cdmIndex, cdmSubsets = {})
       'API types in this bounded context that represent Common Data Model (CDM) entities. The IRI is the entity\'s stable identifier in the CDM.', '',
       '| API type | CDM entity |', '| --- | --- |',
     );
-    for (const page of cdmTypes) lines.push(renderCdmTypeRow(`[\`${page.name}\`](${page.url})`, cdmIndex[page.name]));
+    for (const page of cdmTypes) lines.push(renderCdmTypeRow(`[\`${page.name}\`](${page.url})`, entitiesOf(page.name)));
     lines.push('');
   }
   if (entryPoints.length) {
