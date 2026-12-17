@@ -33,6 +33,11 @@ test('contentProblems flags JSX, exports, zero-width characters and Docusaurus a
   ]);
 });
 
+test('contentProblems ignores escaped angle brackets (placeholders in schema descriptions)', () => {
+  assert.deepEqual(contentProblems('e.g. grid:workspace:\\<tenant id>:procurement:costed-bom/\\<BOM id>.'), []);
+  assert.deepEqual(contentProblems('costed-bom/<BOM id>'), ['JSX element <BOM']);
+});
+
 test('extractLinks finds markdown links, images and autolinks outside code', () => {
   const text = [
     '[a](https://example.test/docs/a.md) and ![img](https://example.test/docs/img/x.png "title")',

@@ -9,7 +9,8 @@ import { parse } from 'graphql';
 import { siteUrlFromConfig } from './llms.mjs';
 
 const ZERO_WIDTH = /[​-‍⁠﻿]/;
-const JSX_ELEMENT = /<([A-Z][A-Za-z0-9]*)(?=[\s/>])/g;
+// An escaped `\<` is literal text (a placeholder such as `<BOM id>` in a schema description), not an element.
+const JSX_ELEMENT = /(?<!\\)<([A-Z][A-Za-z0-9]*)(?=[\s/>])/g;
 const SCHEME = /^[a-z][a-z0-9+.-]*:/i;
 const INDEX_FILE = /^(?:llms.*|types)\.txt$/;
 const MAX_REPORTED = 50;
