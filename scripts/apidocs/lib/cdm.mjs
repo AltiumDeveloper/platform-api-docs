@@ -39,10 +39,23 @@ export function cdmClassIri(doc, cls) {
   return namespace ? `${namespace}${local}` : null;
 }
 
+// The CDM's own entity/value split: entities (`core_Artifact`, `core_Activity`) descend from `core_Entity`; value
+// classes descend from `core_Resource`. Needs core.yaml among the texts; a broken `is_a` chain counts as not an entity.
+const CORE_ENTITY = 'core_Entity';
+function isEntityClass(classes, key) {
+  const seen = new Set();
+  for (let at = key; at && !seen.has(at); at = classes[at]?.is_a) {
+    if (at === CORE_ENTITY) return true;
+    seen.add(at);
+  }
+  return false;
+}
+
 export function buildCdmIndex(yamlTexts) {
   const index = {};
-  for (const text of yamlTexts) {
-    const doc = parse(text) ?? {};
+  const docs = yamlTexts.map((text) => parse(text) ?? {});
+  const classes = Object.assign({}, ...docs.map((doc) => doc.classes ?? {}));
+  for (const doc of docs) {
     for (const [key, cls] of Object.entries(doc.classes ?? {})) {
       const apiType = annotationValue(cls?.annotations?.platformAPI);
       if (!apiType) continue;
@@ -57,6 +70,7 @@ export function buildCdmIndex(yamlTexts) {
         iri: cdmClassIri(doc, cls),
         url: `${CDM_SITE}/classes/${page}/`,
         grid: annotationValue(cls.annotations.grid),
+        entity: isEntityClass(classes, key),
         description,
       });
     }
