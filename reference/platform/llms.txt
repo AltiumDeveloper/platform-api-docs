@@ -1,7 +1,7 @@
 # Platform — Altium 365 API
 > Workspaces, users and organizations, apps and tokens, folders, generic revisions, permissions and settings, lifecycle definitions and revision naming schemes, domain events, notifications, solutions and the knowledge graph.
 
-Concepts: [platform](https://altiumdeveloper.github.io/cdm/subsets/platform/). Schema slice: [schema.graphql](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/schema.graphql) (~34678 tokens). Overview: [overview](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/overview.md).
+Concepts: [platform](https://altiumdeveloper.github.io/cdm/subsets/platform/). Schema slice: [schema.graphql](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/schema.graphql) (~36669 tokens). Overview: [overview](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/overview.md).
 
 ## Entities
 - [DesLifeCycleDefinition](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/des-life-cycle-definition.md): Lifecycle Definition — Defines the set of states that an entity can transition through in its lifecycle. GRID `grid:workspace:{workspace-id}:platform:lifecycle-definition/{id}`. Via: desLifeCycleDefinitionById, desLifeCycleDefinitionByContentTypeKind, desLifeCycleDefinitions, DesPartLifecycle.definition
@@ -68,6 +68,8 @@ Concepts: [platform](https://altiumdeveloper.github.io/cdm/subsets/platform/). S
 - [platform.token.byTokenId](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/queries/platform/token/by-token-id.md): Gets the `PlatformToken` with the specified identifier.
 - [platform.token.byWorkspace](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/queries/platform/token/by-workspace.md): Gets a list of `PlatformToken` the user has access to in the Workspace, determined by the access token.
 - [platform.token.workspaceTokenQuota](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/queries/platform/token/workspace-token-quota.md): Gets the `PlatformToken` quota for the Workspace.
+- [platform.workspace.aiSettings](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/queries/platform/workspace/ai-settings.md): The AI agent settings of the workspace.
+- [platform.workspace.aiUsage](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/queries/platform/workspace/ai-usage.md): The AI usage of the workspace in a month.
 - [solBldScaffoldingStatus](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/queries/sol-bld-scaffolding-status.md): Retrieves a job status.
 - [solBldScaffoldingStatusesBySolution](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/queries/sol-bld-scaffolding-statuses-by-solution.md): Retrieves cached job statuses for a solution.
 - [solEnvironmentLinks](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/queries/sol-environment-links.md): Gets environment links.
@@ -135,6 +137,8 @@ Concepts: [platform](https://altiumdeveloper.github.io/cdm/subsets/platform/). S
 - [platformKeyValueStoreUpdate](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/mutations/platform-key-value-store-update.md): Replaces the value of an existing entry, failing if it does not exist; the last write wins.
 - [platformTokenDelete](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/mutations/platform-token-delete.md): Deletes a `PlatformToken`.
 - [platformTokenUpdate](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/mutations/platform-token-update.md): Updates the name and/or description of an existing `PlatformToken`.
+- [platformWorkspaceAISettingsConnectionTest](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/mutations/platform-workspace-aisettings-connection-test.md): Checks an API key and endpoint with the AI provider without saving them.
+- [platformWorkspaceAISettingsUpdate](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/mutations/platform-workspace-aisettings-update.md): Updates the AI agent settings of the workspace.
 - [platformWorkspaceRefreshTokenCreate](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/mutations/platform-workspace-refresh-token-create.md): Creates a new `PlatformWorkspaceRefreshToken`.
 - [platformWorkspaceRefreshTokenCreateNewSecret](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/mutations/platform-workspace-refresh-token-create-new-secret.md): Creates a new client secret for an existing `PlatformWorkspaceRefreshToken`.
 - [platformWorkspaceRefreshTokenDeleteSecret](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/mutations/platform-workspace-refresh-token-delete-secret.md): Deletes a client secret for an existing `PlatformWorkspaceRefreshToken`.
@@ -161,4 +165,4 @@ Concepts: [platform](https://altiumdeveloper.github.io/cdm/subsets/platform/). S
 - [solUpdateSolution](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/operations/mutations/sol-update-solution.md): Updates existing solution.
 
 ## Optional
-- [All types in Platform](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types.txt): one line per type (~15965 tokens)
+- [All types in Platform](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types.txt): one line per type (~17137 tokens)

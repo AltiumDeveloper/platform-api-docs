@@ -1,4 +1,4 @@
-# Altium 365 API — Platform schema slice (~34678 tokens)
+# Altium 365 API — Platform schema slice (~36669 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -370,6 +370,10 @@ type Mutation {
   platformTokenDelete(input: PlatformTokenDeleteInput!): PlatformTokenDeletePayload!
   "Updates the name and/or description of an existing `PlatformToken`."
   platformTokenUpdate(input: PlatformTokenUpdateInput!): PlatformTokenUpdatePayload!
+  "Checks an API key and endpoint with the AI provider without saving them. Without a new key, the stored key of the provider is tested. Workspace administrators only."
+  platformWorkspaceAISettingsConnectionTest(input: PlatformWorkspaceAISettingsConnectionTestInput!): PlatformWorkspaceAISettingsConnectionTestPayload!
+  "Updates the AI agent settings of the workspace. A new or changed API key is checked against the provider before it is saved. Workspace administrators only."
+  platformWorkspaceAISettingsUpdate(input: PlatformWorkspaceAISettingsUpdateInput!): PlatformWorkspaceAISettingsUpdatePayload!
   "Creates a new `PlatformWorkspaceRefreshToken`."
   platformWorkspaceRefreshTokenCreate(input: PlatformWorkspaceRefreshTokenCreateInput!): PlatformWorkspaceRefreshTokenCreatePayload!
   "Creates a new client secret for an existing `PlatformWorkspaceRefreshToken`. Returns the newly generated secret along with the `PlatformWorkspaceRefreshToken`."
@@ -2003,11 +2007,14 @@ type PlatformKeyValueStoreValueTooLargeError implements Error {
   sizeBytes: Int!
 }
 
+"The queries of the platform bounded context."
 type PlatformQueries {
   "Key-value store of the calling app in the workspace of the access token. Requires the `platform:storage.read` or `platform:storage.write` scope."
   keyValueStore: PlatformKeyValueStoreQueries!
   "Context for `TokenQueries`."
   token: TokenQueries!
+  "Context for `PlatformWorkspaceQueries`."
+  workspace: PlatformWorkspaceQueries!
 }
 
 "Error returned by the Token API when a new client secret for a `PlatformWorkspaceRefreshToken` could not be created."
@@ -2103,6 +2110,123 @@ type PlatformTokenUpdatePayload {
 "Error that occurs when access to a workspace is denied for a `PlatformToken`."
 type PlatformTokenWorkspaceAccessDeniedError implements Error {
   message: String!
+}
+
+"The stored settings of a provider that takes the workspace's own API key."
+type PlatformWorkspaceAIProviderSettings {
+  "The custom API endpoint, or null for the provider's default endpoint."
+  endpoint: String
+  "Whether an API key is stored. The key itself is never returned."
+  hasApiKey: Boolean!
+}
+
+"The AI agent settings of a workspace."
+type PlatformWorkspaceAISettings {
+  "The stored settings of the Anthropic provider."
+  anthropic: PlatformWorkspaceAIProviderSettings!
+  "Whether AI agents are turned on for the workspace."
+  isEnabled: Boolean!
+  "The stored settings of the provider of the GPT models."
+  openAI: PlatformWorkspaceAIProviderSettings!
+  "The selected provider: \"BEDROCK\", \"ANTHROPIC\" or \"OPEN_AI\". Null when the stored provider is not one this API offers."
+  provider: String
+}
+
+"The API key contains characters other than visible ASCII."
+type PlatformWorkspaceAISettingsApiKeyInvalidError implements Error {
+  "What went wrong, in English, as a fallback for an error type the client does not know."
+  message: String!
+}
+
+"The provider rejected the API key."
+type PlatformWorkspaceAISettingsApiKeyRejectedError implements Error {
+  "What went wrong, in English, as a fallback for an error type the client does not know."
+  message: String!
+}
+
+"An API key is required: none is stored, or the endpoint changed."
+type PlatformWorkspaceAISettingsApiKeyRequiredError implements Error {
+  "What went wrong, in English, as a fallback for an error type the client does not know."
+  message: String!
+}
+
+"The stored key or endpoint was changed by someone else while the update was being checked."
+type PlatformWorkspaceAISettingsConflictError implements Error {
+  "What went wrong, in English, as a fallback for an error type the client does not know."
+  message: String!
+}
+
+"The result of testing the connection with an AI provider."
+type PlatformWorkspaceAISettingsConnectionTestPayload {
+  "Why the test failed. Empty when it succeeded."
+  errors: [PlatformWorkspaceAISettingsConnectionTestError!]!
+  "Whether the provider accepted the API key at the endpoint."
+  isSuccessful: Boolean!
+}
+
+"The endpoint is not an HTTPS URL on the default port without credentials, query or fragment."
+type PlatformWorkspaceAISettingsEndpointInvalidError implements Error {
+  "What went wrong, in English, as a fallback for an error type the client does not know."
+  message: String!
+}
+
+"The endpoint host is not on a globally reachable address."
+type PlatformWorkspaceAISettingsEndpointNotAllowedError implements Error {
+  "What went wrong, in English, as a fallback for an error type the client does not know."
+  message: String!
+}
+
+"The provider is not one of \"BEDROCK\", \"ANTHROPIC\" or \"OPEN_AI\"."
+type PlatformWorkspaceAISettingsProviderInvalidError implements Error {
+  "What went wrong, in English, as a fallback for an error type the client does not know."
+  message: String!
+}
+
+"The provider has no workspace key or endpoint to test: \"BEDROCK\" runs on models Altium provides."
+type PlatformWorkspaceAISettingsProviderNotTestableError implements Error {
+  "What went wrong, in English, as a fallback for an error type the client does not know."
+  message: String!
+}
+
+"A provider is required when AI agents are turned on."
+type PlatformWorkspaceAISettingsProviderRequiredError implements Error {
+  "What went wrong, in English, as a fallback for an error type the client does not know."
+  message: String!
+}
+
+"The provider could not be reached to check the API key."
+type PlatformWorkspaceAISettingsProviderUnreachableError implements Error {
+  "What went wrong, in English, as a fallback for an error type the client does not know."
+  message: String!
+}
+
+"The result of updating the AI agent settings of the workspace."
+type PlatformWorkspaceAISettingsUpdatePayload {
+  "Why the settings were not saved. Empty when they were."
+  errors: [PlatformWorkspaceAISettingsUpdateError!]!
+  "The saved settings. Null when the errors say why they were not saved."
+  settings: PlatformWorkspaceAISettings
+}
+
+"The AI usage of a workspace in a month."
+type PlatformWorkspaceAIUsage {
+  "The moment (UTC) up to which the usage data is included in `tokensUsed`. Null when it is not known."
+  dataUpToDate: DateTime
+  "The month in the yyyy-MM format."
+  month: String!
+  "The tokens AI agents used in the workspace during the month, up to `dataUpToDate`: input and output of all model calls."
+  tokensUsed: Long!
+}
+
+"The queries about the workspace the access token is for."
+type PlatformWorkspaceQueries {
+  "The AI agent settings of the workspace. Stored API keys are never returned. Workspace administrators only."
+  aiSettings: PlatformWorkspaceAISettings!
+  "The AI usage of the workspace in a month. Refreshed once a day. Workspace administrators only."
+  aiUsage(
+    "The month in the yyyy-MM format, e.g. \"2026-11\"."
+    month: String!
+  ): PlatformWorkspaceAIUsage!
 }
 
 "Represents a `PlatformWorkspaceRefreshToken`, which is used for authentication and authorization when accessing the Altium platform."
@@ -2489,6 +2613,12 @@ union PlatformKeyValueStoreUpdateError = PlatformKeyValueStoreKeyInvalidError | 
 union PlatformTokenDeleteError = PlatformTokenNotFoundError | PlatformTokenDeleteFailedError | PlatformTokenDeletePartiallyFailedError
 
 union PlatformTokenUpdateError = PlatformTokenUpdateInvalidError | PlatformTokenUpdateFailedError | PlatformTokenNameExistsError | PlatformTokenInvalidNameError
+
+"A reason the connection test with the provider failed. The client shows its own localized text for each error type."
+union PlatformWorkspaceAISettingsConnectionTestError = PlatformWorkspaceAISettingsProviderInvalidError | PlatformWorkspaceAISettingsProviderNotTestableError | PlatformWorkspaceAISettingsApiKeyRequiredError | PlatformWorkspaceAISettingsApiKeyInvalidError | PlatformWorkspaceAISettingsApiKeyRejectedError | PlatformWorkspaceAISettingsEndpointInvalidError | PlatformWorkspaceAISettingsEndpointNotAllowedError | PlatformWorkspaceAISettingsProviderUnreachableError
+
+"A reason the AI agent settings were not saved. The client shows its own localized text for each error type."
+union PlatformWorkspaceAISettingsUpdateError = PlatformWorkspaceAISettingsProviderRequiredError | PlatformWorkspaceAISettingsProviderInvalidError | PlatformWorkspaceAISettingsApiKeyRequiredError | PlatformWorkspaceAISettingsApiKeyInvalidError | PlatformWorkspaceAISettingsApiKeyRejectedError | PlatformWorkspaceAISettingsEndpointInvalidError | PlatformWorkspaceAISettingsEndpointNotAllowedError | PlatformWorkspaceAISettingsProviderUnreachableError | PlatformWorkspaceAISettingsConflictError
 
 union PlatformWorkspaceRefreshTokenCreateError = PlatformTokenNameExistsError | PlatformTokenWorkspaceAccessDeniedError | PlatformTokenGenerationError | PlatformTokenQuotaExceededError | PlatformTokenInvalidTokenLifetimeError | PlatformTokenInvalidNameError
 
@@ -3474,6 +3604,28 @@ input PlatformTokenUpdateInput {
   name: String
   "Identifier of the `PlatformToken` to update."
   tokenId: String!
+}
+
+"The provider key and endpoint to test, as they would be saved."
+input PlatformWorkspaceAISettingsConnectionTestInput {
+  "The API key to test. Null tests the stored key of the provider; changing the endpoint requires the key to be entered again."
+  apiKey: String
+  "The custom HTTPS endpoint to test. Null uses the stored endpoint of the provider; an empty string means the provider's default endpoint."
+  endpoint: String
+  "The provider to test: \"ANTHROPIC\" or \"OPEN_AI\"."
+  provider: String!
+}
+
+"The new AI agent settings of the workspace."
+input PlatformWorkspaceAISettingsUpdateInput {
+  "A new API key of the selected provider. Null keeps the stored key; changing the endpoint requires the key to be entered again."
+  apiKey: String
+  "The custom HTTPS endpoint of the selected provider. Null keeps the stored endpoint; an empty string means the provider's default endpoint."
+  endpoint: String
+  "Whether AI agents are turned on. While off, the stored provider settings are kept as they are."
+  isEnabled: Boolean!
+  "The provider to use: \"BEDROCK\", \"ANTHROPIC\" or \"OPEN_AI\". Required when `isEnabled` is true."
+  provider: String
 }
 
 "Input for creating a new `PlatformWorkspaceRefreshToken`."
