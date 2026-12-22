@@ -1,4 +1,4 @@
-# Altium 365 API — Design schema slice (~30329 tokens)
+# Altium 365 API — Design schema slice (~30499 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -168,7 +168,7 @@ type Mutation {
 
 "An error that a mutation reports in its payload."
 interface DesignRuleCheckScriptGenerationMutationError {
-  "A stable code to base the text shown to the user on. One of \"FEATURE_DISABLED\", \"INVALID_PROMPT\", \"INVALID_SCRIPT_KIND\"."
+  "A stable code to base the text shown to the user on. One of \"FEATURE_DISABLED\", \"INVALID_PROMPT\", \"INVALID_SCRIPT_KIND\", \"INVALID_PROJECT_ID\"."
   code: String!
   "What went wrong, for diagnostics or as a fallback when the code is not translated."
   message: String!
@@ -2074,6 +2074,14 @@ type DesignRuleCheckScriptGenerationFeatureDisabledError implements DesignRuleCh
   message: String!
 }
 
+"The example project id is not the GRID of a design project of the current workspace."
+type DesignRuleCheckScriptGenerationInvalidProjectIdError implements DesignRuleCheckScriptGenerationMutationError {
+  "A stable code to base the text shown to the user on. Always \"INVALID_PROJECT_ID\"."
+  code: String!
+  "What went wrong, for diagnostics or as a fallback when the code is not translated."
+  message: String!
+}
+
 "The prompt is missing or does not meet the requirements."
 type DesignRuleCheckScriptGenerationInvalidPromptError implements DesignRuleCheckScriptGenerationMutationError {
   "A stable code to base the text shown to the user on. Always \"INVALID_PROMPT\"."
@@ -2433,7 +2441,7 @@ type UploadRegistrationResult @experimental {
 }
 
 "Why a script generation was not started."
-union DesignRuleCheckScriptGenerationExecuteError = DesignRuleCheckScriptGenerationFeatureDisabledError | DesignRuleCheckScriptGenerationInvalidPromptError | DesignRuleCheckScriptGenerationInvalidScriptKindError
+union DesignRuleCheckScriptGenerationExecuteError = DesignRuleCheckScriptGenerationFeatureDisabledError | DesignRuleCheckScriptGenerationInvalidPromptError | DesignRuleCheckScriptGenerationInvalidScriptKindError | DesignRuleCheckScriptGenerationInvalidProjectIdError
 
 "Input for CAD bending line."
 input DesCadBendingLineInput {
@@ -3242,6 +3250,8 @@ input DesignRuleCheckExecutionConfigurationItemInput @experimental {
 
 "Describes the script to write."
 input DesignRuleCheckScriptGenerationExecuteInput {
+  "Optional. The GRID of a design project of the workspace that shows the model an example of the data a script reads. The script is not written for this project only."
+  projectId: ID
   "What the script has to do, as the user describes it. At most 4000 characters."
   prompt: String!
   "The kind of script to write. One of \"ELECTRICAL_RULE_CHECK\"."

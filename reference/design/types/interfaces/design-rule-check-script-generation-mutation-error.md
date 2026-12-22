@@ -13,7 +13,7 @@ An error that a mutation reports in its payload.
 
 ### Implemented By
 
-[`DesignRuleCheckScriptGenerationFeatureDisabledError`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-feature-disabled-error.md) object · [`DesignRuleCheckScriptGenerationInvalidPromptError`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-invalid-prompt-error.md) object · [`DesignRuleCheckScriptGenerationInvalidScriptKindError`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-invalid-script-kind-error.md) object
+[`DesignRuleCheckScriptGenerationFeatureDisabledError`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-feature-disabled-error.md) object · [`DesignRuleCheckScriptGenerationInvalidProjectIdError`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-invalid-project-id-error.md) object · [`DesignRuleCheckScriptGenerationInvalidPromptError`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-invalid-prompt-error.md) object · [`DesignRuleCheckScriptGenerationInvalidScriptKindError`](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types/objects/design-rule-check-script-generation-invalid-script-kind-error.md) object
 
 ```graphql
 interface DesignRuleCheckScriptGenerationMutationError {
@@ -26,7 +26,7 @@ interface DesignRuleCheckScriptGenerationMutationError {
 
 #### `code` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
-A stable code to base the text shown to the user on. One of "FEATURE\_DISABLED", "INVALID\_PROMPT", "INVALID\_SCRIPT\_KIND".
+A stable code to base the text shown to the user on. One of "FEATURE\_DISABLED", "INVALID\_PROMPT", "INVALID\_SCRIPT\_KIND", "INVALID\_PROJECT\_ID".
 
 #### `message` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 

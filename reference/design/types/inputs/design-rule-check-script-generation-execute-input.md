@@ -17,12 +17,17 @@ Describes the script to write.
 
 ```graphql
 input DesignRuleCheckScriptGenerationExecuteInput {
+  projectId: ID
   prompt: String!
   scriptKind: String!
 }
 ```
 
 ### Fields
+
+#### `projectId` · [`ID`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) scalar
+
+Optional. The GRID of a design project of the workspace that shows the model an example of the data a script reads. The script is not written for this project only.
 
 #### `prompt` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 

@@ -95,7 +95,7 @@ interface DesPermission {
 
 "An error that a mutation reports in its payload."
 interface DesignRuleCheckScriptGenerationMutationError {
-  "A stable code to base the text shown to the user on. One of \"FEATURE_DISABLED\", \"INVALID_PROMPT\", \"INVALID_SCRIPT_KIND\"."
+  "A stable code to base the text shown to the user on. One of \"FEATURE_DISABLED\", \"INVALID_PROMPT\", \"INVALID_SCRIPT_KIND\", \"INVALID_PROJECT_ID\"."
   code: String!
   "What went wrong, for diagnostics or as a fallback when the code is not translated."
   message: String!
@@ -6160,6 +6160,14 @@ type DesignRuleCheckScriptGenerationExecutePayload {
 "The feature is not available for the workspace, for example because it is not licensed."
 type DesignRuleCheckScriptGenerationFeatureDisabledError implements DesignRuleCheckScriptGenerationMutationError {
   "A stable code to base the text shown to the user on. Always \"FEATURE_DISABLED\"."
+  code: String!
+  "What went wrong, for diagnostics or as a fallback when the code is not translated."
+  message: String!
+}
+
+"The example project id is not the GRID of a design project of the current workspace."
+type DesignRuleCheckScriptGenerationInvalidProjectIdError implements DesignRuleCheckScriptGenerationMutationError {
+  "A stable code to base the text shown to the user on. Always \"INVALID_PROJECT_ID\"."
   code: String!
   "What went wrong, for diagnostics or as a fallback when the code is not translated."
   message: String!
@@ -12995,6 +13003,8 @@ type SupSoftwareProjectEvalKitProjectSource {
   artifact: SupSoftwareProjectEvalKitProjectSourceArtifact
   "The artifact version."
   artifactVersion: String
+  "The commit SHA of the project source."
+  commitSha: String
   "The URL of the config XML."
   configXmlUrl: String!
   "The device family of the project source."
@@ -14028,7 +14038,7 @@ union DesUnionPayload = DesComponent | DesErrorPayload
 union DesWorkspaceInsInsightHistoryAction = DesWorkspaceInsInsightSeverityChangedAction | DesWorkspaceInsInsightEntityLinksChangedAction | DesWorkspaceInsInsightStatusChangedAction | DesWorkspaceInsInsightTaskLinksChangedAction | DesWorkspaceInsInsightCommentLinksChangedAction | DesWorkspaceInsInsightDataChangedAction
 
 "Why a script generation was not started."
-union DesignRuleCheckScriptGenerationExecuteError = DesignRuleCheckScriptGenerationFeatureDisabledError | DesignRuleCheckScriptGenerationInvalidPromptError | DesignRuleCheckScriptGenerationInvalidScriptKindError
+union DesignRuleCheckScriptGenerationExecuteError = DesignRuleCheckScriptGenerationFeatureDisabledError | DesignRuleCheckScriptGenerationInvalidPromptError | DesignRuleCheckScriptGenerationInvalidScriptKindError | DesignRuleCheckScriptGenerationInvalidProjectIdError
 
 union GloAddAppClientSecretError = GloAppNotFoundError | GloAppMissingOAuthClientError | GloAppDeletedError | GloAppClientSecretNotAddedError
 
@@ -17021,6 +17031,8 @@ input DesignRuleCheckExecutionConfigurationItemInput @experimental {
 
 "Describes the script to write."
 input DesignRuleCheckScriptGenerationExecuteInput {
+  "Optional. The GRID of a design project of the workspace that shows the model an example of the data a script reads. The script is not written for this project only."
+  projectId: ID
   "What the script has to do, as the user describes it. At most 4000 characters."
   prompt: String!
   "The kind of script to write. One of \"ELECTRICAL_RULE_CHECK\"."
@@ -19304,6 +19316,8 @@ input SupEvalKitUpdateEvalKitStatusInput {
 input SupEvalKitUpsertCompatibleEvalKitProjectSourceInput {
   "The artifact version, e.g. fsp_6.4.0. It is not used to find an existing project source: a different version updates it."
   artifactVersion: String!
+  "Optional commit SHA of the project source."
+  commitSha: String
   "The device family of the project source."
   family: SupSoftwareProjectEvalKitProjectSourceDeviceFamily!
   "The driver framework of the project source."

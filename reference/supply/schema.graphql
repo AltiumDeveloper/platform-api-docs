@@ -1,4 +1,4 @@
-# Altium 365 API — Supply schema slice (~31379 tokens)
+# Altium 365 API — Supply schema slice (~31411 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -1120,6 +1120,8 @@ type SupSoftwareProjectEvalKitProjectSource {
   artifact: SupSoftwareProjectEvalKitProjectSourceArtifact
   "The artifact version."
   artifactVersion: String
+  "The commit SHA of the project source."
+  commitSha: String
   "The URL of the config XML."
   configXmlUrl: String!
   "The device family of the project source."
@@ -2081,6 +2083,8 @@ input SupEvalKitUpdateEvalKitStatusInput {
 input SupEvalKitUpsertCompatibleEvalKitProjectSourceInput {
   "The artifact version, e.g. fsp_6.4.0. It is not used to find an existing project source: a different version updates it."
   artifactVersion: String!
+  "Optional commit SHA of the project source."
+  commitSha: String
   "The device family of the project source."
   family: SupSoftwareProjectEvalKitProjectSourceDeviceFamily!
   "The driver framework of the project source."

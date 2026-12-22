@@ -18,6 +18,7 @@ A project source to insert or update.
 ```graphql
 input SupEvalKitUpsertCompatibleEvalKitProjectSourceInput {
   artifactVersion: String!
+  commitSha: String
   family: SupSoftwareProjectEvalKitProjectSourceDeviceFamily!
   framework: SupSoftwareProjectEvalKitProjectSourceFramework!
   reference: String
@@ -33,6 +34,10 @@ input SupEvalKitUpsertCompatibleEvalKitProjectSourceInput {
 #### `artifactVersion` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 The artifact version, e.g. fsp\_6.4.0. It is not used to find an existing project source: a different version updates it.
+
+#### `commitSha` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
+
+Optional commit SHA of the project source.
 
 #### `family` · [`SupSoftwareProjectEvalKitProjectSourceDeviceFamily!`](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types/enums/sup-software-project-eval-kit-project-source-device-family.md) non-null enum
 

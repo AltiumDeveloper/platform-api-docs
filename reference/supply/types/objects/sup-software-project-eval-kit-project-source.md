@@ -17,6 +17,7 @@ deprecated: false
 type SupSoftwareProjectEvalKitProjectSource {
   artifact: SupSoftwareProjectEvalKitProjectSourceArtifact
   artifactVersion: String
+  commitSha: String
   configXmlUrl: String!
   family: SupSoftwareProjectEvalKitProjectSourceDeviceFamily
   framework: SupSoftwareProjectEvalKitProjectSourceFramework
@@ -38,6 +39,10 @@ The artifact associated with the project source.
 #### `artifactVersion` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
 The artifact version.
+
+#### `commitSha` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
+
+The commit SHA of the project source.
 
 #### `configXmlUrl` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 

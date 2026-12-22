@@ -46,7 +46,7 @@ Look up entities by identifier:
 | - | - | - |
 | Queries | 31 | 18 |
 | Mutations | 12 | 3 |
-| Objects | 142 | 31 |
+| Objects | 143 | 31 |
 | Inputs | 60 | 8 |
 | Enums | 26 | 0 |
 | Interfaces | 1 | 0 |
