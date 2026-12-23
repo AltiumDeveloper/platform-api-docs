@@ -20,6 +20,7 @@ type DesPartComponentUsagesConnection {
   edges: [DesPartComponentUsagesEdge!]
   nodes: [DesPartComponentRevisionUsage!]
   pageInfo: PageInfo!
+  totalCount: Int!
 }
 ```
 
@@ -36,3 +37,7 @@ A flattened list of the nodes.
 #### `pageInfo` · [`PageInfo!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/objects/page-info.md) non-null object
 
 Information to aid in pagination.
+
+#### `totalCount` · [`Int!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/int.md) non-null scalar
+
+Identifies the total count of items in the connection.

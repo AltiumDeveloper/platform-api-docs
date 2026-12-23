@@ -1,4 +1,4 @@
-# Altium 365 API — Library Management schema slice (~27657 tokens)
+# Altium 365 API — Library Management schema slice (~27751 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -944,6 +944,8 @@ type DesPartBomOrProjectUsagesConnection {
   nodes: [DesPartBomOrProjectUsage!]
   "Information to aid in pagination."
   pageInfo: PageInfo!
+  "Identifies the total count of items in the connection."
+  totalCount: Int!
 }
 
 "An edge in a connection."
@@ -1064,6 +1066,8 @@ type DesPartComponentUsagesConnection {
   nodes: [DesPartComponentRevisionUsage!]
   "Information to aid in pagination."
   pageInfo: PageInfo!
+  "Identifies the total count of items in the connection."
+  totalCount: Int!
 }
 
 "An edge in a connection."
@@ -1718,6 +1722,8 @@ type DesPartTag {
 type DesPartTopBomOrProjectUsages {
   "Whether the part has more usages than these. Use the `desPartBomOrProjectUsages` query to get all of them."
   hasMore: Boolean!
+  "The number of all usages of the part in BOMs, consolidated BOMs, their releases, projects and assembly variants."
+  totalCount: Int!
   "The usages, the most relevant first."
   usages: [DesPartBomOrProjectUsage!]!
 }
@@ -1726,6 +1732,8 @@ type DesPartTopBomOrProjectUsages {
 type DesPartTopComponentUsages {
   "Whether the part has more usages than these. Use the `desPartComponentUsages` query to get all of them."
   hasMore: Boolean!
+  "The number of all usages of the part in component revisions."
+  totalCount: Int!
   "The usages, the most relevant first."
   usages: [DesPartComponentRevisionUsage!]!
 }
