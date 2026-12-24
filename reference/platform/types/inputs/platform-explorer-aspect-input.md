@@ -34,7 +34,7 @@ Key of the aspect, '\<namespace>.\<name>': at most 64 characters, ASCII letters,
 
 #### `requiredOperation` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
-Identifier (GUID) of the operation permission a user needs to see the value. When not set, everyone who can see the entity sees it.
+Identifier (GUID) of the operation permission a user needs to see the value. When not set, everyone who can see the entity sees it. Users without the permission see that the value exists, but not the value.
 
 #### `value` · [`PlatformExplorerAspectValueInput`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/inputs/platform-explorer-aspect-value-input.md) input
 

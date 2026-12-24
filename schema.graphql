@@ -18095,7 +18095,7 @@ input PlatformExplorerAspectInput {
   computedAt: DateTime!
   "Key of the aspect, '<namespace>.<name>': at most 64 characters, ASCII letters, digits, '_' and '-'. A key keeps the type of its first value; to change the type, use a new key."
   key: String!
-  "Identifier (GUID) of the operation permission a user needs to see the value. When not set, everyone who can see the entity sees it."
+  "Identifier (GUID) of the operation permission a user needs to see the value. When not set, everyone who can see the entity sees it. Users without the permission see that the value exists, but not the value."
   requiredOperation: String
   "The value, or null to clear it. To keep showing the last known value, leave the aspect out of the call instead."
   value: PlatformExplorerAspectValueInput
