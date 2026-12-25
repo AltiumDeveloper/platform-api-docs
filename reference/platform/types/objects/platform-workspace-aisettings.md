@@ -32,16 +32,16 @@ type PlatformWorkspaceAISettings {
 
 #### `anthropic` · [`PlatformWorkspaceAIProviderSettings!`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/platform-workspace-aiprovider-settings.md) non-null object
 
-The stored settings of the Anthropic provider.
+The stored settings of the Anthropic provider. Workspace administrators only.
 
 #### `isEnabled` · [`Boolean!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) non-null scalar
 
-Whether AI agents are turned on for the workspace.
+Whether AI agents are turned on for the workspace. Available to all workspace members.
 
 #### `openAI` · [`PlatformWorkspaceAIProviderSettings!`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/platform-workspace-aiprovider-settings.md) non-null object
 
-The stored settings of the provider of the GPT models.
+The stored settings of the provider of the GPT models. Workspace administrators only.
 
 #### `provider` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
-The selected provider: "BEDROCK", "ANTHROPIC" or "OPEN\_AI". Null when the stored provider is not one this API offers.
+The selected provider: "BEDROCK", "ANTHROPIC" or "OPEN\_AI". Null when the stored provider is not one this API offers. Workspace administrators only.

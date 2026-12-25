@@ -17,14 +17,12 @@ Input for evaluation kit update.
 
 ```graphql
 input SupEvalKitUpdateEvalKitInput {
-  addCompatibleSoftwareProjectIds: [ID!] @deprecated
   addPartIds: [String!]
   addRefDesignIds: [ID!]
   description: String
   id: ID!
   newPreviewImages: [SupEvalKitFileInput!]
   publisherId: String
-  removeCompatibleSoftwareProjectIds: [ID!] @deprecated
   removePartIds: [String!]
   removeRefDesignIds: [ID!]
   sourceFile: SupEvalKitFileInput
@@ -83,17 +81,3 @@ The evaluation kit status. The current status is kept if not specified.
 #### `title` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
 The evaluation kit title.
-
-#### Deprecated
-
-#### `addCompatibleSoftwareProjectIds` · [`[ID!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) **DEPRECATED** list scalar
-
-> **Deprecated:** AddCompatibleSoftwareProjectIds is deprecated and no longer accepted.
-
-Add list of Compatible Software Project identifiers associated with the evaluation kit.
-
-#### `removeCompatibleSoftwareProjectIds` · [`[ID!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) **DEPRECATED** list scalar
-
-> **Deprecated:** RemoveCompatibleSoftwareProjectIds is deprecated and no longer accepted.
-
-Remove list of Compatible Software Project identifiers associated with the evaluation kit.

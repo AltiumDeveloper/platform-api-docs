@@ -9849,13 +9849,13 @@ type PlatformWorkspaceAIProviderSettings {
 
 "The AI agent settings of a workspace."
 type PlatformWorkspaceAISettings {
-  "The stored settings of the Anthropic provider."
+  "The stored settings of the Anthropic provider. Workspace administrators only."
   anthropic: PlatformWorkspaceAIProviderSettings!
-  "Whether AI agents are turned on for the workspace."
+  "Whether AI agents are turned on for the workspace. Available to all workspace members."
   isEnabled: Boolean!
-  "The stored settings of the provider of the GPT models."
+  "The stored settings of the provider of the GPT models. Workspace administrators only."
   openAI: PlatformWorkspaceAIProviderSettings!
-  "The selected provider: \"BEDROCK\", \"ANTHROPIC\" or \"OPEN_AI\". Null when the stored provider is not one this API offers."
+  "The selected provider: \"BEDROCK\", \"ANTHROPIC\" or \"OPEN_AI\". Null when the stored provider is not one this API offers. Workspace administrators only."
   provider: String
 }
 
@@ -9947,7 +9947,7 @@ type PlatformWorkspaceAIUsage {
 
 "The queries about the workspace the access token is for."
 type PlatformWorkspaceQueries {
-  "The AI agent settings of the workspace. Stored API keys are never returned. Workspace administrators only."
+  "The AI agent settings of the workspace. Stored API keys are never returned. Whether AI agents are turned on is available to all workspace members, the other settings to workspace administrators only."
   aiSettings: PlatformWorkspaceAISettings!
   "The AI usage of the workspace in a month. Refreshed once a day. Workspace administrators only."
   aiUsage(
@@ -19089,8 +19089,6 @@ input SupEvalKitCompatibleSoftwareProjectFilterInput {
 
 "Input for evaluation kit creation."
 input SupEvalKitCreateEvalKitInput {
-  "The list of Compatible Software Project identifiers associated with the evaluation kit."
-  compatibleSoftwareProjectIds: [ID!] @deprecated(reason: "CompatibleSoftwareProjectIds is deprecated and no longer accepted.")
   "The evaluation kit description."
   description: String
   "The list of Part identifiers associated with the evaluation kit."
@@ -19282,8 +19280,6 @@ input SupEvalKitUnsetMainRefDesignInput {
 
 "Input for evaluation kit update."
 input SupEvalKitUpdateEvalKitInput {
-  "Add list of Compatible Software Project identifiers associated with the evaluation kit."
-  addCompatibleSoftwareProjectIds: [ID!] @deprecated(reason: "AddCompatibleSoftwareProjectIds is deprecated and no longer accepted.")
   "Add list of Part identifiers associated with the evaluation kit."
   addPartIds: [String!]
   "Add list of Reference Design identifiers associated with the evaluation kit."
@@ -19296,8 +19292,6 @@ input SupEvalKitUpdateEvalKitInput {
   newPreviewImages: [SupEvalKitFileInput!]
   "The publisher identifier."
   publisherId: String
-  "Remove list of Compatible Software Project identifiers associated with the evaluation kit."
-  removeCompatibleSoftwareProjectIds: [ID!] @deprecated(reason: "RemoveCompatibleSoftwareProjectIds is deprecated and no longer accepted.")
   "Remove list of Part identifiers associated with the evaluation kit."
   removePartIds: [String!]
   "Remove list of Reference Design identifiers associated with the evaluation kit."

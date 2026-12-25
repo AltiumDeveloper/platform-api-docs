@@ -548,6 +548,20 @@ deprecated: false
 
 # Altium 365 API
 
+### 24-Dec-2026
+
+#### 🔴 Breaking Changes (3)
+
+##### Supply
+
+###### Input / Payload
+
+− Input field `compatibleSoftwareProjectIds` (deprecated) was removed from input object type `SupEvalKitCreateEvalKitInput`
+
+− Input field `addCompatibleSoftwareProjectIds` (deprecated) was removed from input object type `SupEvalKitUpdateEvalKitInput`
+
+− Input field `removeCompatibleSoftwareProjectIds` (deprecated) was removed from input object type `SupEvalKitUpdateEvalKitInput`
+
 ### 23-Dec-2026
 
 #### ✅ Non-Breaking Changes (4)
@@ -33564,7 +33578,7 @@ deprecated: false
 
 # platform.workspace.aiSettings
 
-The AI agent settings of the workspace. Stored API keys are never returned. Workspace administrators only.
+The AI agent settings of the workspace. Stored API keys are never returned. Whether AI agents are turned on is available to all workspace members, the other settings to workspace administrators only.
 
 ```graphql
 platform {
@@ -43088,19 +43102,19 @@ type PlatformWorkspaceAISettings {
 
 #### `anthropic` · [`PlatformWorkspaceAIProviderSettings!`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/platform-workspace-aiprovider-settings.md) non-null object
 
-The stored settings of the Anthropic provider.
+The stored settings of the Anthropic provider. Workspace administrators only.
 
 #### `isEnabled` · [`Boolean!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/boolean.md) non-null scalar
 
-Whether AI agents are turned on for the workspace.
+Whether AI agents are turned on for the workspace. Available to all workspace members.
 
 #### `openAI` · [`PlatformWorkspaceAIProviderSettings!`](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types/objects/platform-workspace-aiprovider-settings.md) non-null object
 
-The stored settings of the provider of the GPT models.
+The stored settings of the provider of the GPT models. Workspace administrators only.
 
 #### `provider` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
-The selected provider: "BEDROCK", "ANTHROPIC" or "OPEN\_AI". Null when the stored provider is not one this API offers.
+The selected provider: "BEDROCK", "ANTHROPIC" or "OPEN\_AI". Null when the stored provider is not one this API offers. Workspace administrators only.
 
 ---
 title: "PlatformWorkspaceAISettingsApiKeyInvalidError"
@@ -98957,7 +98971,6 @@ Input for evaluation kit creation.
 
 ```graphql
 input SupEvalKitCreateEvalKitInput {
-  compatibleSoftwareProjectIds: [ID!] @deprecated
   description: String
   partIds: [String!]
   previewImages: [SupEvalKitFileInput!]!
@@ -99007,14 +99020,6 @@ The evaluation kit status. Defaults to DRAFT if not specified.
 #### `title` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 The evaluation kit title.
-
-#### Deprecated
-
-#### `compatibleSoftwareProjectIds` · [`[ID!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) **DEPRECATED** list scalar
-
-> **Deprecated:** CompatibleSoftwareProjectIds is deprecated and no longer accepted.
-
-The list of Compatible Software Project identifiers associated with the evaluation kit.
 
 ---
 title: "SupEvalKitDeleteDevicesInput"
@@ -99724,14 +99729,12 @@ Input for evaluation kit update.
 
 ```graphql
 input SupEvalKitUpdateEvalKitInput {
-  addCompatibleSoftwareProjectIds: [ID!] @deprecated
   addPartIds: [String!]
   addRefDesignIds: [ID!]
   description: String
   id: ID!
   newPreviewImages: [SupEvalKitFileInput!]
   publisherId: String
-  removeCompatibleSoftwareProjectIds: [ID!] @deprecated
   removePartIds: [String!]
   removeRefDesignIds: [ID!]
   sourceFile: SupEvalKitFileInput
@@ -99790,20 +99793,6 @@ The evaluation kit status. The current status is kept if not specified.
 #### `title` · [`String`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) scalar
 
 The evaluation kit title.
-
-#### Deprecated
-
-#### `addCompatibleSoftwareProjectIds` · [`[ID!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) **DEPRECATED** list scalar
-
-> **Deprecated:** AddCompatibleSoftwareProjectIds is deprecated and no longer accepted.
-
-Add list of Compatible Software Project identifiers associated with the evaluation kit.
-
-#### `removeCompatibleSoftwareProjectIds` · [`[ID!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) **DEPRECATED** list scalar
-
-> **Deprecated:** RemoveCompatibleSoftwareProjectIds is deprecated and no longer accepted.
-
-Remove list of Compatible Software Project identifiers associated with the evaluation kit.
 
 ---
 title: "SupEvalKitUpdateEvalKitStatusInput"

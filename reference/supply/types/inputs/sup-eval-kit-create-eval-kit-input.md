@@ -17,7 +17,6 @@ Input for evaluation kit creation.
 
 ```graphql
 input SupEvalKitCreateEvalKitInput {
-  compatibleSoftwareProjectIds: [ID!] @deprecated
   description: String
   partIds: [String!]
   previewImages: [SupEvalKitFileInput!]!
@@ -67,11 +66,3 @@ The evaluation kit status. Defaults to DRAFT if not specified.
 #### `title` · [`String!`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 The evaluation kit title.
-
-#### Deprecated
-
-#### `compatibleSoftwareProjectIds` · [`[ID!]`](https://altiumdeveloper.github.io/platform-api-docs/reference/common/types/scalars/id.md) **DEPRECATED** list scalar
-
-> **Deprecated:** CompatibleSoftwareProjectIds is deprecated and no longer accepted.
-
-The list of Compatible Software Project identifiers associated with the evaluation kit.

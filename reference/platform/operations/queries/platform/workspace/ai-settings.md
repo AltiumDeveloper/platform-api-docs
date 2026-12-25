@@ -9,7 +9,7 @@ deprecated: false
 
 # platform.workspace.aiSettings
 
-The AI agent settings of the workspace. Stored API keys are never returned. Workspace administrators only.
+The AI agent settings of the workspace. Stored API keys are never returned. Whether AI agents are turned on is available to all workspace members, the other settings to workspace administrators only.
 
 ```graphql
 platform {
