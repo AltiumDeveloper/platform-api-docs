@@ -11,11 +11,9 @@ deprecated: false
 
 Parts, offers, part families, reference designs, evaluation kits, software projects and solution templates.
 
+Concepts: see the **Supply** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/supply/)
+
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types.txt)
-
-## Common Data Model
-
-- [Supply](https://altiumdeveloper.github.io/cdm/subsets/supply/) — Models the supply catalog: manufacturer parts with their aggregated sourcing data and distributor offers, the companies acting as their manufacturers or distributors, and the vendor-specific part family hierarchy, along with catalog content such as reference designs, evaluation kits, solution templates and software projects. Part, offer and company data correspond to the supply chain data that Octopart aggregates and serves through the Octopart API.
 
 ## Entities
 

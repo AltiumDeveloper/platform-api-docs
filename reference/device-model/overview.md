@@ -11,11 +11,9 @@ deprecated: false
 
 Embedded device models (digital twins) with their address maps, registers, peripherals, pins and ports.
 
+Concepts: see the **Device Model** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/deviceModel/)
+
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types.txt)
-
-## Common Data Model
-
-- [Device Model](https://altiumdeveloper.github.io/cdm/subsets/deviceModel/) — Models an embedded device (e.g. an MCU), which the CDM calls a digital twin: its processors; its address map with memories, registers, bit fields and their enumerated values; its peripherals with their instances, modes and configurations; and its pins and ports with the alternative functions of each port. A configured device model filters the full model to one device configuration, which in the product is edited on a hardware component in an ESD document.
 
 ## Entities
 

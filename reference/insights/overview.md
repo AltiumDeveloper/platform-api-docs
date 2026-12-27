@@ -11,11 +11,9 @@ deprecated: false
 
 Workspace insights about parts and designs.
 
+Concepts: see the **Insights** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/insights/)
+
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/types.txt)
-
-## Common Data Model
-
-- [Insights](https://altiumdeveloper.github.io/cdm/subsets/insights/) — Models insights: findings, detected asynchronously, that give the user insight within one domain area and can be followed up by tasks. There are two concrete kinds. A part insight concerns one Workspace part, may be informed by BOMs or design projects, and occurs in BOM releases, project releases or component revisions. A design insight concerns a design and is part of a design review.
 
 ## Entities
 

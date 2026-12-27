@@ -11,11 +11,9 @@ deprecated: false
 
 Hardware projects, design data, rule checks, comparisons and project releases.
 
+Concepts: see the **Design** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/design/)
+
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/design/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/design/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types.txt)
-
-## Common Data Model
-
-- [Design](https://altiumdeveloper.github.io/cdm/subsets/design/) — Models design projects stored in a Workspace, including multi-board and harness projects, with their parameters, variants and releases, the manufacturing packages shared from releases, project templates with their revisions, and rule checks run against projects. It corresponds to Workspace projects in Altium 365 and Altium Designer, from project creation through to design release.
 
 ## Entities
 

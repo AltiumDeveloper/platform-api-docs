@@ -11,11 +11,9 @@ deprecated: false
 
 Managed BOMs, BOM releases and BOM items.
 
+Concepts: see the **Procurement** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/procurement/)
+
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/types.txt)
-
-## Common Data Model
-
-- [Procurement](https://altiumdeveloper.github.io/cdm/subsets/procurement/) — Models bills of materials: BOMs kept in a Workspace and worked on in the BOM Portal (managed and consolidated BOMs) with their releases, global BOMs, which are not tied to a Workspace, and BOM lines with their alternate and substitute parts and the issues found when a BOM is analysed. It corresponds to the Altium 365 BOM Portal.
 
 ## Entities
 
