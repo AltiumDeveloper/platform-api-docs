@@ -11,9 +11,11 @@ deprecated: false
 
 Environment configuration and templates: project templates, settings templates, managed sheet templates and their revisions.
 
-Concepts: see the **Configuration Management** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/configuration/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/configuration-management/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/configuration-management/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/configuration-management/types.txt)
+
+## Common Data Model
+
+- [Configuration Management](https://altiumdeveloper.github.io/cdm/subsets/configuration/) — Models environment configurations, which restrict the Altium Designer working environment of the Workspace members they target to approved configuration data, together with schematic templates and their revisions stored as Workspace Items. In Altium 365 this corresponds to environment configuration management through the Team Configuration Center.
 
 ## Entities
 

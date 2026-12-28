@@ -32066,9 +32066,11 @@ deprecated: false
 
 Workspaces, users and organizations, apps and tokens, folders, generic revisions, permissions and settings, lifecycle definitions and revision naming schemes, domain events, notifications, solutions and the knowledge graph.
 
-Concepts: see the **Platform** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/platform/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types.txt)
+
+## Common Data Model
+
+- [Platform](https://altiumdeveloper.github.io/cdm/subsets/platform/) — Models the platform-wide objects that other bounded contexts build on: organizations (Company Accounts) with their users and user groups, Workspaces with their members and groups, applications, event subscriptions, and Renesas 365 solutions with their releases. It also holds the lifecycle definitions (with their stages and states) and revision naming schemes that govern Workspace Items. Organization-level data is managed in the Company Dashboard; Workspace-level configuration, including these definitions and schemes, is managed from Altium Designer or the Workspace browser interface.
 
 ## Entities
 
@@ -52432,9 +52434,11 @@ deprecated: false
 
 Hardware projects, design data, rule checks, comparisons and project releases.
 
-Concepts: see the **Design** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/design/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/design/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/design/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/design/types.txt)
+
+## Common Data Model
+
+- [Design](https://altiumdeveloper.github.io/cdm/subsets/design/) — Models design projects stored in a Workspace, including multi-board and harness projects, with their parameters, variants and releases, the manufacturing packages shared from releases, project templates with their revisions, and rule checks run against projects. It corresponds to Workspace projects in Altium 365 and Altium Designer, from project creation through to design release.
 
 ## Entities
 
@@ -66350,9 +66354,11 @@ deprecated: false
 
 Workspace insights about parts and designs.
 
-Concepts: see the **Insights** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/insights/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/insights/types.txt)
+
+## Common Data Model
+
+- [Insights](https://altiumdeveloper.github.io/cdm/subsets/insights/) — Models insights: findings, detected asynchronously, that give the user insight within one domain area and can be followed up by tasks. There are two concrete kinds. A part insight concerns one Workspace part, may be informed by BOMs or design projects, and occurs in BOM releases, project releases or component revisions. A design insight concerns a design and is part of a design review.
 
 ## Entities
 
@@ -68883,9 +68889,11 @@ deprecated: false
 
 Managed components, component templates, parts, symbols, footprints, datasheets, reuse blocks and library search.
 
-Concepts: see the **Library Management** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/library/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types.txt)
+
+## Common Data Model
+
+- [Library Management](https://altiumdeveloper.github.io/cdm/subsets/library/) — Models the components stored in a Workspace and their revisions, the symbols, footprints, parameters, datasheets and part choices that make them up, and the component templates they can be created from. It also covers manufacturer parts in the Workspace part catalog, part requests, and reusable design content such as reuse blocks, managed sheets, and schematic and PCB snippets. It corresponds to Workspace components and design reuse in Altium Designer and Altium 365.
 
 ## Entities
 
@@ -82039,9 +82047,11 @@ deprecated: false
 
 Comments, comment threads, mentions, annotations and tasks.
 
-Concepts: see the **Collaboration** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/collaboration/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/collaboration/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/collaboration/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/collaboration/types.txt)
+
+## Common Data Model
+
+- [Collaboration](https://altiumdeveloper.github.io/cdm/subsets/collaboration/) — Models collaboration on Workspace content: comment threads attached to a point, object or area of a document, the individual comments in each thread, tasks that assign work to users or teams, and design reviews in which assigned reviewers assess a snapshot of a design project. In the product, comments are placed on documents of Workspace projects (e.g. through the Comments and Tasks panel in Altium Designer), and tasks are tracked on the Tasks page of a Workspace.
 
 ## Entities
 
@@ -84985,9 +84995,11 @@ deprecated: false
 
 Environment configuration and templates: project templates, settings templates, managed sheet templates and their revisions.
 
-Concepts: see the **Configuration Management** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/configuration/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/configuration-management/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/configuration-management/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/configuration-management/types.txt)
+
+## Common Data Model
+
+- [Configuration Management](https://altiumdeveloper.github.io/cdm/subsets/configuration/) — Models environment configurations, which restrict the Altium Designer working environment of the Workspace members they target to approved configuration data, together with schematic templates and their revisions stored as Workspace Items. In Altium 365 this corresponds to environment configuration management through the Team Configuration Center.
 
 ## Entities
 
@@ -85387,9 +85399,11 @@ deprecated: false
 
 Managed BOMs, BOM releases and BOM items.
 
-Concepts: see the **Procurement** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/procurement/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/procurement/types.txt)
+
+## Common Data Model
+
+- [Procurement](https://altiumdeveloper.github.io/cdm/subsets/procurement/) — Models bills of materials: BOMs kept in a Workspace and worked on in the BOM Portal (managed and consolidated BOMs) with their releases, global BOMs, which are not tied to a Workspace, and BOM lines with their alternate and substitute parts and the issues found when a BOM is analysed. It corresponds to the Altium 365 BOM Portal.
 
 ## Entities
 
@@ -89151,9 +89165,11 @@ deprecated: false
 
 Parts, offers, part families, reference designs, evaluation kits, software projects and solution templates.
 
-Concepts: see the **Supply** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/supply/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/supply/types.txt)
+
+## Common Data Model
+
+- [Supply](https://altiumdeveloper.github.io/cdm/subsets/supply/) — Models the supply catalog: manufacturer parts with their aggregated sourcing data and distributor offers, the companies acting as their manufacturers or distributors, and the vendor-specific part family hierarchy, along with catalog content such as reference designs, evaluation kits, solution templates and software projects. Part, offer and company data correspond to the supply chain data that Octopart aggregates and serves through the Octopart API.
 
 ## Entities
 
@@ -104182,9 +104198,11 @@ deprecated: false
 
 Extension points, scripts, script executions and workflows.
 
-Concepts: see the **Customization** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/customization/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types.txt)
+
+## Common Data Model
+
+- [Customization](https://altiumdeveloper.github.io/cdm/subsets/customization/) — Models ways to customize and automate a Workspace: process workflows, and scripts with their versions, their executions and the event raised when an execution completes. In the product, each workflow belongs to a process definition that a Workspace administrator creates and manages in the Workspace browser interface.
 
 ## Entities
 
@@ -108604,9 +108622,12 @@ deprecated: false
 
 Electronic system design documents, system models and software libraries.
 
-Concepts: see the **System Design** bounded context in the Common Data Model: [system](https://altiumdeveloper.github.io/cdm/subsets/system/), [system-sdm](https://altiumdeveloper.github.io/cdm/subsets/system-sdm/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/system-design/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/system-design/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/system-design/types.txt)
+
+## Common Data Model
+
+- [System Design](https://altiumdeveloper.github.io/cdm/subsets/system/) — Models the Electronic System Design (ESD) document of a Renesas 365 solution: a system-level block diagram of functional blocks with their key (hardware) and software components, ports and parameters, the connections between blocks, and entries for the hardware and software projects that implement the system. It corresponds to Electronic System Design in a Renesas 365 Workspace; a Global ESD has the same content outside of any Workspace.
+- [System Design - System Data Model](https://altiumdeveloper.github.io/cdm/subsets/system-sdm/) — Models the System Data Model (SDM) of a Renesas 365 solution and its versions, each combining a functional model with device, hardware and software models, plus metadata recording who created a version and with which application, and client-specific metadata (e.g. for ESD, Altium Designer or e² studio). The ESD document and e² studio push changes to and pull changes from the SDM, and Altium Designer pulls it into hardware projects.
 
 ## Entities
 
@@ -111771,9 +111792,11 @@ deprecated: false
 
 Requirements projects and requirements data.
 
-Concepts: see the **Requirements** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/requirements/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/requirements/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/requirements/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/requirements/types.txt)
+
+## Common Data Model
+
+- [Requirements](https://altiumdeveloper.github.io/cdm/subsets/requirements/) — Models requirements and their revisions, the specifications that group them, baselines approved for execution, change requests, the requirements projects that scope this work, and verification cases that provide evidence against requirements; most of its classes are experimental. It corresponds to requirements management and verification & validation in the Altium 365 Requirements Portal.
 
 ## Entry points
 
@@ -111920,9 +111943,11 @@ deprecated: false
 
 Embedded device models (digital twins) with their address maps, registers, peripherals, pins and ports.
 
-Concepts: see the **Device Model** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/deviceModel/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/device-model/types.txt)
+
+## Common Data Model
+
+- [Device Model](https://altiumdeveloper.github.io/cdm/subsets/deviceModel/) — Models an embedded device (e.g. an MCU), which the CDM calls a digital twin: its processors; its address map with memories, registers, bit fields and their enumerated values; its peripherals with their instances, modes and configurations; and its pins and ports with the alternative functions of each port. A configured device model filters the full model to one device configuration, which in the product is edited on a hardware component in an ESD document.
 
 ## Entities
 
@@ -117250,9 +117275,11 @@ deprecated: false
 
 Embedded software projects, device configurations and their revisions, AI models and simulations.
 
-Concepts: see the **Software** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/software/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/software/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/software/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types.txt)
+
+## Common Data Model
+
+- [Software](https://altiumdeveloper.github.io/cdm/subsets/software/) — Models the embedded software of a Renesas 365 solution: software projects with their releases and build artifacts, device configurations (with revisions) and their pin assignments, AI models, and human interface device (HID) projects with their capacitive touch configurations, tuning results and monitoring logs. In Renesas 365 the software project is the software part of a solution, edited in the built-in Web IDE or in e² studio; a device configuration there also covers the ports, package information and peripherals of a hardware component.
 
 ## Entities
 
@@ -120522,9 +120549,11 @@ deprecated: false
 
 Devices, fleets, update packages, deployments and their results, and device metrics for over-the-air firmware updates.
 
-Concepts: see the **Over-the-Air Updates** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/ota/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types.txt)
+
+## Common Data Model
+
+- [Over-the-Air Updates](https://altiumdeveloper.github.io/cdm/subsets/ota/) — Models over-the-air (OTA) firmware and software updates: devices with the packages installed on them, fleets that group devices, packages with their version, size, checksums and target hardware, deployments that request packages to be rolled out to a device or fleet, the deployment results that record the outcome on each targeted device, and the metrics reported by devices. All classes are experimental.
 
 ## Entities
 

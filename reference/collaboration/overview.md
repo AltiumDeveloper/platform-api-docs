@@ -11,9 +11,11 @@ deprecated: false
 
 Comments, comment threads, mentions, annotations and tasks.
 
-Concepts: see the **Collaboration** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/collaboration/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/collaboration/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/collaboration/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/collaboration/types.txt)
+
+## Common Data Model
+
+- [Collaboration](https://altiumdeveloper.github.io/cdm/subsets/collaboration/) — Models collaboration on Workspace content: comment threads attached to a point, object or area of a document, the individual comments in each thread, tasks that assign work to users or teams, and design reviews in which assigned reviewers assess a snapshot of a design project. In the product, comments are placed on documents of Workspace projects (e.g. through the Comments and Tasks panel in Altium Designer), and tasks are tracked on the Tasks page of a Workspace.
 
 ## Entities
 

@@ -11,9 +11,11 @@ deprecated: false
 
 Workspaces, users and organizations, apps and tokens, folders, generic revisions, permissions and settings, lifecycle definitions and revision naming schemes, domain events, notifications, solutions and the knowledge graph.
 
-Concepts: see the **Platform** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/platform/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/platform/types.txt)
+
+## Common Data Model
+
+- [Platform](https://altiumdeveloper.github.io/cdm/subsets/platform/) — Models the platform-wide objects that other bounded contexts build on: organizations (Company Accounts) with their users and user groups, Workspaces with their members and groups, applications, event subscriptions, and Renesas 365 solutions with their releases. It also holds the lifecycle definitions (with their stages and states) and revision naming schemes that govern Workspace Items. Organization-level data is managed in the Company Dashboard; Workspace-level configuration, including these definitions and schemes, is managed from Altium Designer or the Workspace browser interface.
 
 ## Entities
 

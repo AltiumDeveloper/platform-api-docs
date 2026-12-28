@@ -11,9 +11,11 @@ deprecated: false
 
 Managed components, component templates, parts, symbols, footprints, datasheets, reuse blocks and library search.
 
-Concepts: see the **Library Management** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/library/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/library-management/types.txt)
+
+## Common Data Model
+
+- [Library Management](https://altiumdeveloper.github.io/cdm/subsets/library/) — Models the components stored in a Workspace and their revisions, the symbols, footprints, parameters, datasheets and part choices that make them up, and the component templates they can be created from. It also covers manufacturer parts in the Workspace part catalog, part requests, and reusable design content such as reuse blocks, managed sheets, and schematic and PCB snippets. It corresponds to Workspace components and design reuse in Altium Designer and Altium 365.
 
 ## Entities
 

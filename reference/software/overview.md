@@ -11,9 +11,11 @@ deprecated: false
 
 Embedded software projects, device configurations and their revisions, AI models and simulations.
 
-Concepts: see the **Software** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/software/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/software/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/software/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/software/types.txt)
+
+## Common Data Model
+
+- [Software](https://altiumdeveloper.github.io/cdm/subsets/software/) — Models the embedded software of a Renesas 365 solution: software projects with their releases and build artifacts, device configurations (with revisions) and their pin assignments, AI models, and human interface device (HID) projects with their capacitive touch configurations, tuning results and monitoring logs. In Renesas 365 the software project is the software part of a solution, edited in the built-in Web IDE or in e² studio; a device configuration there also covers the ports, package information and peripherals of a hardware component.
 
 ## Entities
 

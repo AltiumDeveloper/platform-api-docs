@@ -11,9 +11,11 @@ deprecated: false
 
 Devices, fleets, update packages, deployments and their results, and device metrics for over-the-air firmware updates.
 
-Concepts: see the **Over-the-Air Updates** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/ota/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/over-the-air-updates/types.txt)
+
+## Common Data Model
+
+- [Over-the-Air Updates](https://altiumdeveloper.github.io/cdm/subsets/ota/) — Models over-the-air (OTA) firmware and software updates: devices with the packages installed on them, fleets that group devices, packages with their version, size, checksums and target hardware, deployments that request packages to be rolled out to a device or fleet, the deployment results that record the outcome on each targeted device, and the metrics reported by devices. All classes are experimental.
 
 ## Entities
 

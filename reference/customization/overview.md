@@ -11,9 +11,11 @@ deprecated: false
 
 Extension points, scripts, script executions and workflows.
 
-Concepts: see the **Customization** bounded context in the [Common Data Model](https://altiumdeveloper.github.io/cdm/subsets/customization/)
-
 For AI assistants: [llms.txt](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/llms.txt) · [schema slice](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/schema.graphql) · [all types](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types.txt)
+
+## Common Data Model
+
+- [Customization](https://altiumdeveloper.github.io/cdm/subsets/customization/) — Models ways to customize and automate a Workspace: process workflows, and scripts with their versions, their executions and the event raised when an execution completes. In the product, each workflow belongs to a process definition that a Workspace administrator creates and manages in the Workspace browser interface.
 
 ## Entities
 
