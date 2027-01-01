@@ -28,9 +28,13 @@
 - [GloCusWorkflowAssignment](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-cus-workflow-assignment.md)
 - [GloScrCreateScriptPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-create-script-payload.md)
 - [GloScrCreateSecretPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-create-secret-payload.md)
+- [GloScrDeletePackagePayload](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-delete-package-payload.md)
 - [GloScrDeleteScriptPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-delete-script-payload.md)
 - [GloScrDeleteSecretPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-delete-secret-payload.md)
 - [GloScrExecuteScriptPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-execute-script-payload.md)
+- [GloScrPackage](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-package.md)
+- [GloScrPackageDependencyIssue](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-package-dependency-issue.md)
+- [GloScrPackageDistribution](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-package-distribution.md)
 - [GloScrRenameScriptPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-rename-script-payload.md)
 - [GloScrScriptExecutionLogPage](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-script-execution-log-page.md): Represents a page of execution logs.
 - [GloScrScriptExecutionResult](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-script-execution-result.md): Represents the result of a script execution.
@@ -40,6 +44,7 @@
 - [GloScrSecret](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-secret.md)
 - [GloScrSetScriptSecretsPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-set-script-secrets-payload.md)
 - [GloScrUpdateScriptPayload](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-update-script-payload.md)
+- [GloScrUploadPackagePayload](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/objects/glo-scr-upload-package-payload.md)
 - [GloCusAssignment](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/interfaces/glo-cus-assignment.md)
 - [DesLaunchWorkflowInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/des-launch-workflow-input.md): Input for launching a workflow.
 - [DesTerminateWorkflowsInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/des-terminate-workflows-input.md): Input for terminating workflows.
@@ -70,6 +75,7 @@
 - [GloCusUpdateWorkflowAssignmentInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/glo-cus-update-workflow-assignment-input.md): Represents input value for updating with workflow assignment.
 - [GloScrCreateScriptInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/glo-scr-create-script-input.md)
 - [GloScrCreateSecretInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/glo-scr-create-secret-input.md)
+- [GloScrDeletePackageInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/glo-scr-delete-package-input.md)
 - [GloScrDeleteScriptInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/glo-scr-delete-script-input.md)
 - [GloScrDeleteSecretInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/glo-scr-delete-secret-input.md)
 - [GloScrExecuteScriptInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/glo-scr-execute-script-input.md)
@@ -83,6 +89,8 @@
 - [GloScrScriptVersionSortInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/glo-scr-script-version-sort-input.md): Represents a version of a script.
 - [GloScrSetScriptSecretsInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/glo-scr-set-script-secrets-input.md)
 - [GloScrUpdateScriptInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/glo-scr-update-script-input.md)
+- [GloScrUploadPackageInput](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/inputs/glo-scr-upload-package-input.md)
 - [GloCusAssignmentType](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/enums/glo-cus-assignment-type.md)
 - [GloCusExecutionContext](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/enums/glo-cus-execution-context.md): Represents the types of execution context for extension points.
 - [GloCusScriptExecutionStatus](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/enums/glo-cus-script-execution-status.md)
+- [GloScrPackageDependencyStatus](https://altiumdeveloper.github.io/platform-api-docs/reference/customization/types/enums/glo-scr-package-dependency-status.md)

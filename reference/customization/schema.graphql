@@ -1,9 +1,10 @@
-# Altium 365 API — Customization schema slice (~7483 tokens)
+# Altium 365 API — Customization schema slice (~8055 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/platform-api-docs/schema.graphql
 # Referenced from other contexts:
 #   DateTime → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
 #   DateTimeOperationFilterInput → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
+#   Long → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
 #   PageInfo → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
 #   SortEnumType → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
 #   StringOperationFilterInput → Common: https://altiumdeveloper.github.io/platform-api-docs/reference/common/schema.graphql
@@ -13,6 +14,8 @@ type Query {
   gloCusExtensionPoints(order: [GloCusExtensionPointSortInput!], where: GloCusExtensionPointFilterInput): [GloCusExtensionPoint!]!
   "Retrieves the execution info by execution identifier."
   gloCusScriptExecutionInfo(scriptExecutionId: String!): GloCusScriptExecutionInfo
+  "Retrieves the workspace packages, newest first."
+  gloScrPackages: [GloScrPackage!]!
   "Retrieves a script by its ID."
   gloScrScript(scriptId: String!): GloScrScript
   "Retrieves the execution result of a script by its execution ID."
@@ -70,6 +73,8 @@ type Mutation {
   gloScrCreateScript(input: GloScrCreateScriptInput!): GloScrCreateScriptPayload!
   "Creates a workspace secret. There is no update: to change a value, delete the secret and add it again."
   gloScrCreateSecret(input: GloScrCreateSecretInput!): GloScrCreateSecretPayload!
+  "Deletes a workspace package by its identifier."
+  gloScrDeletePackage(input: GloScrDeletePackageInput!): GloScrDeletePackagePayload!
   "Deletes a script by its identifier."
   gloScrDeleteScript(input: GloScrDeleteScriptInput!): GloScrDeleteScriptPayload!
   "Deletes a workspace secret by name."
@@ -82,6 +87,8 @@ type Mutation {
   gloScrSetScriptSecrets(input: GloScrSetScriptSecretsInput!): GloScrSetScriptSecretsPayload!
   "Updates an existing script, creating a new version."
   gloScrUpdateScript(input: GloScrUpdateScriptInput!): GloScrUpdateScriptPayload!
+  "Uploads one Python package file (.whl) to the workspace. Upload the file through File/Upload first, then pass the returned token together with the original file name."
+  gloScrUploadPackage(input: GloScrUploadPackageInput!): GloScrUploadPackagePayload!
 }
 
 interface GloCusAssignment {
@@ -396,6 +403,10 @@ type GloScrCreateSecretPayload {
   gloScrSecret: GloScrSecret
 }
 
+type GloScrDeletePackagePayload {
+  boolean: Boolean
+}
+
 type GloScrDeleteScriptPayload {
   boolean: Boolean
 }
@@ -406,6 +417,37 @@ type GloScrDeleteSecretPayload {
 
 type GloScrExecuteScriptPayload {
   gloScrScriptExecution: GloScrScriptExecution
+}
+
+type GloScrPackage {
+  "Requires-Dist entries of the package that a script run does not satisfy: missing, of an incompatible version, or not checkable. Entries whose environment marker does not apply to the runner are skipped."
+  dependencyIssues: [GloScrPackageDependencyIssue!]!
+  distributions: [GloScrPackageDistribution!]!
+  fileName: String!
+  packageId: String!
+  sizeBytes: Long!
+  uploadedAt: DateTime!
+  uploadedBy: String!
+  "Name of the user who uploaded the package, as it was at upload time. Null when the user has no name."
+  uploadedByName: String
+}
+
+type GloScrPackageDependencyIssue {
+  "The version that a script run would import, if any package provides it."
+  availableVersion: String
+  "The Requires-Dist entry as written in the package metadata."
+  requirement: String!
+  status: GloScrPackageDependencyStatus!
+}
+
+type GloScrPackageDistribution {
+  name: String!
+  requiresDist: [String!]!
+  requiresPython: String
+  "Version of the distribution with the same name that the script runner provides. When set, scripts always import the runner's version and never this one."
+  shadowedByRunnerVersion: String
+  summary: String
+  version: String!
 }
 
 type GloScrRenameScriptPayload {
@@ -553,6 +595,10 @@ type GloScrSetScriptSecretsPayload {
 
 type GloScrUpdateScriptPayload {
   gloScrScriptVersion: GloScrScriptVersion
+}
+
+type GloScrUploadPackagePayload {
+  gloScrPackage: GloScrPackage
 }
 
 "Input for launching a workflow."
@@ -832,6 +878,10 @@ input GloScrCreateSecretInput {
   value: String!
 }
 
+input GloScrDeletePackageInput {
+  packageId: String!
+}
+
 input GloScrDeleteScriptInput {
   scriptId: String!
 }
@@ -911,6 +961,11 @@ input GloScrUpdateScriptInput {
   scriptId: String!
 }
 
+input GloScrUploadPackageInput {
+  fileName: String!
+  fileToken: String!
+}
+
 enum GloCusAssignmentType {
   DEFAULT
   SCRIPT
@@ -935,4 +990,13 @@ enum GloCusScriptExecutionStatus {
   STOPPED
   STOPPING
   UNKNOWN
+}
+
+enum GloScrPackageDependencyStatus {
+  "The available version does not match the requirement."
+  INCOMPATIBLE
+  "No workspace or runner package provides it."
+  MISSING
+  "The requirement, its environment marker or the available version cannot be evaluated."
+  NOT_CHECKED
 }

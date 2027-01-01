@@ -32,9 +32,9 @@ API types in this bounded context that represent Common Data Model (CDM) entitie
 
 | Kind | Items | Experimental |
 | - | - | - |
-| Queries | 8 | 0 |
-| Mutations | 16 | 0 |
-| Objects | 51 | 0 |
-| Inputs | 42 | 0 |
-| Enums | 3 | 0 |
+| Queries | 9 | 0 |
+| Mutations | 18 | 0 |
+| Objects | 56 | 0 |
+| Inputs | 44 | 0 |
+| Enums | 4 | 0 |
 | Interfaces | 1 | 0 |
